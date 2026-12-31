@@ -40,6 +40,20 @@ function initSwitches(): void {
 }
 
 function initCopy(): void {
+  const share = document.querySelector<HTMLButtonElement>("[data-copy-link]");
+  if (share && navigator.clipboard) {
+    share.hidden = false;
+    share.addEventListener("click", async () => {
+      const url = location.origin + location.pathname;
+      try {
+        await navigator.clipboard.writeText(url);
+        share.textContent = "Copied";
+      } catch {
+        window.prompt("Copy the post link", url);
+      }
+      setTimeout(() => { share.textContent = "Copy link"; }, 1600);
+    });
+  }
   for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
     button.addEventListener("click", async () => {
       const text = button.parentElement?.querySelector("code")?.textContent ?? "";

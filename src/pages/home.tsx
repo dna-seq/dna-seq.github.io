@@ -4,6 +4,8 @@ import { links, site } from "../site.ts";
 import { Shot, Switch } from "../components/bits.tsx";
 import { Chrome } from "../components/Chrome.tsx";
 
+import { RecentPosts } from "./blog.tsx";
+
 function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
@@ -20,6 +22,7 @@ function Hero() {
           <div className="hero-links">
             <a href="#how-it-works">How it works</a>
             <a href="#explore">Explore by question</a>
+            <a href="/blog/">Development blog</a>
             <a href="#new">What’s new since June</a>
           </div>
         </div>
@@ -249,6 +252,7 @@ export function HomePage({ assets }: { assets: Assets }) {
       <Hero />
       <HowItWorks />
       <Questions />
+      <RecentPosts />
       <WhatsNew />
       <TheApp />
       <Close />

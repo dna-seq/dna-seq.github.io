@@ -7,6 +7,7 @@ import { cp, mkdir, rename, rm } from "node:fs/promises";
 import { dirname, join, relative } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { Assets } from "../src/page-types.ts";
+import { blogFeed } from "../src/data/posts.ts";
 import { pages } from "../src/pages/index.ts";
 
 const root = join(import.meta.dir, "..");
@@ -82,6 +83,7 @@ export async function build(): Promise<void> {
     await mkdir(dirname(target), { recursive: true });
     await Bun.write(target, `<!doctype html>${renderToStaticMarkup(page.render(assets))}`);
   }
+  await Bun.write(join(out, "blog/feed.xml"), blogFeed());
   await rm(dist, { recursive: true, force: true });
   await rename(out, dist);
   const ms = Math.round(performance.now() - started);

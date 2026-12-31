@@ -11,7 +11,7 @@ inside pages and the copy buttons. Fonts are self-hosted, so a visit makes no th
 
 ## Structure
 
-The site is eight tabs, one page each, written for people reading their own genome first:
+The site is nine tabs, one page each, written for people reading their own genome first:
 
 | Tab | Path | For |
 |---|---|---|
@@ -22,6 +22,7 @@ The site is eight tabs, one page each, written for people reading their own geno
 | Get started | `/start/` | getting a genome file, installing, the demo |
 | Contribute | `/contribute/` | writing and publishing modules with just-module-creator |
 | Developers | `/developers/` | libraries, AI assistant plugins and MCP servers, repositories |
+| Blog | `/blog/` | development milestones, screenshots and links to the code |
 | About | `/about/` | why the project exists, its people; `/history/` covers the first generation |
 
 Longer pages split into tabs of their own; each has an address (`/report/#report-scores`).
@@ -83,3 +84,16 @@ Report and catalog WebPs in `public/img/` use [manuscript v0.9 figures 1, 3, 4, 
 at 2100 px wide. The cohort and sample editor use the same revision’s `images/` screenshots of the authors’
 public genomes. `bun run build && bun scripts/social-card.ts` re-renders `public/img/social-card.png`
 (the link preview) from the site's own stylesheet; it needs a local Chrome.
+
+## Publishing development updates
+
+Add a record to `src/data/posts.json` using an existing entry as a template. Choose a unique lowercase slug
+and keep it stable once published. The build renders `/blog/<slug>/index.html`, the archive, the three latest
+milestones on the homepage and `/blog/feed.xml`. Use the feature milestone for `date` and the real publication
+day for `published`, both in YYYY-MM-DD format. Link to the supporting commit or registry entry.
+
+Store screenshots in `public/img/blog/` as WebP or JPEG. Record their pixel dimensions, alt text and a caption
+that identifies later screenshots or simulated examples. For large images, add a 680px-wide WebP at
+`public/img/blog/thumbs/<slug>.webp`. Without it the archive uses the original. The examples of the Family
+and score summary components use synthetic fixtures rendered with the Just-DNA-Lite UI at 8d05785c.
+Run `bun run check` before pushing. No database or browser-side router is needed.

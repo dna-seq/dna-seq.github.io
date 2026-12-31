@@ -371,3 +371,28 @@ html:not(.js) .switch-panel + .switch-panel { margin-top: var(--space-xl); }
   .wordmark img { width: 26px; height: 26px; }
   .stage { padding-inline: 0; }
 }
+
+/* Development blog */
+.post-heading, .post-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); margin-bottom: var(--space-lg); }
+.post-note { margin-top: var(--space-xs); }
+.post-list { list-style: none; padding: 0; margin: var(--space-xl) 0 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--space-2xl) var(--gap-columns); }
+.post-list li > a { display: grid; gap: var(--space-sm); text-decoration: none; }
+.post-list h2 { font-size: var(--text-lg); color: var(--color-ink); line-height: 1.2; }
+.post-list a:is(:hover, :focus-visible) h2 { color: var(--color-accent-deep); text-decoration: underline; }
+.post-list p { color: var(--color-ink-2); font-size: var(--text-sm); }
+.post-thumb { aspect-ratio: 16 / 9; background: white; border: 1px solid var(--color-rule); border-radius: var(--radius-card); overflow: hidden; }
+.post-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.post-thumb img.portrait { object-fit: cover; object-position: center top; }
+.post-share { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs); flex-wrap: wrap; }
+.post-date { font: 500 var(--text-xs)/1.5 var(--font-outlier); color: var(--color-muted); }
+.post { max-width: 1200px; }
+.post header, .post-body { display: grid; justify-items: start; gap: var(--space-lg); max-width: 75ch; margin-inline: auto; }
+.post h1 { max-width: 30ch; }
+.post .lead { max-width: 65ch; }
+.post figure { margin: var(--space-xl) auto; }
+.post figure img { max-height: 86vh; width: auto; margin: auto; border: 1px solid var(--color-rule); border-radius: var(--radius-input); cursor: zoom-in; }
+.post figcaption { margin: var(--space-sm) auto 0; max-width: 75ch; }
+.post-nav { margin-top: var(--space-xl); border-top: 1px solid var(--color-rule); padding-top: var(--space-lg); }
+@media (max-width: 74rem) { .tabs { flex-wrap: wrap; } .tabs a { padding-inline: var(--space-xs); } }
+@media (max-width: 64rem) { .post-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 44rem) { .post-list { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } }

@@ -3,7 +3,7 @@ import type { Assets } from "../page-types.ts";
 import { links, site } from "../site.ts";
 import { GitHubMark } from "./bits.tsx";
 
-export type TabId = "home" | "report" | "modules" | "models" | "start" | "contribute" | "developers" | "about";
+export type TabId = "home" | "report" | "modules" | "models" | "start" | "contribute" | "developers" | "blog" | "about";
 
 /** The site's tabs, in order: readers first, then contributors, then developers, then the project. */
 export const tabs: { id: TabId; href: string; label: string }[] = [
@@ -14,6 +14,7 @@ export const tabs: { id: TabId; href: string; label: string }[] = [
   { id: "start", href: "/start/", label: "Get started" },
   { id: "contribute", href: "/contribute/", label: "Contribute" },
   { id: "developers", href: "/developers/", label: "Developers" },
+  { id: "blog", href: "/blog/", label: "Blog" },
   { id: "about", href: "/about/", label: "About" },
 ];
 
@@ -23,6 +24,8 @@ export type PageMeta = {
   description: string;
   tab?: TabId;
   noindex?: boolean;
+  image?: string;
+  published?: string;
 };
 
 /** Marks the page as scripted before first paint, so enhancements never flash. */
@@ -98,7 +101,7 @@ function Footer() {
 
 export function Chrome({ meta, assets, children }: { meta: PageMeta; assets: Assets; children: ReactNode }) {
   const canonical = `${links.site}${meta.path}`;
-  const image = `${links.site}${site.socialImage}`;
+  const image = `${links.site}${meta.image ?? site.socialImage}`;
   return (
     <html lang="en">
       <head>
@@ -107,7 +110,9 @@ export function Chrome({ meta, assets, children }: { meta: PageMeta; assets: Ass
         <title>{meta.title}</title>
         <meta name="description" content={meta.description} />
         {meta.noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-        <meta property="og:type" content="website" />
+        <link rel="alternate" type="application/rss+xml" title="Just-DNA-Lite development blog" href="/blog/feed.xml" />
+        <meta property="og:type" content={meta.published ? "article" : "website"} />
+        {meta.published && <meta property="article:published_time" content={meta.published} />}
         <meta property="og:site_name" content={site.name} />
         <meta property="og:title" content={meta.title} />
         <meta property="og:description" content={meta.description} />

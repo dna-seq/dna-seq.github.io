@@ -1,5 +1,7 @@
 import { createElement } from "react";
 import type { Page } from "../page-types.ts";
+import { posts } from "../data/posts.ts";
+import { BlogPage, PostPage } from "./blog.tsx";
 import { AboutPage } from "./about.tsx";
 import { ContributePage } from "./contribute.tsx";
 import { DevelopersPage } from "./developers.tsx";
@@ -27,6 +29,11 @@ export const pages: Page[] = [
   { file: "start/index.html", render: (assets) => createElement(StartPage, { assets }) },
   { file: "contribute/index.html", render: (assets) => createElement(ContributePage, { assets }) },
   { file: "developers/index.html", render: (assets) => createElement(DevelopersPage, { assets }) },
+  { file: "blog/index.html", render: (assets) => createElement(BlogPage, { assets }) },
+  ...posts.map((post): Page => ({
+    file: `blog/${post.slug}/index.html`,
+    render: (assets) => createElement(PostPage, { assets, post }),
+  })),
   { file: "about/index.html", render: (assets) => createElement(AboutPage, { assets }) },
   { file: "history/index.html", render: (assets) => createElement(HistoryPage, { assets }) },
   { file: "404.html", render: (assets) => createElement(NotFoundPage, { assets }) },
