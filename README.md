@@ -75,6 +75,9 @@ the same name as a repository that publishes Pages.
 
 ## Images
 
+The homepage uses the [original graphical abstract](https://github.com/dna-seq/just-dna-lite/blob/8d05785c16f472065acef56846b802daf58174be/docs/manuscript/v0.9/figures/graphical-abstract.svg)
+from 25 December 2026. Its catalog counts are historical. The caption reads the current count from the registry snapshot.
+
 Report and catalog WebPs in `public/img/` use [manuscript v0.9 figures 1, 3, 4, 5, 6, S2 and S3](https://github.com/dna-seq/just-dna-lite/tree/8d05785c16f472065acef56846b802daf58174be/docs/manuscript/v0.9/figures)
 at 2100 px wide. The cohort and sample editor use the same revision’s `images/` screenshots of the authors’
 public genomes. `bun run build && bun scripts/social-card.ts` re-renders `public/img/social-card.png`

@@ -17,6 +17,7 @@ function Hero() {
             <a className="btn" href="/start/">Install locally</a>
           </div>
           <div className="hero-links">
+            <a href="#how-it-works">How it works</a>
             <a href="#explore">Explore by question</a>
             <a href="#new">What’s new since June</a>
           </div>
@@ -44,78 +45,41 @@ function Hero() {
   );
 }
 
-/**
- * Where data moves: studies and modules travel in, the genome file never leaves the dashed line.
- * The ordered list under it carries every fact and replaces the drawing on narrow screens.
- */
-function GenomeMap() {
+function HowItWorks() {
   return (
-    <section className="section map" aria-labelledby="map-title">
+    <section className="section workflow" id="how-it-works" aria-labelledby="workflow-title">
       <div className="container">
-        <h2 id="map-title">Studies come in. Your file stays.</h2>
-        <svg className="map-drawing" viewBox="0 0 1200 470" role="img" aria-label="Diagram of how Just-DNA works: published studies become modules in the catalog; you install the modules you choose; a sequencing service gives you your genome file; Just-DNA-Lite reads the file with the modules on your computer and writes your report. Nothing inside your computer is uploaded.">
-          <defs>
-            <marker id="map-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-              <path className="map-head" d="M0 0 10 5 0 10z" />
-            </marker>
-          </defs>
-
-          <rect className="map-home" x="610" y="12" width="578" height="446" rx="22" />
-          <text className="map-home-label" x="638" y="50">Your computer</text>
-          <text className="map-home-note" x="638" y="438">Nothing inside this line is uploaded</text>
-
-          <rect className="map-node map-node--studies" x="12" y="40" width="250" height="168" rx="14" />
-          <text className="map-title" x="36" y="80">Published studies</text>
-          <text className="map-text" x="36" y="112">Papers and ClinVar</text>
-          <text className="map-text" x="36" y="140">ClinPGx and CPIC</text>
-          <text className="map-text" x="36" y="168">The PGS Catalog</text>
-
-          <rect className="map-node map-node--catalog" x="330" y="64" width="220" height="120" rx="14" />
-          <text className="map-title" x="354" y="104">Module catalog</text>
-          <text className="map-text" x="354" y="136">{catalog.modules.length} modules, one</text>
-          <text className="map-text" x="354" y="162">topic each</text>
-
-          <rect className="map-node map-node--service" x="12" y="300" width="250" height="110" rx="14" />
-          <text className="map-title" x="36" y="340">A sequencing service</text>
-
-          <rect className="map-node map-node--lite" x="650" y="74" width="250" height="120" rx="14" />
-          <text className="map-step" x="674" y="112">2</text>
-          <text className="map-title" x="704" y="112">Just-DNA-Lite</text>
-          <text className="map-text" x="674" y="144">reads it with the</text>
-          <text className="map-text" x="674" y="170">modules you chose</text>
-
-          <rect className="map-node map-node--file" x="650" y="290" width="250" height="110" rx="14" />
-          <text className="map-step" x="674" y="330">1</text>
-          <text className="map-title" x="704" y="330">Your genome file</text>
-          <text className="map-text" x="674" y="362">a VCF file</text>
-
-          <rect className="map-node map-node--report" x="950" y="74" width="214" height="120" rx="14" />
-          <text className="map-step" x="974" y="112">3</text>
-          <text className="map-title" x="1004" y="112">Your report</text>
-          <text className="map-text" x="974" y="144">with the studies</text>
-          <text className="map-text" x="974" y="170">behind each finding</text>
-
-          <path className="map-edge" d="M262 124H322" markerEnd="url(#map-head)" />
-          <path className="map-edge" d="M550 124H642" markerEnd="url(#map-head)" />
-          <text className="map-edge-label" x="560" y="110">install</text>
-          <path className="map-edge" d="M262 355H642" markerEnd="url(#map-head)" />
-          <text className="map-edge-label" x="300" y="341">you download it</text>
-          <path className="map-edge" d="M775 290V202" markerEnd="url(#map-head)" />
-          <text className="map-edge-label" x="788" y="252">read here</text>
-          <path className="map-edge" d="M900 134H942" markerEnd="url(#map-head)" />
-        </svg>
-        <ol className="map-steps">
+        <div className="section-head">
+          <h2 id="workflow-title">How Just-DNA-Lite works</h2>
+          <p className="lead">Already have a VCF? Start at the file marked VCF on the left. Follow the arrows through the analysis on your computer to the reports on the right.</p>
+        </div>
+        <figure>
+          <figcaption className="workflow-caption">
+            <span><strong>Graphical abstract · 25 December 2026</strong><br />
+              Since this figure was drawn, the <a href="/modules/">catalog</a> has grown from 35 to {catalog.modules.length} modules, including <a href="/modules/#species">cat and dog traits</a>.
+            </span>
+            <div className="actions">
+              <button type="button" className="btn btn--small" aria-controls="workflow-image" data-zoom hidden>Enlarge</button>
+              <a className="btn btn--small" href="/img/graphical-abstract.svg">Open full size</a>
+            </div>
+          </figcaption>
+          <div className="workflow-image" id="workflow-image">
+            <img src="/img/graphical-abstract.svg" width={1400} height={850} loading="lazy"
+              alt="Just-DNA-Seq workflow. Raw reads go through just-pipelines. A VCF goes directly into Just-DNA-Lite, where modules and published scores produce reports, cohort comparisons and annotated tables." />
+          </div>
+        </figure>
+        <ol className="workflow-steps">
           <li>
-            <h3>Get your genome file</h3>
-            <p>From a sequencing service, as a VCF.</p>
+            <h3>Start with a genome</h3>
+            <p>Use a <a href="/start/">sequenced genome or a supported chip file</a>. If you have raw DNA reads, just-pipelines can produce a VCF first.</p>
           </li>
           <li>
-            <h3>Open it in Just-DNA-Lite</h3>
-            <p>Free, on Linux, macOS or Windows.</p>
+            <h3>Choose what to analyse</h3>
+            <p>Install <a href="/modules/">modules built from studies</a> and run them locally. Explore polygenic scores or run <a href="/developers/#krongenome">KronGenome</a> separately for experimental predictions.</p>
           </li>
           <li>
-            <h3>Read your report</h3>
-            <p>Each finding names its studies.</p>
+            <h3>Trace a result to its source</h3>
+            <p>Open a <a href="/report/#report-variant">finding and its studies</a>, compare a cohort or inspect the annotated tables. Dashed paths show capabilities outside the app.</p>
           </li>
         </ol>
       </div>
@@ -281,10 +245,10 @@ export function HomePage({ assets }: { assets: Assets }) {
   return (
     <Chrome meta={{ path: "/", title: site.title, description: site.description, tab: "home" }} assets={assets}>
       <Hero />
+      <HowItWorks />
       <Questions />
       <WhatsNew />
       <TheApp />
-      <GenomeMap />
       <Close />
     </Chrome>
   );

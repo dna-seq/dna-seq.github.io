@@ -102,28 +102,19 @@ a:not([class]):hover { text-decoration-color: var(--color-accent); }
 .section-head { display: grid; gap: var(--space-md); margin-bottom: var(--space-xl); }
 .section > .container > h2 { margin-bottom: var(--space-2xl); }
 
-/* The map of where a genome goes. */
-.map { border-top: 1px solid var(--color-rule); }
-.map h2 { margin-bottom: var(--space-xl); }
-.map-drawing { width: 100%; height: auto; }
-.map-home { fill: color-mix(in oklab, var(--color-accent-soft) 16%, transparent); stroke: var(--color-accent); stroke-width: 2; stroke-dasharray: 8 8; }
-.map-home-label { fill: var(--color-accent-deep); font-family: var(--font-display); font-weight: 700; font-size: 22px; }
-.map-home-note { fill: var(--color-ink-2); font-family: var(--font-body); font-weight: 500; font-size: 16px; }
-.map-node { --t: var(--p-thu); fill: color-mix(in oklab, var(--t) 62%, transparent); stroke: color-mix(in oklab, var(--t) 60%, var(--color-ink)); stroke-opacity: 0.3; }
-.map-node--studies { --t: var(--p-wed); }
-.map-node--catalog { --t: var(--p-fri); }
-.map-node--service { --t: var(--p-mon); }
-.map-node--file, .map-node--report { fill: var(--light); stroke: var(--color-rule); stroke-opacity: 1; }
-.map-title { fill: var(--color-ink); font-family: var(--font-display); font-weight: 700; font-size: 20px; }
-.map-text { fill: var(--color-ink-2); font-family: var(--font-body); font-size: 17px; }
-.map-step { fill: var(--color-accent-deep); font-family: var(--font-outlier); font-weight: 500; font-size: 20px; }
-.map-edge { fill: none; stroke: var(--color-ink-2); stroke-width: 2; }
-.map-head { fill: var(--color-ink-2); }
-.map-edge-label { fill: var(--color-ink-2); font-family: var(--font-body); font-weight: 500; font-size: 15px; }
-.map-steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin: var(--space-xl) 0 0; padding: 0; }
-.map-steps li { counter-increment: step; display: grid; align-content: start; gap: var(--space-xs); padding-top: var(--space-md); border-top: 1px solid var(--color-rule); }
-.map-steps li::before { content: counter(step); font-family: var(--font-outlier); font-weight: 500; font-size: var(--text-lg); line-height: 1; color: var(--color-accent-deep); }
-.map-steps p { color: var(--color-ink-2); }
+/* Keep the manuscript graphic intact, including its original date-specific labels. */
+.workflow { border-block: 1px solid var(--color-rule); background: var(--color-paper-2); }
+.workflow .lead { max-width: 80ch; }
+.workflow figure { margin: 0; }
+.workflow-caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); font-size: var(--text-sm); margin-bottom: var(--space-md); }
+.workflow-image { overflow: auto; border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: white; }
+.workflow-image img { width: 100%; }
+.workflow-image.enlarged { max-height: 75vh; }
+.workflow-image.enlarged img { width: max(1400px, 145%); max-width: none; }
+.workflow-steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin: var(--space-xl) 0 0; padding: 0; }
+.workflow-steps li { counter-increment: step; display: grid; align-content: start; gap: var(--space-xs); padding-top: var(--space-md); border-top: 1px solid var(--color-rule); }
+.workflow-steps li::before { content: counter(step); font-family: var(--font-outlier); font-weight: 500; font-size: var(--text-lg); line-height: 1; color: var(--color-accent-deep); }
+.workflow-steps p { color: var(--color-ink-2); }
 
 
 
@@ -197,8 +188,7 @@ html:not(.js) .switch-panel + .switch-panel { margin-top: var(--space-xl); }
   .tabs { flex-wrap: wrap; justify-content: center; padding-inline: 8px; }
   .tabs a { font-size: var(--text-xs); padding-inline: 8px; min-height: 40px; }
   .hero { padding-block: var(--space-xl); }
-  .map-drawing { display: none; }
-  .map-steps { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+  .workflow-steps { grid-template-columns: minmax(0, 1fr); }
   .band-split { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
   .comic { justify-self: start; }
 }

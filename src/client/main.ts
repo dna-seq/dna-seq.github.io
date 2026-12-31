@@ -64,6 +64,29 @@ function revealCurrentTab(): void {
   row.scrollLeft = current.offsetLeft - (row.clientWidth - current.offsetWidth) / 2;
 }
 
+function initWorkflowZoom(): void {
+  const button = document.querySelector<HTMLButtonElement>("[data-zoom]");
+  const panel = document.getElementById("workflow-image");
+  if (!button || !panel) return;
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    const enlarged = panel.classList.toggle("enlarged");
+    button.textContent = enlarged ? "Fit to page" : "Enlarge";
+    if (enlarged) {
+      panel.tabIndex = 0;
+      panel.setAttribute("role", "region");
+      panel.setAttribute("aria-label", "Enlarged graphical abstract. Scroll to explore.");
+      panel.focus({ preventScroll: true });
+    } else {
+      panel.removeAttribute("tabindex");
+      panel.removeAttribute("role");
+      panel.removeAttribute("aria-label");
+    }
+    panel.scrollTo(0, 0);
+  });
+}
+
+initWorkflowZoom();
 initSwitches();
 initCopy();
 revealCurrentTab();
