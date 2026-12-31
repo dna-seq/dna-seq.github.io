@@ -218,6 +218,32 @@ function Subscribe() {
   );
 }
 
+function shortDate(iso: string): string {
+  return new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  });
+}
+
+function BlogToc({ entries }: { entries: Post[] }) {
+  return (
+    <nav className="blog-index-toc" aria-labelledby="blog-toc-title">
+      <h2 id="blog-toc-title">Latest posts ({entries.length})</h2>
+      <ol>
+        {entries.map((post) => (
+          <li key={post.slug}>
+            <a href={postPath(post)}>
+              <time dateTime={post.date}>{shortDate(post.date)}</time>
+              <span>{post.title}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
 export function BlogPage({ assets }: { assets: Assets }) {
   return (
     <Chrome
@@ -237,7 +263,10 @@ export function BlogPage({ assets }: { assets: Assets }) {
             <span>Just-DNA-Seq team · July – December 2026</span>
           </div>
           <div className="feed-layout">
-            <Subscribe />
+            <div className="feed-sidebar">
+              <Subscribe />
+              <BlogToc entries={posts} />
+            </div>
             <div>
               <p className="small post-note">
                 Core features across Just-DNA-Lite and its companion libraries · {posts.length} illustrated technical posts
