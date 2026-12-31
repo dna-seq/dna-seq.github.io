@@ -32,44 +32,45 @@ export function StartPage({ assets }: { assets: Assets }) {
                 panels={[
                   {
                     id: "desktop",
-                    label: "Windows & Mac",
+                    label: "From GitHub Releases",
                     body: (
                       <div className="stack">
                         <a href={links.releases}><strong>Download from GitHub Releases →</strong></a>
-                        <p>Follow the instructions for your system on the release page. If you’re updating, read the upgrade notes before replacing the app.</p>
+                        <p>For Windows and Mac, follow the instructions on the release page. If you’re updating, read the upgrade notes before replacing the app.</p>
                       </div>
                     ),
                   },
                   {
                     id: "uv",
-                    label: "Linux & source",
+                    label: "With Git",
                     body: (
                       <div className="stack">
-                        <p>Install <a href={links.git}>Git</a> and <a href={links.uv}>uv</a> first. Open the address the terminal prints, usually <code>http://localhost:3007</code>.</p>
+                        <p>On Linux, macOS or Windows, install <a href={links.git}>Git</a> and <a href={links.uv}>uv</a> first. Open the address the terminal prints, usually <code>http://localhost:3007</code>.</p>
                         <Code caption="Terminal">{`git clone https://github.com/dna-seq/just-dna-lite.git
 cd just-dna-lite
 uv sync
 uv run start`}</Code>
+                        <div id="install-update">
+                          <Code caption="To update, stop the app and run these commands in the just-dna-lite folder">{`git pull --ff-only
+uv sync
+uv run start`}</Code>
+                        </div>
                       </div>
                     ),
                   },
                   {
-                    id: "update",
-                    label: "Update source",
-                    body: (
-                      <Code caption="Stop the app, then run in your just-dna-lite folder">{`git pull --ff-only
-uv sync
-uv run start`}</Code>
-                    ),
-                  },
-                  {
                     id: "container",
-                    label: "Podman",
+                    label: "Docker / Podman",
                     body: (
-                      <Code caption="Terminal, then put your .vcf files in my_genomes">{`git clone https://github.com/dna-seq/just-dna-lite.git
+                      <div className="stack">
+                        <Code caption="Get the code and create a folder for your VCF files">{`git clone https://github.com/dna-seq/just-dna-lite.git
 cd just-dna-lite
-mkdir -p my_genomes
-podman-compose up --build`}</Code>
+mkdir -p my_genomes`}</Code>
+                        <p>Put your VCF files in <code>my_genomes</code>, then run one of these commands.</p>
+                        <Code caption="Docker Compose">{"docker compose up --build"}</Code>
+                        <Code caption="Podman Compose">{"podman-compose up --build"}</Code>
+                        <p>Open <code>http://localhost:3007</code>. Reports appear in <code>my_results</code>.</p>
+                      </div>
                     ),
                   },
                 ]}

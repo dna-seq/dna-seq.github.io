@@ -30,7 +30,9 @@ function initSwitches(): void {
       });
     });
     const selectFromHash = () => {
-      const index = tabs.findIndex(tab => tab.getAttribute("aria-controls") === location.hash.slice(1));
+      // Older links to the update tab now point inside the Git panel.
+      const target = location.hash === "#install-update" ? "install-uv" : location.hash.slice(1);
+      const index = tabs.findIndex(tab => tab.getAttribute("aria-controls") === target);
       if (index >= 0) select(index, false, false);
     };
     select(0, false, false);
