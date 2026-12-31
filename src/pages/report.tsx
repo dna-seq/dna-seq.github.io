@@ -29,9 +29,9 @@ const views = [
     caption: "The cohort and its comparison report. Each row links to the studies behind it.",
   },
   {
-    id: "ages", label: "Ages and risks", title: "When does a condition first appear in the records?",
-    text: "Read across a row. In the English records, the dot marks the median age at first record and the bar spans the middle half of people. The dotted lines show the ages of the two people in this example.",
-    note: "Beside the chart, the report shows the single variant with the largest reported increase in odds for each person, where available. It does not add the variants together or predict when someone will develop a condition.",
+    id: "ages", label: "Ages and risks", title: "Age at first record",
+    text: "The dot marks the median age in England. The bar spans the middle 50%. Dotted lines mark Livia’s and Anton’s ages.",
+    note: "Each column shows the variant with the largest reported increase in odds, where available. The chart cannot predict an individual’s age of onset.",
     image: "6-ages-and-risks", height: 2149,
     alt: "Age ranges at first record for 13 conditions in England, alongside Anton’s and Livia’s variants and reported odds.",
     caption: "The first 13 conditions in the England section. The report lists Finnish hospital records separately and flags missing ages.",
@@ -65,7 +65,7 @@ export function ReportPage({ assets }: { assets: Assets }) {
       }}
       assets={assets}
     >
-      <Banner title="Read a report, one finding at a time." lead="Follow two public genomes through Just-DNA-Lite, from the overview to the studies behind a single result.">
+      <Banner title="Explore a report" lead="Follow two public genomes from a finding to the studies behind it.">
         <a className="btn btn--primary" href={links.demo}>Try the demo</a>
       </Banner>
       <section className="section section--flush" aria-label="Report examples">

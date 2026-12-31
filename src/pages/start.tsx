@@ -22,7 +22,7 @@ export function StartPage({ assets }: { assets: Assets }) {
 
       <section className="section section--flush" aria-label="Three steps">
         <ol className="container stages">
-          <li className="plastic stage" style={{ ["--t" as string]: "var(--p-wed)" }}>
+          <li className="stage">
             <div className="stage-copy">
               <h2>Choose a sample</h2>
               <p>
@@ -47,7 +47,7 @@ export function StartPage({ assets }: { assets: Assets }) {
               </ul>
             </div>
           </li>
-          <li className="plastic stage" style={{ ["--t" as string]: "var(--p-thu)" }} id="install">
+          <li className="stage" id="install">
             <div className="stage-copy">
               <h2>Install Just-DNA-Lite</h2>
               <p>
@@ -83,7 +83,7 @@ podman-compose up --build`}</Code>
               />
             </div>
           </li>
-          <li className="plastic stage" style={{ ["--t" as string]: "var(--p-fri)" }}>
+          <li className="stage">
             <div className="stage-copy">
               <h2>Choose topics and read</h2>
               <p>

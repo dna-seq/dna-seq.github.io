@@ -1,9 +1,19 @@
+import { readdirSync } from "node:fs";
 import type { Assets } from "../page-types.ts";
 import type { CatalogModule } from "../data/catalog-types.ts";
 import { catalog, moduleUrl, namespaces, sizeLabels, snapshotDate } from "../data/catalog.ts";
 import { links } from "../site.ts";
 import { Banner, Shot, Switch } from "../components/bits.tsx";
 import { Chrome } from "../components/Chrome.tsx";
+
+// Keep the app's artwork local. New registry entries still show their names without a logo.
+const icons = new Map(readdirSync(new URL("../../public/img/modules/", import.meta.url))
+  .map(file => [file.replace(/\.(webp|svg)$/, ""), file]));
+
+function ModuleIcon({ module }: { module: CatalogModule }) {
+  const icon = icons.get(`${module.namespace}--${module.name}`);
+  return icon ? <img src={`/img/modules/${icon}`} width={48} height={48} alt="" loading="lazy" /> : null;
+}
 
 /**
  * Topics a reader asks about, by module name. The catalog refreshes daily, so a module this map does
@@ -50,14 +60,11 @@ export function ModulesPage({ assets }: { assets: Assets }) {
       }}
       assets={assets}
     >
-      <Banner title="Choose what to read." lead={`${catalog.modules.length} modules from ${authors} authors, each one topic built from published studies.`} />
+      <Banner title="Module catalog" lead={`${catalog.modules.length} modules from ${authors} authors, each one topic built from published studies.`} />
 
       <section className="section section--flush" aria-labelledby="topics-title">
         <div className="container">
-          <div className="module-head">
-            <h2 id="topics-title">Pick by topic</h2>
-
-          </div>
+          <h2 id="topics-title" className="visually-hidden">Pick by topic</h2>
           <Switch
             id="topic"
             label="Topics"
@@ -69,9 +76,11 @@ export function ModulesPage({ assets }: { assets: Assets }) {
                   {g.modules.map((m) => (
                     <li key={`${m.namespace}/${m.name}`} data-module={`${m.title} ${m.name} ${m.namespace} ${m.description}`.toLowerCase()}>
                       <a href={moduleUrl(m)} title={m.description}>
+                        <ModuleIcon module={m} />
                         <span className="module-name">{shortTitle(m.title)}</span>
                         <span className="module-meta">
                           <span>{m.namespace}</span>
+                          {m.genomeBuild && <span>{m.genomeBuild}</span>}
                           <span>{sizeLabels(m)[0] ?? `v${m.version}`}</span>
                         </span>
                       </a>

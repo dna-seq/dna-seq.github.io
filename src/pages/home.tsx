@@ -1,7 +1,7 @@
 import type { Assets } from "../page-types.ts";
 import { catalog } from "../data/catalog.ts";
 import { links, site } from "../site.ts";
-import { Play, Shot, Switch } from "../components/bits.tsx";
+import { Shot, Switch } from "../components/bits.tsx";
 import { Chrome } from "../components/Chrome.tsx";
 
 function Hero() {
@@ -10,8 +10,8 @@ function Hero() {
       <div className="container age-hero">
         <div className="split-copy">
           <h1 id="hero-title">Your genome, in context.</h1>
-          <p className="lead">Compare DNA variants across people and see when conditions first appear in population health records.</p>
-          <p>Keep your DNA file on your computer with Just-DNA-Lite. Try the demo with two public genomes.</p>
+          <p className="lead">Compare two genomes alongside ages at first record in England.</p>
+          <p>Run Just-DNA-Lite locally or try the demo with two public genomes.</p>
           <div className="actions">
             <a className="btn btn--primary" href={links.demo}>Try the demo</a>
             <a className="btn" href="/start/">Install locally</a>
@@ -24,9 +24,9 @@ function Hero() {
         <figure className="age-example">
           <figcaption>
             <strong>Ages and risks</strong>
-            <a href="/report/#report-ages">Read the full chart</a>
+            <a href="/report/#report-ages">View both genomes</a>
           </figcaption>
-          <div className="age-scroll" role="region" aria-label="Scroll across the report to compare both genomes" tabIndex={0}>
+          <div className="age-scroll" role="group" aria-label="Age comparison">
             <a className="age-preview" href="/img/6-ages-and-risks.webp">
               <img src="/img/6-ages-and-risks.webp" width={2100} height={2149} fetchPriority="high"
                 alt="Open the full chart. Ages at first record in England alongside Anton’s and Livia’s variants for acne, eczema, wrist fracture and migraine." />
@@ -197,37 +197,31 @@ const questions = [
     question: "What can I learn from my DNA?",
     example: "Try a public genome first. Explore traits such as lactose tolerance and see which findings need confirmation.",
     links: [["Open a sample report", "/report/#report-findings"], ["Browse traits", "/modules/#topic-body-and-traits"]],
-    tint: "wed",
   },
   {
     question: "What does age tell me?",
     example: "Compare ages at first record for different conditions, then explore variants studied in long-lived people.",
     links: [["Ages and risks", "/report/#report-ages"], ["Longevity modules", "/modules/#topic-long-life"]],
-    tint: "mon",
   },
   {
     question: "Do the scores agree?",
     example: "Compare 106 models for LDL cholesterol and see which reference populations the app uses for each genome.",
     links: [["Compare scores", "/report/#report-scores"], ["Check ancestry", "/report/#report-ancestry"]],
-    tint: "thu",
   },
   {
     question: "How strong is the evidence?",
     example: "Check how a genotype was obtained, what the study measured and which populations the researchers included.",
     links: [["Inspect a finding", "/report/#report-variant"], ["Interpret results", "/report/#report-reading"]],
-    tint: "fri",
   },
   {
     question: "Can I compare a family?",
     example: "Run the same modules across a cohort. Compare genotypes at one position and explore pairwise relatedness.",
     links: [["Compare people", "/report/#report-compare"], ["Set up locally", "/start/#install"]],
-    tint: "tue",
   },
   {
     question: "Can I test my own idea?",
     example: "Turn a paper into a reusable module or explore a DNA change with the experimental KronGenome model.",
     links: [["Build a module", "/contribute/#how-steps"], ["Try KronGenome", "/developers/#krongenome"]],
-    tint: "wed",
   },
 ] as const;
 
@@ -237,8 +231,8 @@ function Questions() {
       <div className="container">
         <h2 id="questions-title">What would you like to explore?</h2>
         <ul className="questions">
-          {questions.map(({ question, example, links, tint }) => (
-            <li key={question} className="plastic" style={{ ["--t" as string]: `var(--p-${tint})` }}>
+          {questions.map(({ question, example, links }) => (
+            <li key={question}>
               <h3>{question}</h3>
               <p>{example}</p>
               <div>
@@ -272,14 +266,12 @@ function Close() {
             <a href="/developers/">Developers</a>.
           </p>
         </div>
-        <a className="video" href={links.tutorial}>
-          <span className="video-frame" data-slot="tutorial" data-kind="product" data-alt="The video tutorial's opening frame">
-            <img src="/img/tutorial.webp" alt="" width={1280} height={720} loading="lazy" />
-          </span>
-          <span className="video-caption">
-            <Play size={20} /> Watch the tutorial for the previous interface
-          </span>
-        </a>
+        <div className="band-copy">
+          <h3>Inside the report</h3>
+          <a href="/report/#report-variant">Inspect a variant and its supporting studies</a>
+          <a href="/report/#report-scores">Compare LDL cholesterol scores</a>
+          <a href={links.tutorial}>Video tutorial for the previous interface</a>
+        </div>
       </div>
     </section>
   );
