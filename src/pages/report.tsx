@@ -66,7 +66,7 @@ export function ReportPage({ assets }: { assets: Assets }) {
       assets={assets}
     >
       <Banner title="Explore a report" lead="Follow two public genomes from a finding to the studies behind it.">
-        <a className="btn btn--primary" href={links.demo}>Try the demo</a>
+        <a className="btn btn--primary" href="/start/#install">Install from GitHub</a>
       </Banner>
       <section className="section section--flush" aria-label="Report examples">
         <div className="container report-tour">

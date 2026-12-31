@@ -101,16 +101,10 @@ claude plugin install ensembl@dna-seq`}</Code>
       <section className="section" id="krongenome" aria-labelledby="kron-title">
         <div className="container split split--top">
           <div className="split-copy">
-            <h2 id="kron-title">KronGenome</h2>
-            <p className="lead">Our genomic foundation model is in development and already integrated into Just-DNA-Lite for research.</p>
-            <a className="btn" href={links.kron}>See the model on Hugging Face</a>
+            <h2 id="kron-title">Genomic foundation models</h2>
+            <a className="btn" href="/models/">Explore KronGenome</a>
           </div>
-          <div className="split-copy">
-            <h3 className="panel-head">Explore a single DNA change</h3>
-            <p>In a local installation, open a human sample and choose <strong>New analysis → Run a prediction</strong>. Select variants from a previous analysis or a region of the genome.</p>
-            <p>The default model, KronGenome 64bp 10x6h, compares the reference sequence with a sequence carrying one changed base. It estimates changes in RNA splicing and DNA accessibility.</p>
-            <p>Open <strong>Prediction reports</strong> to see the estimates separately from published study findings. These experimental scores cannot establish whether a variant causes disease.</p>
-          </div>
+          <p>Just-DNA-Lite runs KronGenome locally through ONNX Runtime. The <a href={links.modelRegistry}>model registry</a> pins each model to a specific Hugging Face revision so you can identify the weights behind a prediction.</p>
         </div>
       </section>
       <section className="section section--well" aria-labelledby="try-title">

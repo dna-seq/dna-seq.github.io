@@ -6,6 +6,7 @@ import { DevelopersPage } from "./developers.tsx";
 import { HistoryPage } from "./history.tsx";
 import { HomePage } from "./home.tsx";
 import { NotFoundPage, RedirectPage } from "./misc.tsx";
+import { ModelsPage } from "./models.tsx";
 import { ModulesPage } from "./modules.tsx";
 import { ReportPage } from "./report.tsx";
 import { StartPage } from "./start.tsx";
@@ -22,6 +23,7 @@ export const pages: Page[] = [
   { file: "index.html", render: (assets) => createElement(HomePage, { assets }) },
   { file: "report/index.html", render: (assets) => createElement(ReportPage, { assets }) },
   { file: "modules/index.html", render: (assets) => createElement(ModulesPage, { assets }) },
+  { file: "models/index.html", render: (assets) => createElement(ModelsPage, { assets }) },
   { file: "start/index.html", render: (assets) => createElement(StartPage, { assets }) },
   { file: "contribute/index.html", render: (assets) => createElement(ContributePage, { assets }) },
   { file: "developers/index.html", render: (assets) => createElement(DevelopersPage, { assets }) },

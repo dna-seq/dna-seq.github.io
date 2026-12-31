@@ -11,13 +11,14 @@ inside pages and the copy buttons. Fonts are self-hosted, so a visit makes no th
 
 ## Structure
 
-The site is seven tabs, one page each, written for people reading their own genome first:
+The site is eight tabs, one page each, written for people reading their own genome first:
 
 | Tab | Path | For |
 |---|---|---|
 | Home | `/` | anyone curious about their genome |
 | Your report | `/report/` | individual findings, cohort comparisons, polygenic scores and ancestry |
 | Modules | `/modules/` | the catalog, grouped by topic |
+| Foundation models | `/models/` | local KronGenome predictions, model cards and research limits |
 | Get started | `/start/` | getting a genome file, installing, the demo |
 | Contribute | `/contribute/` | writing and publishing modules with just-module-creator |
 | Developers | `/developers/` | libraries, AI assistant plugins and MCP servers, repositories |

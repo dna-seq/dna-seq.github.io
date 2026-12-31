@@ -344,3 +344,30 @@ html:not(.js) .switch-panel + .switch-panel { margin-top: var(--space-xl); }
   .age-preview { min-width: 0; aspect-ratio: 614 / 454; }
   .age-preview img { width: 166.77%; max-width: none; }
 }
+
+/* Architecture and local inference details from the model card. */
+.model-specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); margin: var(--space-xl) 0 0; }
+.model-specs div { border-top: 3px solid var(--brand-blue); padding-top: var(--space-sm); }
+.model-specs div:nth-child(2) { border-color: var(--brand-green); }
+.model-specs div:nth-child(3) { border-color: var(--brand-gold); }
+.model-specs div:nth-child(4) { border-color: var(--brand-red); }
+.model-specs dt { font: 700 var(--text-xl) var(--font-display); letter-spacing: var(--tracking-display); }
+.model-specs dd { margin: var(--space-2xs) 0 0; color: var(--color-ink-2); }
+@media (max-width: 70rem) {
+  .tabs { flex-wrap: wrap; }
+  .tabs a { padding-inline: var(--space-xs); }
+  .model-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 40rem) {
+  .model-specs dt { font-size: var(--text-lg); }
+  .model-specs dd { font-size: var(--text-sm); }
+  .masthead-action { padding-inline: var(--space-xs); }
+  .stage .seg { flex-wrap: wrap; }
+  .stage .seg [role="tab"] { padding-inline: var(--space-xs); font-size: var(--text-sm); }
+}
+@media (max-width: 24rem) {
+  .masthead-row { gap: var(--space-xs); }
+  .wordmark { font-size: 1.25rem; gap: var(--space-xs); }
+  .wordmark img { width: 26px; height: 26px; }
+  .stage { padding-inline: 0; }
+}

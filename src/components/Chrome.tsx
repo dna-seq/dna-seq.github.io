@@ -3,13 +3,14 @@ import type { Assets } from "../page-types.ts";
 import { links, site } from "../site.ts";
 import { GitHubMark } from "./bits.tsx";
 
-export type TabId = "home" | "report" | "modules" | "start" | "contribute" | "developers" | "about";
+export type TabId = "home" | "report" | "modules" | "models" | "start" | "contribute" | "developers" | "about";
 
 /** The site's tabs, in order: readers first, then contributors, then developers, then the project. */
 export const tabs: { id: TabId; href: string; label: string }[] = [
   { id: "home", href: "/", label: "Home" },
   { id: "report", href: "/report/", label: "Your report" },
   { id: "modules", href: "/modules/", label: "Modules" },
+  { id: "models", href: "/models/", label: "Foundation models" },
   { id: "start", href: "/start/", label: "Get started" },
   { id: "contribute", href: "/contribute/", label: "Contribute" },
   { id: "developers", href: "/developers/", label: "Developers" },
@@ -34,15 +35,15 @@ function Masthead({ tab }: { tab?: TabId }) {
   return (
     <header className="masthead">
       <div className="container masthead-row">
-        <a className="masthead-side" href={links.org}>
-          <GitHubMark /> <span>dna-seq on GitHub</span>
+        <a className="masthead-side" href={links.lite}>
+          <GitHubMark /> <span>Just-DNA-Lite on GitHub</span>
         </a>
         <a className="wordmark" href="/" aria-label="Just-DNA, home">
           <img src="/img/logo-96.png" alt="" width={40} height={40} />
           <span>Just-DNA</span>
         </a>
-        <a className="btn btn--primary btn--small masthead-action" href={links.demo}>
-          Try the demo
+        <a className="btn btn--primary btn--small masthead-action" href={tab === "start" ? links.lite : "/start/#install"}>
+          {tab === "start" ? "View GitHub" : "Install locally"}
         </a>
       </div>
       <nav className="tabs-wrap" aria-label="Site">
@@ -62,7 +63,8 @@ function Masthead({ tab }: { tab?: TabId }) {
 
 /** The tabs are in the masthead; the footer carries what lives off the site. */
 const footerLinks: [string, string][] = [
-  ["Public demo", links.demo],
+  ["Install from GitHub", "/start/#install"],
+  ["Hosted demo", links.demo],
   ["FAQ", links.liteFaq],
   ["Module format", links.formatDocs],
   ["Registry API", links.catalogApiDocs],

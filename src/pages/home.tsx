@@ -11,11 +11,12 @@ function Hero() {
         <div className="split-copy">
           <h1 id="hero-title">Your genome, in context.</h1>
           <p className="lead">Compare two genomes alongside ages at first record in England.</p>
-          <p>Run Just-DNA-Lite locally or try the demo with two public genomes.</p>
+          <p>Install Just-DNA-Lite from GitHub for the latest features. Your genome stays on your computer.</p>
           <div className="actions">
-            <a className="btn btn--primary" href={links.demo}>Try the demo</a>
-            <a className="btn" href="/start/">Install locally</a>
+            <a className="btn btn--primary" href="/start/#install">Install from GitHub</a>
+            <a className="btn" href={links.lite}>Source code</a>
           </div>
+          <p className="small">The <a href={links.demo}>hosted demo</a> uses public genomes and may lag behind GitHub.</p>
           <div className="hero-links">
             <a href="#how-it-works">How it works</a>
             <a href="#explore">Explore by question</a>
@@ -75,7 +76,7 @@ function HowItWorks() {
           </li>
           <li>
             <h3>Choose what to analyse</h3>
-            <p>Install <a href="/modules/">modules built from studies</a> and run them locally. Explore polygenic scores or run <a href="/developers/#krongenome">KronGenome</a> separately for experimental predictions.</p>
+            <p>Install <a href="/modules/">modules built from studies</a> and run them locally. Explore polygenic scores or run <a href="/models/">KronGenome</a> separately for experimental predictions.</p>
           </li>
           <li>
             <h3>Trace a result to its source</h3>
@@ -109,7 +110,7 @@ function WhatsNew() {
             <dd>Check whether a genotype was read directly or inferred, inspect the evidence tier and follow the links to the original studies.</dd>
           </div>
           <div>
-            <dt><a href="/developers/#krongenome">KronGenome</a></dt>
+            <dt><a href="/models/">KronGenome foundation models</a></dt>
             <dd>Our genomic foundation model is still in development. You can already run it locally to explore how a single DNA change might affect RNA splicing or DNA accessibility.</dd>
           </div>
           <div>
@@ -185,7 +186,7 @@ const questions = [
   {
     question: "Can I test my own idea?",
     example: "Turn a paper into a reusable module or explore a DNA change with the experimental KronGenome model.",
-    links: [["Build a module", "/contribute/#how-steps"], ["Try KronGenome", "/developers/#krongenome"]],
+    links: [["Build a module", "/contribute/#how-steps"], ["Try KronGenome", "/models/"]],
   },
 ] as const;
 
@@ -215,14 +216,15 @@ function Close() {
     <section className="band band--ink" aria-labelledby="close-title">
       <div className="container band-split">
         <div className="band-copy">
-          <h2 id="close-title">See a full report before sequencing.</h2>
-          <p className="lead">The demo holds two public genomes, so every module runs on real data.</p>
+          <h2 id="close-title">19 modules on a whole genome in under four minutes.</h2>
+          <p className="lead">Just-DNA-Lite 0.3.26 ran 19 annotation modules on Anton Kulaga’s public genome in a median of 216.4 seconds. We used eight Xeon cores with Ensembl annotation off.</p>
+          <p className="band-small">This measures annotation through report generation. Model predictions run separately.</p>
           <div className="actions">
-            <a className="btn btn--primary" href={links.demo}>
-              Open the demo
+            <a className="btn btn--primary" href="/start/#install">
+              Install from GitHub
             </a>
-            <a className="btn btn--on-ink" href="/start/">
-              Install it
+            <a className="btn btn--on-ink" href={links.platformPaper}>
+              Read the draft · §4.1
             </a>
           </div>
           <p className="band-small">
