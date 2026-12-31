@@ -97,7 +97,7 @@ export function ModulesPage({ assets }: { assets: Assets }) {
       </section>
 
       <section className="section" id="species" aria-labelledby="species-title">
-        <div className="container rows-layout">
+        <div className="container rows-layout species-layout">
           <div className="split-copy">
             <h2 id="species-title">Beyond human genomes</h2>
             <p>Choose the species and reference genome in Module Catalog. A variant’s position depends on the assembly, so check the build on your VCF before choosing a module.</p>

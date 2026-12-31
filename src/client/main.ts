@@ -103,6 +103,20 @@ function initWorkflowZoom(): void {
   });
 }
 
+/** Preserve direct links into the homepage's collapsed guides. */
+function initHomeDisclosures(): void {
+  const reveal = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    const disclosure = target?.closest<HTMLDetailsElement>("[data-home-disclosure]");
+    if (!disclosure) return;
+    disclosure.open = true;
+    target?.scrollIntoView({ block: "start" });
+  };
+  window.addEventListener("hashchange", reveal);
+  reveal();
+}
+
+initHomeDisclosures();
 initWorkflowZoom();
 initSwitches();
 initCopy();

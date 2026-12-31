@@ -92,14 +92,17 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="container">
+        <p className="footer-label">Just-DNA · Resources &amp; community</p>
         <p className="footer-statement">Your genome stays on your computer. The studies stay open to read.</p>
-        <ul className="footer-links">
-          {footerLinks.map(([label, href]) => (
-            <li key={label}>
-              <a href={href} {...(href === links.demo ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{label}</a>
-            </li>
-          ))}
-        </ul>
+        <nav aria-label="Footer">
+          <ul className="footer-links">
+            {footerLinks.map(([label, href]) => (
+              <li key={label}>
+                <a href={href} {...(href === links.demo ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <p className="footer-legal">
           Research and education software, not medical advice. Just-DNA-Lite is AGPL-3.0; the libraries and
           plugins are MIT.

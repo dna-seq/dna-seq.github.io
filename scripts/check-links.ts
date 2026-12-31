@@ -8,7 +8,7 @@ import { dirname, join, relative } from "node:path";
 
 const dist = join(import.meta.dir, "..", "dist");
 const glob = new Glob("**/*.html");
-const files = [...glob.scanSync(dist)];
+const files = [...glob.scanSync(dist)].map(file => file.replaceAll("\\", "/"));
 
 const idsByFile = new Map<string, Set<string>>();
 const htmlByFile = new Map<string, string>();
@@ -48,7 +48,7 @@ for (const [file, html] of htmlByFile) {
       problems.push(`${file}: ${url} -> missing ${target}`);
       continue;
     }
-    if (fragment && target.endsWith(".html") && !idsByFile.get(relative(dist, join(dist, target)))?.has(fragment)) {
+    if (fragment && target.endsWith(".html") && !idsByFile.get(relative(dist, join(dist, target)).replaceAll("\\", "/"))?.has(fragment)) {
       problems.push(`${file}: ${url} -> no id "${fragment}" in ${target}`);
     }
   }

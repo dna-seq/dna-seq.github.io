@@ -66,15 +66,20 @@ export function ReportPage({ assets }: { assets: Assets }) {
       }}
       assets={assets}
     >
-      <Banner title="Explore a report" lead="Follow two public genomes from a finding to the studies behind it.">
-        <div className="demo-link">
-          <a href="/cohort/" target="_blank" rel="noopener noreferrer">Open the cohort report</a>
-          <p className="small">All seven participants agreed to share this report publicly. It opens without the app (8.9 MB).</p>
-        </div>
-        <div className="demo-link">
-          <a href={links.demo} target="_blank" rel="noopener noreferrer">Try the public demo</a>
-          <p className="small">Public genomes only. Updated less often than GitHub.</p>
-        </div>
+      <Banner className="banner--report" title="Explore a report" lead="Follow two public genomes from a finding to the studies behind it.">
+        <section className="report-features" aria-labelledby="report-features-title">
+          <h2 id="report-features-title">Features</h2>
+          <div className="feature-grid">
+            <div className="feature-item">
+              <h3><a href="/cohort/" target="_blank" rel="noopener noreferrer">Open the cohort report</a></h3>
+              <p className="small">All seven participants agreed to share this report publicly. It opens without the app (8.9 MB).</p>
+            </div>
+            <div className="feature-item">
+              <h3><a href={links.demo} target="_blank" rel="noopener noreferrer">Try the public demo</a></h3>
+              <p className="small">Public genomes only. Updated less often than GitHub.</p>
+            </div>
+          </div>
+        </section>
       </Banner>
       <section className="section section--flush" aria-label="Report examples">
         <div className="container report-tour">
