@@ -61,8 +61,8 @@ export function ModulesPage({ assets }: { assets: Assets }) {
           <Switch
             id="topic"
             label="Topics"
-            panels={groups.map((g, i) => ({
-              id: String(i),
+            panels={groups.map((g) => ({
+              id: g.title.toLowerCase().replaceAll(" ", "-"),
               label: g.title,
               body: (
                 <ul className="module-list" data-module-group>

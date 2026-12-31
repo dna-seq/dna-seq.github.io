@@ -16,7 +16,10 @@ function Hero() {
             <a className="btn btn--primary" href={links.demo}>Try the demo</a>
             <a className="btn" href="/start/">Install locally</a>
           </div>
-          <a href="#new">What’s new since June</a>
+          <div className="hero-links">
+            <a href="#explore">Explore by question</a>
+            <a href="#new">What’s new since June</a>
+          </div>
         </div>
         <figure className="age-example">
           <figcaption>
@@ -130,7 +133,11 @@ function WhatsNew() {
             In June, we highlighted five built-in topics. The <a href="/modules/">public catalog</a> now
             lists {catalog.modules.length} modules, from sleep and drug response to traits in cats and dogs.
           </p>
-          <a className="btn" href="/report/">Explore the new reports</a>
+          <ul className="link-list">
+            <li><a href="/modules/#topic-inherited-disease-risk">Inherited disease risk</a></li>
+            <li><a href="/modules/#topic-medicines">Medicines and drug response</a></li>
+            <li><a href="/modules/">All {catalog.modules.length} modules</a></li>
+          </ul>
         </div>
         <dl className="rows">
           <div>
@@ -185,60 +192,58 @@ function TheApp() {
   );
 }
 
-const topics: { title: string; line: string; modules: string[]; tint: string }[] = [
+const questions = [
   {
-    title: "Long life",
-    line: "Variants studied in long-lived people.",
-    modules: ["Longevity genetics"],
+    question: "What can I learn from my DNA?",
+    example: "Try a public genome first. Explore traits such as lactose tolerance and see which findings need confirmation.",
+    links: [["Open a sample report", "/report/#report-findings"], ["Browse traits", "/modules/#topic-body-and-traits"]],
     tint: "wed",
   },
   {
-    title: "Inherited disease risk",
-    line: "Known variants in hereditary cancer and heart genes.",
-    modules: ["Cancer", "Cardio"],
+    question: "What does age tell me?",
+    example: "Compare ages at first record for different conditions, then explore variants studied in long-lived people.",
+    links: [["Ages and risks", "/report/#report-ages"], ["Longevity modules", "/modules/#topic-long-life"]],
     tint: "mon",
   },
   {
-    title: "Medicines",
-    line: "How you may process common drugs.",
-    modules: ["Pharmacogenomics"],
+    question: "Do the scores agree?",
+    example: "Compare 106 models for LDL cholesterol and see which reference populations the app uses for each genome.",
+    links: [["Compare scores", "/report/#report-scores"], ["Check ancestry", "/report/#report-ancestry"]],
+    tint: "thu",
+  },
+  {
+    question: "How strong is the evidence?",
+    example: "Check how a genotype was obtained, what the study measured and which populations the researchers included.",
+    links: [["Inspect a finding", "/report/#report-variant"], ["Interpret results", "/report/#report-reading"]],
     tint: "fri",
   },
   {
-    title: "Body and traits",
-    line: "Blood group, lactose, iron storage, smell.",
-    modules: ["Blood Groups", "APOE type"],
+    question: "Can I compare a family?",
+    example: "Run the same modules across a cohort. Compare genotypes at one position and explore pairwise relatedness.",
+    links: [["Compare people", "/report/#report-compare"], ["Set up locally", "/start/#install"]],
     tint: "tue",
   },
   {
-    title: "Polygenic scores",
-    line: "Compare models for the same trait.",
-    modules: [],
-    tint: "thu",
+    question: "Can I test my own idea?",
+    example: "Turn a paper into a reusable module or explore a DNA change with the experimental KronGenome model.",
+    links: [["Build a module", "/contribute/#how-steps"], ["Try KronGenome", "/developers/#krongenome"]],
+    tint: "wed",
   },
-];
+] as const;
 
-function Topics() {
+function Questions() {
   return (
-    <section className="section section--tight topics" aria-labelledby="topics-title">
+    <section className="section section--tight" id="explore" aria-labelledby="questions-title">
       <div className="container">
-        <h2 id="topics-title">What you can read about yourself</h2>
-        <ul className="keys">
-          {topics.map((t) => (
-            <li key={t.title} className="plastic" style={{ ["--t" as string]: `var(--p-${t.tint})` }}>
-              <a href={t.title === "Polygenic scores" ? "/report/#report-scores" : "/modules/"}>
-                <h3>{t.title}</h3>
-                <p>{t.line}</p>
-                {t.modules.length > 0 ? (
-                  <span className="tags">
-                    {t.modules.map((m) => (
-                      <span key={m} className="tag">
-                        {m}
-                      </span>
-                    ))}
-                  </span>
-                ) : null}
-              </a>
+        <h2 id="questions-title">What would you like to explore?</h2>
+        <ul className="questions">
+          {questions.map(({ question, example, links, tint }) => (
+            <li key={question} className="plastic" style={{ ["--t" as string]: `var(--p-${tint})` }}>
+              <h3>{question}</h3>
+              <p>{example}</p>
+              <div>
+                {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+              </div>
             </li>
           ))}
         </ul>
@@ -284,10 +289,10 @@ export function HomePage({ assets }: { assets: Assets }) {
   return (
     <Chrome meta={{ path: "/", title: site.title, description: site.description, tab: "home" }} assets={assets}>
       <Hero />
+      <Questions />
       <WhatsNew />
       <TheApp />
       <GenomeMap />
-      <Topics />
       <Close />
     </Chrome>
   );

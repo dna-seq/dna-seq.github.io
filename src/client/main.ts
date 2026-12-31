@@ -16,7 +16,7 @@ function initSwitches(): void {
       });
       if (focus) tabs[index]?.focus();
       const panelId = tabs[index]?.getAttribute("aria-controls");
-      if (panelId && updateHash && panelId.startsWith("report-")) {
+      if (panelId && updateHash && /^(report|topic|how)-/.test(panelId)) {
         history.replaceState(null, "", "#" + panelId);
       }
     };
@@ -31,8 +31,9 @@ function initSwitches(): void {
     });
     const selectFromHash = () => {
       const index = tabs.findIndex(tab => tab.getAttribute("aria-controls") === location.hash.slice(1));
-      select(index < 0 ? 0 : index, false, false);
+      if (index >= 0) select(index, false, false);
     };
+    select(0, false, false);
     selectFromHash();
     window.addEventListener("hashchange", selectFromHash);
   }
