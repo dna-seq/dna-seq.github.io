@@ -192,24 +192,33 @@ function Subscribe() {
       <p>Get new Just-DNA-Lite posts in your inbox or feed reader.</p>
       <details>
         <summary>Subscribe by email</summary>
+        <p>Copy this feed address:</p>
+        <div className="feed-copy-box">
+          <code>{feed}</code>
+          <button type="button" hidden data-copy aria-live="polite">
+            Copy
+          </button>
+        </div>
         <p>
-          Copy the feed address below. Paste it into{" "}
+          Paste it into{" "}
           <a href={links.blogtrottr} target="_blank" rel="noopener noreferrer">
             Blogtrottr
           </a>
           , enter your email and choose a delivery schedule.
         </p>
-        <p>Blogtrottr manages your subscription. Its free plan includes ads.</p>
+        <p className="small">Blogtrottr manages your subscription. Its free plan includes ads.</p>
       </details>
       <a href={links.feedly + encodeURIComponent(feed)} target="_blank" rel="noopener noreferrer">
         Follow on Feedly ↗
       </a>
       <div className="feed-address">
         <a href="/blog/feed.xml">RSS feed</a>
-        <button type="button" hidden data-copy aria-live="polite">
-          Copy
-        </button>
-        <code>{feed}</code>
+        <div className="feed-copy-box">
+          <code>{feed}</code>
+          <button type="button" hidden data-copy aria-live="polite">
+            Copy
+          </button>
+        </div>
       </div>
     </aside>
   );
