@@ -43,11 +43,11 @@ const html = `<!doctype html>
     <svg class="sc-arrow" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
     <figure class="label">
       <div class="label-main">
-        <div class="label-head"><span>Longevity Map</span><span>rs2802292</span></div>
+        <div class="label-head"><span>Longevity genetics</span><span>rs2802292</span></div>
         <p class="label-gene">FOXO3</p>
-        <p class="label-row">Your genotype <b>G/T</b></p>
+        <p class="label-row">Genotype <b>G/T</b></p>
       </div>
-      <div class="label-stub"><span class="stamp">Protective<br>4 studies</span><span>Anton Kulaga’s public genome</span></div>
+      <div class="label-stub"><span class="stamp">Neutral<br>Tier B</span><span>Anton Kulaga’s public genome</span></div>
     </figure>
   </div>
 </div></body></html>`;

@@ -3,17 +3,55 @@ import { links } from "../site.ts";
 import { Banner, Shot, Switch } from "../components/bits.tsx";
 import { Chrome } from "../components/Chrome.tsx";
 
-const facts: [string, string][] = [
-  ["Evidence you can follow", "rsIDs link to dbSNP, studies to PubMed."],
-  ["Results in a sentence", "Blood group or APOE type as one plain answer."],
-  ["Gaps are labelled", "Inferred genotypes and skipped modules say so."],
-];
-
-const cautions: [string, string][] = [
-  ["Not a diagnosis", "Health decisions belong with a clinician or a genetic counsellor."],
-  ["Red labels are common", "Healthy genomes carry variants once called pathogenic."],
-  ["A score is a place on a chart", "Lifestyle often matters more than any common variant."],
-  ["Worried? Ask a doctor", "A finding that matches your family history needs a clinical test."],
+const views = [
+  {
+    id: "findings", label: "Overview", title: "Start with one person",
+    text: "Open Reports and choose a person’s report. The Overview brings together findings from the modules you ran. Start with “Worth confirming with a doctor” or jump to a topic such as drug response or longevity.",
+    note: "Check who the result applies to and whether the app read the genotype directly or inferred it. Confirm any finding with a clinician before changing treatment.",
+    image: "3-report-opening", height: 2344,
+    alt: "Anton Kulaga’s report with topic tabs and an example of a partly inferred drug response in the Overview.",
+    caption: "The Overview of Anton Kulaga’s public genome.",
+  },
+  {
+    id: "variant", label: "One finding", title: "What does G/T mean here?",
+    text: "In Longevity genetics, open rs2802292 in the FOXO3 region. The file shows one G and one T. The module uses this combination as the comparison group and labels its direction neutral.",
+    note: "Tier B describes the evidence. To see what the researchers measured, expand the row and follow the PubMed links to the studies and populations behind it.",
+    image: "4-report-row", height: 2265,
+    alt: "Expanded rs2802292 row with a directly read G/T genotype, evidence tier B, study estimate and supporting papers.",
+    caption: "The finding on the home page, expanded in Longevity genetics 3.1.0.",
+  },
+  {
+    id: "compare", label: "Compare people", title: "One position, two people",
+    text: "Open the Anton & Livia cohort and choose New analysis. Run the same modules for both people, then open the comparison in Reports. Each person has a column, so you can read across a row to compare their genotypes.",
+    note: "In the first LPA row, one genotype was inferred and the other was read directly. The Family tab answers a separate question, showing estimated relatedness for each pair in a cohort.",
+    image: "1-cohort-interface", height: 2573,
+    alt: "The cohort workspace above a coronary artery disease comparison with two LPA rows and separate results for Anton and Livia.",
+    caption: "The cohort and its comparison report. Each row links to the studies behind it.",
+  },
+  {
+    id: "ages", label: "Ages and risks", title: "When does a condition first appear in the records?",
+    text: "Read across a row. In the English records, the dot marks the median age at first record and the bar spans the middle half of people. The dotted lines show the ages of the two people in this example.",
+    note: "Beside the chart, the report shows the single variant with the largest reported increase in odds for each person, where available. It does not add the variants together or predict when someone will develop a condition.",
+    image: "6-ages-and-risks", height: 2149,
+    alt: "Age ranges at first record for 13 conditions in England, alongside Anton’s and Livia’s variants and reported odds.",
+    caption: "The first 13 conditions in the England section. The report lists Finnish hospital records separately and flags missing ages.",
+  },
+  {
+    id: "scores", label: "Polygenic scores", title: "How much do the models agree?",
+    text: "Search by trait or PGS Catalog ID and score everyone in a cohort. Here, 106 models for LDL cholesterol put the same two genomes at different points on the chart.",
+    note: "Each dashed line represents one model. The solid line marks each person’s median. A percentile describes a position in a reference group. It cannot tell you a blood cholesterol level.",
+    image: "5-ldl-scores", height: 2113,
+    alt: "LDL cholesterol score distributions for two genomes, with median percentiles of 1 and 47 in the selected reference group.",
+    caption: "The same 106 LDL cholesterol models applied to both public genomes.",
+  },
+  {
+    id: "ancestry", label: "Ancestry", title: "Which reference group fits?",
+    text: "The Ancestry tab compares each genome with reference samples. The broad group helps the app choose a comparison population for polygenic scores.",
+    note: "Look for a weak match or a warning that no group fits closely. The panel covers only some populations. A close match cannot establish where someone’s ancestors lived.",
+    image: "s-ancestry", height: 3144,
+    alt: "Ancestry results for two genomes showing broad groups, nearest European reference groups and a weak placement warning.",
+    caption: "The same broad group can include people with different matches in a smaller panel.",
+  },
 ];
 
 export function ReportPage({ assets }: { assets: Assets }) {
@@ -22,100 +60,56 @@ export function ReportPage({ assets }: { assets: Assets }) {
       meta={{
         path: "/report/",
         title: "Your report, Just-DNA",
-        description: "What a Just-DNA-Lite report shows: your genotype, what it means and the studies behind it, results in plain sentences, polygenic scores, and how to read them.",
+        description: "Explore a personal report, trace a finding to its studies and compare two public genomes, ages at first record, polygenic scores and ancestry estimates.",
         tab: "report",
       }}
       assets={assets}
     >
-      <Banner title="Every finding names its studies." lead="Your genotype, what it means, and the papers behind it.">
-        <a className="btn btn--primary" href={links.demo}>
-          Try the demo
-        </a>
+      <Banner title="Read a report, one finding at a time." lead="Follow two public genomes through Just-DNA-Lite, from the overview to the studies behind a single result.">
+        <a className="btn btn--primary" href={links.demo}>Try the demo</a>
       </Banner>
-
-      <section className="section section--flush" aria-labelledby="parts-title">
-        <div className="container">
-          <h2 id="parts-title" className="visually-hidden">
-            What a report holds
-          </h2>
+      <section className="section section--flush" aria-label="Report examples">
+        <div className="container report-tour">
           <Switch
             id="report"
-            label="What a report holds"
-            panels={[
-              {
-                id: "findings",
-                label: "Findings",
-                body: (
-                  <div className="workbench">
-                    <Shot
-                      slot="report"
-                      src="/img/report.webp"
-                      alt="The Longevity Variants report: totals of matched variants, then a table with genotype, zygosity and weight, and one FOXO3 finding opened to its conclusion and direction."
-                      width={1400}
-                      height={821}
-                      priority
-                      className="shot--wide"
-                    />
-                    <dl className="facts">
-                      {facts.map(([title, line]) => (
-                        <div key={title}>
-                          <dt>{title}</dt>
-                          <dd>{line}</dd>
-                        </div>
-                      ))}
-                    </dl>
+            label="Report examples"
+            panels={[...views.map((view, index) => ({
+              id: view.id,
+              label: view.label,
+              body: (
+                <div className="split split--top">
+                  <div className="split-copy">
+                    <h2 className="panel-head">{view.title}</h2>
+                    <p className="lead">{view.text}</p>
+                    <p>{view.note}</p>
+                    <a href={links.liteScience}>Understanding your genome</a>
                   </div>
-                ),
-              },
-              {
-                id: "scores",
-                label: "Polygenic scores",
-                body: (
-                  <div className="split">
-                    <div className="split-copy">
-                      <h3 className="panel-head">Every score model, side by side</h3>
-                      <p>
-                        Different studies built different models for one trait, and they often disagree.{" "}
-                        <a href={links.prs}>just-prs</a> scores your genome with each PGS Catalog model.
-                      </p>
-                      <p className="note">Most models come from studies of European ancestry.</p>
-                    </div>
-                    <Shot
-                      slot="scores"
-                      src="/img/prs-ldl.webp"
-                      alt="A polygenic score report for LDL cholesterol: summary tiles above a bell curve with each model’s position marked."
-                      width={1300}
-                      height={944}
-                      className="shot--tall"
-                      caption="101 LDL cholesterol models for one public genome."
-                    />
+                  <Shot slot={view.id} src={`/img/${view.image}.webp`} alt={view.alt}
+                    width={2100} height={view.height} priority={index === 0} caption={view.caption} />
+                </div>
+              ),
+            })), {
+              id: "reading", label: "How to read it",
+              body: (
+                <div className="rows-layout">
+                  <div className="split-copy">
+                    <h2 className="panel-head">Before acting on a result</h2>
+                    <a href={links.liteScience}>Understanding your genome</a>
                   </div>
-                ),
-              },
-              {
-                id: "reading",
-                label: "How to read it",
-                body: (
-                  <div className="rows-layout">
-                    <div>
-                      <h3 className="panel-head">Before you read a result as news</h3>
-                      <p className="rows-more">
-                        <a href={links.liteScience}>Understanding your genome</a>
-                      </p>
-                    </div>
-                    <dl className="rows">
-                      {cautions.map(([title, line]) => (
-                        <div key={title}>
-                          <dt>{title}</dt>
-                          <dd>{line}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                ),
-              },
-            ]}
+                  <dl className="rows">
+                    <div><dt>Check the genotype</dt><dd>Look for a direct reading, an inference or a gap in the file. Missing data can leave several possible answers.</dd></div>
+                    <div><dt>Follow the evidence</dt><dd>Check which population the study included, how it measured the trait and whether other papers agree.</dd></div>
+                    <div><dt>Read the scale</dt><dd>A percentile ranks a score within a group. It does not give the probability that you will develop a condition.</dd></div>
+                    <div><dt>Confirm important findings</dt><dd>Discuss health concerns with a clinician or genetic counsellor before making decisions based on a report.</dd></div>
+                  </dl>
+                </div>
+              ),
+            }]}
           />
+          <p className="caption">
+            Examples from <a href={links.zenodoAnton}>Anton Kulaga (CC0)</a> and{" "}
+            <a href={links.zenodoLivia}>Livia Zaharia (CC BY 4.0)</a>. For research and education only.
+          </p>
         </div>
       </section>
     </Chrome>

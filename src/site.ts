@@ -9,6 +9,8 @@ export const links = {
 
   org: "https://github.com/dna-seq",
   lite: "https://github.com/dna-seq/just-dna-lite",
+  kron: "https://huggingface.co/just-dna-seq/KronGenome-64bp-10x6h",
+  chips: "https://github.com/dna-seq/just-dna-lite/blob/main/docs/CHIP_FILES.md",
   liteFaq: "https://github.com/dna-seq/just-dna-lite/blob/main/docs/FAQ.md",
   liteScience: "https://github.com/dna-seq/just-dna-lite/blob/main/docs/SCIENCE_LITERACY.md",
   liteMcp: "https://github.com/dna-seq/just-dna-lite/blob/main/docs/MCP_SERVER.md",
@@ -55,6 +57,6 @@ export const site = {
   name: "Just-DNA",
   title: "Just-DNA: see what published studies say about your genome",
   description:
-    "Free, open-source personal genomics. Just-DNA-Lite reads your genome file against studies on longevity, health risks, medicines and traits, on your own computer, and shows the papers behind every finding.",
+    "Compare genomes locally with Just-DNA-Lite. Explore age-related findings, polygenic scores, multispecies modules and experimental KronGenome predictions.",
   socialImage: "/img/social-card.png",
 } as const;

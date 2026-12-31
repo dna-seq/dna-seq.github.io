@@ -16,14 +16,14 @@ The site is seven tabs, one page each, written for people reading their own geno
 | Tab | Path | For |
 |---|---|---|
 | Home | `/` | anyone curious about their genome |
-| Your report | `/report/` | what a report shows, polygenic scores, how to read a result |
+| Your report | `/report/` | individual findings, cohort comparisons, polygenic scores and ancestry |
 | Modules | `/modules/` | the catalog, grouped by topic |
 | Get started | `/start/` | getting a genome file, installing, the demo |
 | Contribute | `/contribute/` | writing and publishing modules with just-module-creator |
 | Developers | `/developers/` | libraries, AI assistant plugins and MCP servers, repositories |
 | About | `/about/` | why the project exists, its people; `/history/` covers the first generation |
 
-Longer pages split into tabs of their own; each has an address (`/report/#scores`).
+Longer pages split into tabs of their own; each has an address (`/report/#report-scores`).
 
 ## Develop
 
@@ -75,6 +75,7 @@ the same name as a repository that publishes Pages.
 
 ## Images
 
-Screenshots in `public/img/` come from the Just-DNA-Lite paper figures and the app, run on the authors'
+Report and catalog WebPs in `public/img/` use [manuscript v0.9 figures 1, 3, 4, 5, 6, S2 and S3](https://github.com/dna-seq/just-dna-lite/tree/8d05785c16f472065acef56846b802daf58174be/docs/manuscript/v0.9/figures)
+at 2100 px wide. The cohort and sample editor use the same revision’s `images/` screenshots of the authors’
 public genomes. `bun run build && bun scripts/social-card.ts` re-renders `public/img/social-card.png`
 (the link preview) from the site's own stylesheet; it needs a local Chrome.

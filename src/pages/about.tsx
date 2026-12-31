@@ -13,7 +13,7 @@ const timeline: [string, string][] = [
   ["2022", "Just-DNA-Seq: longevity, cancer, heart and drug modules for OakVar."],
   ["2024", "The first generation is published on arXiv."],
   ["2025", "Just-DNA-Lite begins, with modules as data."],
-  ["2026", "The catalog, the plugins and the public demo ship."],
+  ["2026", "Just-DNA-Lite adds cohort reports, age comparisons, multispecies modules and experimental KronGenome predictions."],
 ];
 
 const people: [string, string?][] = [

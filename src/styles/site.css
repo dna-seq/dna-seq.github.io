@@ -1,5 +1,5 @@
 /* Hallmark · shape: Map / Diagram (/), Workbench (/report/), Index (/modules/), Narrative Workflow (/start/), Split Studio (/contribute/), Ecosystem Index (/developers/), Long Document (/about/, /history/) · genre: modern-minimal · theme: Dose (deal 1/3, seed open-source-personal-genomics-read-22cb·0c4183c5·2026-10-31·r0) · job: try · draw: 4d3e28
- * hero: Banner (/report/, /modules/, /start/, /contribute/, /developers/, /about/, /history/, /404.html), Corridor (/) · nav: masthead over a tab row · footer: statement · imagery: screenshots 4 (the app and its paper figures, from the project), the report label built in the hero · signature: one line of a genome file becoming its report label, stamped protective · dose: white, light still
+ * hero: Banner (/report/, /modules/, /start/, /contribute/, /developers/, /about/, /history/, /404.html), Corridor (/) · nav: masthead over a tab row · footer: statement · imagery: screenshots (the app and its paper figures, from the project), the report label built in the hero · signature: one line of a genome file becoming its report label, stamped with the evidence tier · dose: white, light still
  * axes: light/grotesk-sans/chromatic-green · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: E, seven tab pages on one stylesheet; each page kept to three or four sections so a tab reads in about two screens */
 /* Hallmark · dismissed 77 · section count: each tab page holds three or four sections because the owner asked for tabs instead of one long scroll */
@@ -134,7 +134,7 @@ a:not([class]):hover { text-decoration-color: var(--color-accent); }
 
 /* Product captures, framed in the theme and never filtered. */
 .shot { display: grid; gap: var(--space-sm); margin: 0; min-width: 0; }
-.shot-frame { aspect-ratio: var(--ratio, 16 / 10); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+.shot-frame { display: block; cursor: zoom-in; border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
 .shot-frame[data-kind="product"] > img { filter: none; object-position: 0% 0%; outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; border-radius: inherit; }
 .shot figcaption, .caption { font-size: var(--text-sm); color: var(--color-ink-2); max-width: 60ch; }
 
@@ -230,16 +230,12 @@ html:not(.js) .switch-panel + .switch-panel { margin-top: var(--space-xl); }
 .split--wide-visual { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
 .split-copy { display: grid; gap: var(--space-lg); justify-items: start; }
 .split-copy h2 { max-width: 16ch; }
-.shot--tall .shot-frame { --ratio: 1300 / 944; }
-.shot--wide .shot-frame { --ratio: 1400 / 760; }
-.shot--strip .shot-frame { --ratio: 1400 / 398; }
-.shot--app .shot-frame { --ratio: 1446 / 1060; }
-
-.workbench { display: grid; gap: var(--space-2xl); }
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin: 0; }
-.facts > div { display: grid; align-content: start; gap: var(--space-xs); padding-top: var(--space-md); border-top: 1px solid var(--color-rule); }
-.facts dt, .rows dt, .habits dt { font-family: var(--font-display); font-weight: 700; font-size: var(--text-title); letter-spacing: var(--tracking-display); line-height: 1.2; }
-.facts dd, .rows dd, .habits dd { margin: 0; color: var(--color-ink-2); }
+.report-tour .seg, [aria-labelledby="topics-title"] .seg { flex-wrap: wrap; }
+.report-tour [role="tabpanel"] { scroll-margin-top: 9rem; }
+.report-tour > .caption { margin-top: var(--space-xl); }
+.shot-frame:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
+.rows dt, .habits dt { font-family: var(--font-display); font-weight: 700; font-size: var(--text-title); letter-spacing: var(--tracking-display); line-height: 1.2; }
+.rows dd, .habits dd { margin: 0; color: var(--color-ink-2); }
 
 .rows-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: start; }
 .rows-layout h2 { max-width: 14ch; }
@@ -308,7 +304,7 @@ html:not(.js) .switch-panel + .switch-panel { margin-top: var(--space-xl); }
 
 @media (max-width: 60rem) {
   .split, .split--wide-visual, .rows-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
-  .facts, .habits, .archive { grid-template-columns: minmax(0, 1fr); }
+  .habits, .archive { grid-template-columns: minmax(0, 1fr); }
   .stage { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); padding: var(--space-lg); }
   .stage-copy::before { font-size: var(--text-2xl); }
   .rows > * { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }

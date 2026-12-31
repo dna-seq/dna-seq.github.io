@@ -1,6 +1,6 @@
 import type { Assets } from "../page-types.ts";
 import { links } from "../site.ts";
-import { Banner, Code, Play, Switch } from "../components/bits.tsx";
+import { Banner, Code, Shot, Switch } from "../components/bits.tsx";
 import { Chrome } from "../components/Chrome.tsx";
 
 export function StartPage({ assets }: { assets: Assets }) {
@@ -9,12 +9,12 @@ export function StartPage({ assets }: { assets: Assets }) {
       meta={{
         path: "/start/",
         title: "Get started, Just-DNA",
-        description: "Get a genome file, install Just-DNA-Lite on Linux, macOS or Windows, and read your first report. The public demo needs neither.",
+        description: "Get a genome file, install Just-DNA-Lite on Linux, macOS or Windows, and read your first report. The demo includes public genomes.",
         tab: "start",
       }}
       assets={assets}
     >
-      <Banner title="Your first report in three steps." lead="You need a genome file and a computer. The demo needs neither.">
+      <Banner title="Your first report in three steps." lead="Use a public genome in the demo or run the app on your computer.">
         <a className="btn btn--primary" href={links.demo}>
           Try the demo
         </a>
@@ -24,10 +24,12 @@ export function StartPage({ assets }: { assets: Assets }) {
         <ol className="container stages">
           <li className="plastic stage" style={{ ["--t" as string]: "var(--p-wed)" }}>
             <div className="stage-copy">
-              <h2>Get your genome file</h2>
+              <h2>Choose a sample</h2>
               <p>
-                Order whole-genome sequencing from a service that lets you download a GRCh38 VCF, such as DNA
-                Complete, Dante Labs or Sequencing.com. Chip files like 23andMe are planned, not supported yet.
+                Use a whole-genome or exome file (.vcf or .vcf.gz) on GRCh38, or try the built-in Anton &amp; Livia example cohort.
+              </p>
+              <p>
+                For GRCh37 or raw 23andMe and AncestryDNA files (.txt or .zip), run <code>uv run pipelines prepare-liftover</code> after installation. <a href={links.chips}>Chip files</a> cover fewer positions, so most scores lack percentiles.
               </p>
             </div>
             <div className="stage-side">
@@ -49,7 +51,7 @@ export function StartPage({ assets }: { assets: Assets }) {
             <div className="stage-copy">
               <h2>Install Just-DNA-Lite</h2>
               <p>
-                Install <a href={links.uv}>uv</a> once, then run four commands. The app opens at localhost:3000.
+                With Git and <a href={links.uv}>uv</a> installed, run these commands. The first launch builds the interface. Open the address printed in the terminal, usually <code>http://localhost:3007</code>.
               </p>
             </div>
             <div className="stage-side">
@@ -85,20 +87,17 @@ podman-compose up --build`}</Code>
             <div className="stage-copy">
               <h2>Choose topics and read</h2>
               <p>
-                Pick modules and start. The ten default modules take about a minute on one workstation.
+                Open Sample editor to upload a VCF or import a public genome from Zenodo. Select a sample or cohort, choose New analysis, then pick modules. Follow progress in Analysis runs and open the results in Reports.
               </p>
               <p className="small">
                 Questions? The <a href={links.liteFaq}>FAQ</a> and <a href={links.liteScience}>Understanding your genome</a>.
               </p>
             </div>
-            <a className="video stage-side" href={links.tutorial}>
-              <span className="video-frame" data-slot="start-tutorial" data-kind="product" data-alt="The video tutorial's opening frame">
-                <img src="/img/tutorial.webp" alt="" width={1280} height={720} loading="lazy" />
-              </span>
-              <span className="video-caption">
-                <Play size={20} /> Watch the video tutorial
-              </span>
-            </a>
+            <div className="stage-side">
+              <Shot slot="sample-editor" src="/img/sample_editor.webp" width={1500} height={515}
+                alt="Sample editor showing Import from Zenodo, a VCF upload button and two public samples."
+                caption="Paste a Zenodo link, DOI or record number into Import from Zenodo." />
+            </div>
           </li>
         </ol>
       </section>

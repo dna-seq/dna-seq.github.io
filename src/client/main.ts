@@ -6,7 +6,7 @@
 function initSwitches(): void {
   for (const root of document.querySelectorAll<HTMLElement>("[data-switch]")) {
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-    const select = (index: number, focus: boolean): void => {
+    const select = (index: number, focus: boolean, updateHash = true): void => {
       tabs.forEach((tab, i) => {
         const on = i === index;
         tab.setAttribute("aria-selected", String(on));
@@ -15,6 +15,10 @@ function initSwitches(): void {
         if (panel) panel.hidden = !on;
       });
       if (focus) tabs[index]?.focus();
+      const panelId = tabs[index]?.getAttribute("aria-controls");
+      if (panelId && updateHash && panelId.startsWith("report-")) {
+        history.replaceState(null, "", "#" + panelId);
+      }
     };
     tabs.forEach((tab, i) => {
       tab.addEventListener("click", () => select(i, false));
@@ -25,7 +29,12 @@ function initSwitches(): void {
         select((i + step + tabs.length) % tabs.length, true);
       });
     });
-    select(0, false);
+    const selectFromHash = () => {
+      const index = tabs.findIndex(tab => tab.getAttribute("aria-controls") === location.hash.slice(1));
+      select(index < 0 ? 0 : index, false, false);
+    };
+    selectFromHash();
+    window.addEventListener("hashchange", selectFromHash);
   }
 }
 

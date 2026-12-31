@@ -101,7 +101,7 @@ export function Shot({
 }) {
   return (
     <figure className={`shot ${className ?? ""}`}>
-      <div className="shot-frame" data-slot={slot} data-kind="product" data-alt={alt}>
+      <a href={src} style={{ aspectRatio: width / height }} className="shot-frame" data-slot={slot} data-kind="product" data-alt={alt}>
         <img
           src={src}
           alt={alt}
@@ -111,8 +111,8 @@ export function Shot({
           fetchPriority={priority ? "high" : undefined}
           style={position ? { objectPosition: position } : undefined}
         />
-      </div>
-      {caption ? <figcaption>{caption}</figcaption> : null}
+      </a>
+      <figcaption>{caption} <a href={src}>View full size</a></figcaption>
     </figure>
   );
 }

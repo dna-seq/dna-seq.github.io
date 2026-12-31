@@ -15,7 +15,7 @@ function Hero() {
           <br />
           on your own computer.
         </h1>
-        <p className="lead">See what published studies say about your DNA, without uploading it.</p>
+        <p className="lead">Explore one genome or compare several with Just-DNA-Lite. <a href="#new">See what’s new</a>.</p>
         <div className="actions">
           <a className="btn btn--primary" href={links.demo}>
             Try the demo
@@ -35,21 +35,21 @@ function Hero() {
         <span className="before-after-arrow">
           <ArrowRight size={32} />
         </span>
-        <figure className="label" aria-label="The same position in the Longevity Map report: FOXO3, rs2802292, genotype G/T, protective in four studies">
+        <figure className="label" aria-label="The same position in the Longevity genetics report: FOXO3, rs2802292, genotype G/T, neutral, evidence tier B">
           <div className="label-main">
             <div className="label-head">
-              <span>Longevity Map</span>
+              <span>Longevity genetics</span>
               <span>rs2802292</span>
             </div>
             <p className="label-gene">FOXO3</p>
             <p className="label-row">
-              Your genotype <b>G/T</b>
+              Genotype <b>G/T</b>
             </p>
           </div>
           <div className="label-stub">
             <span className="stamp">
-              Protective
-              <br />4 studies
+              Neutral
+              <br />Tier B
             </span>
             <span>Anton Kulaga’s public genome</span>
           </div>
@@ -138,27 +138,65 @@ function GenomeMap() {
   );
 }
 
-/** The app itself, as it looks after a genome is uploaded. */
+function WhatsNew() {
+  return (
+    <section className="section" id="new" aria-labelledby="new-title">
+      <div className="container rows-layout">
+        <div className="split-copy">
+          <h2 id="new-title">What’s new since June 2026</h2>
+          <p className="lead">
+            In June, we highlighted five built-in topics. The <a href="/modules/">public catalog</a> now
+            lists {catalog.modules.length} modules, from sleep and drug response to traits in cats and dogs.
+          </p>
+          <a className="btn" href="/report/">Explore the new reports</a>
+        </div>
+        <dl className="rows">
+          <div>
+            <dt><a href="/report/#report-ages">Variants by age</a></dt>
+            <dd>See when a condition first appeared in population records alongside the variants reported for each person.</dd>
+          </div>
+          <div>
+            <dt><a href="/developers/#krongenome">KronGenome</a></dt>
+            <dd>Our genomic foundation model is still in development. You can already run it locally to explore how a single DNA change might affect RNA splicing or DNA accessibility.</dd>
+          </div>
+          <div>
+            <dt><a href="/modules/#species">Multiple species</a></dt>
+            <dd>Just-DNA-Lite matches samples to modules for their species and reference genome. Cat and dog modules cover coat traits and inherited conditions.</dd>
+          </div>
+          <div>
+            <dt><a href="/report/#report-compare">Cohorts and family comparisons</a></dt>
+            <dd>Run one analysis for a group, compare findings side by side and see how closely each pair is related.</dd>
+          </div>
+          <div>
+            <dt><a href="/report/#report-scores">Scores and ancestry</a></dt>
+            <dd>Compare models for the same trait and check how closely each genome matches the reference group.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+
 function TheApp() {
   return (
     <section className="section section--well" aria-labelledby="app-title">
       <div className="container split split--wide-visual">
         <div className="split-copy">
-          <h2 id="app-title">This is the app.</h2>
-          <p className="lead">It cleans up your file and shows what it kept before anything is matched.</p>
-          <p>Polygenic scores, annotated files and reports each have a tab of their own.</p>
-          <a className="btn" href="/report/">
-            What a report shows
+          <h2 id="app-title">Compare two genomes.</h2>
+          <p className="lead">Open the Anton &amp; Livia example to try a cohort, a group of samples you can analyse together.</p>
+          <p>Choose the same modules for everyone. Open a comparison to see where genotypes differ, then follow a finding back to the study.</p>
+          <a className="btn" href="/report/#report-compare">
+            See the comparison
           </a>
         </div>
         <Shot
           slot="app"
-          src="/img/app-ui.webp"
-          alt="The Just-DNA-Lite Annotation page for antonkulaga.vcf: tabs for Input, Polygenic Risk Scores, Annotated Files, Reports and Analysis Tools, the quality filters applied, and the first rows of the normalized VCF."
-          width={1446}
-          height={1211}
-          className="shot--app"
-          caption="Anton Kulaga's public genome after upload: the quality filters kept 4,257,537 of 6,079,744 variants."
+          src="/img/cohort_about.webp"
+          alt="About cohort lists two public genomes, the modules run on each and sequencing quality."
+          width={1500}
+          height={950}
+          caption="Public genomes of Anton Kulaga (CC0) and Livia Zaharia (CC BY 4.0)."
         />
       </div>
     </section>
@@ -169,7 +207,7 @@ const topics: { title: string; line: string; modules: string[]; tint: string }[]
   {
     title: "Long life",
     line: "Variants studied in long-lived people.",
-    modules: ["Longevity Map"],
+    modules: ["Longevity genetics"],
     tint: "wed",
   },
   {
@@ -192,7 +230,7 @@ const topics: { title: string; line: string; modules: string[]; tint: string }[]
   },
   {
     title: "Polygenic scores",
-    line: "Every published model for a trait.",
+    line: "Compare models for the same trait.",
     modules: [],
     tint: "thu",
   },
@@ -206,7 +244,7 @@ function Topics() {
         <ul className="keys">
           {topics.map((t) => (
             <li key={t.title} className="plastic" style={{ ["--t" as string]: `var(--p-${t.tint})` }}>
-              <a href={t.title === "Polygenic scores" ? "/report/" : "/modules/"}>
+              <a href={t.title === "Polygenic scores" ? "/report/#report-scores" : "/modules/"}>
                 <h3>{t.title}</h3>
                 <p>{t.line}</p>
                 {t.modules.length > 0 ? (
@@ -252,7 +290,7 @@ function Close() {
             <img src="/img/tutorial.webp" alt="" width={1280} height={720} loading="lazy" />
           </span>
           <span className="video-caption">
-            <Play size={20} /> Watch the video tutorial
+            <Play size={20} /> Watch the tutorial for the previous interface
           </span>
         </a>
       </div>
@@ -264,8 +302,9 @@ export function HomePage({ assets }: { assets: Assets }) {
   return (
     <Chrome meta={{ path: "/", title: site.title, description: site.description, tab: "home" }} assets={assets}>
       <Hero />
-      <GenomeMap />
+      <WhatsNew />
       <TheApp />
+      <GenomeMap />
       <Topics />
       <Close />
     </Chrome>
