@@ -54,7 +54,7 @@
         "bullets": [
           "**[Annotation modules as data](/blog/catalog/):** `just-dna-format`, `just-dna-compiler`, `just-dna-enricher`, and the open [Module Registry](https://module-registry.just-dna.life/ui/).",
           "**[128×–181× faster local annotation](/blog/fast-local-engine/):** `just-vcf`, Polars 2, DuckDB, Dagster, GIAB-masked reference restoration, and companion raw-read workflows in [just-pipelines](https://github.com/dna-seq/just-pipelines).",
-          "**[Rebuilding the web stack](/blog/astro-solid-ui/):** [MitoAge 2](https://just-dna.life/mitoage/) (2,344 animal species) and moving `just-dna-lite` from Reflex to Astro + SolidJS + FastAPI.",
+          "**[Rebuilding the web stack](/blog/astro-solid-ui/):** Moving `just-dna-lite` from Reflex to Astro + SolidJS + FastAPI with AppLocker-safe launchers and SQLite keepalive.",
           "**[Pharmacogenomics, APOE & evidence-first reports](/blog/pharmacogenomics-and-reports/):** Star-allele calling validated against CDC GeT-RM, carrier vs dominant ClinVar framing, and [Longevity genetics](https://module-registry.just-dna.life/ui/#/m/just-dna-seq/longevitymap) v3.1.0 ([Medicines](https://module-registry.just-dna.life/ui/#/m/just-dna-seq/drug_response), [Statins](https://module-registry.just-dna.life/ui/#/m/just-dna-seq/statin_response), [Pathogenic](https://module-registry.just-dna.life/ui/#/m/just-dna-seq/pathogenic)).",
           "**[What we tested on GRCh37 liftover, chips & exomes](/blog/grch37-liftover-and-chips/):** 100k-site build detection for headerless VCFs, Ensembl liftover, 23andMe and AncestryDNA exports, and the 90% partial-file PRS gate.",
           "**[Cohort workspace & side-by-side comparison reports](/blog/cohorts/):** Automatic module-version settling, unread-site tracking, Tabulator grids, and our [7-person public cohort report](/cohort/).",
@@ -99,7 +99,7 @@
           "**2. Recruit independent domain experts to review our default modules and PGS directions.** Human peer review of AI-assisted curations and our 2,000+ polygenic score directions is our single biggest scientific need in 2027. We plan to add visible reviewer sign-offs directly inside the [Module Registry](https://module-registry.just-dna.life/ui/).",
           "**3. Calibrate and validate across larger, more diverse cohorts, including ROGEN.** Move beyond small public test sets to larger GRCh38 cohorts across ancestries, including population-calibrated polygenic scores planned for Romania's ROGEN genomic cohort (~5,000 genomes) as sequencing progresses.",
           "**4. Support `T2T-CHM13`, test more consumer chip formats, and improve KronGenome.** Add telomere-to-telomere (`T2T-CHM13`) human genome support, benchmark additional chip formats (MyHeritage, FamilyTreeDNA, Living DNA) before enabling them, and ship stronger open-weight KronGenome checkpoints.",
-          "**5. Connect our local multi-omics and multi-species tools.** First, wire raw-read variant calling in [just-pipelines](https://github.com/dna-seq/just-pipelines) (which already outputs GRCh38 VCFs) directly into `just-dna-lite` workflows, alongside epigenetic methylation clocks ([just-biomarkers](https://github.com/dna-seq/just-biomarkers)), comparative longevity ([MitoAge 2](https://just-dna.life/mitoage/)), and expanded veterinary and model-organism modules."
+          "**5. Connect our local multi-omics and multi-species tools.** First, wire raw-read variant calling in [just-pipelines](https://github.com/dna-seq/just-pipelines) (which already outputs GRCh38 VCFs) directly into `just-dna-lite` workflows, alongside epigenetic methylation clocks ([just-biomarkers](https://github.com/dna-seq/just-biomarkers)) and expanded veterinary and model-organism modules."
         ],
         "note": "Thank you to every co-author, module publisher, beta tester, and critic who filed an issue, shared a public genome, or challenged an assumption in 2026. Happy New Year from the Just-DNA-Seq team."
       },
@@ -616,29 +616,28 @@
     "slug": "astro-solid-ui",
     "date": "2026-09-24",
     "published": "2026-12-31",
-    "topic": "Web Stack & Ecosystem",
-    "title": "Rebuilding the web stack: MitoAge 2 and moving Just-DNA-Lite from Reflex to Astro, SolidJS, and FastAPI",
-    "lead": "Our earlier Reflex web interface compiled Python into React — bringing event-loop stalls, fork deadlocks, slow startup, and fragile Node.js dependencies on end-user machines. After proving out a clean Astro + SolidJS + bun stack in MitoAge 2 (2,344 animal species), we replaced the Reflex UI completely with a typed FastAPI backend serving a pre-built Astro + SolidJS cohort app.",
-    "image": "/img/blog/mitoage-2.webp",
+    "topic": "Web Stack & Architecture",
+    "title": "Rebuilding the web interface: moving Just-DNA-Lite from Reflex to Astro, SolidJS, and FastAPI",
+    "lead": "Our earlier Reflex web interface compiled Python into React, bringing event-loop stalls, fork deadlocks, slow startup, and fragile Node.js dependencies on end-user machines. We replaced the Reflex UI completely with a typed FastAPI backend serving a pre-built Astro + SolidJS cohort app built with bun.",
+    "image": "/img/blog/reports-tab.webp",
     "width": 2000,
-    "height": 1250,
-    "alt": "The redesigned MitoAge 2 web application built with Astro and SolidJS, featuring 2,344 species with complete mtDNA across 23 classes and 176 orders.",
-    "caption": "MitoAge 2 (just-dna.life/mitoage/) proved the Astro + SolidJS + bun architecture on 2,344 animal mitochondrial genomes before we brought the same stack into Just-DNA-Lite.",
+    "height": 1190,
+    "alt": "The Reports tab inside the new Astro + SolidJS interface showing active run counter in the top right, Local model bar, cohort comparison report button, and individual downloadable reports.",
+    "caption": "The new Astro + SolidJS interface stays responsive even while heavy background annotation jobs are running (top-right live status indicator).",
     "sections": [
       {
         "id": "what-it-is",
         "heading": "What it is and why it matters",
         "paragraphs": [
-          "Two major web rebuilds came together in the second half of 2026. First, we rebuilt **MitoAge 2** ([just-dna.life/mitoage/](https://just-dna.life/mitoage/)), our comparative database of mitochondrial DNA composition and animal maximum lifespan — expanding it from 922 species in the 2016 publication to **2,344 species** across 23 classes and 176 orders so researchers can test hypotheses about mtDNA base composition, codon usage and evolutionary longevity on a fast, static Astro + SolidJS + D3 stack built with `bun`.",
-          "Meanwhile, maintaining `just-dna-lite`'s Python-to-React Reflex frontend had become a constant drag: roughly a third of our engineering rules existed solely to work around Reflex state locks, background-event boilerplate, Granian/Polars fork deadlocks, and SSR bundle patches. In December — at a moment when high-profile consumer-genomics privacy debates ([Gerke et al., 2025, NEJM](https://doi.org/10.1056/NEJMp2415835); [Ram et al., 2025, Science](https://doi.org/10.1126/science.adz7229); [LoTempio et al., 2025, Nature Genetics](https://doi.org/10.1038/s41588-025-02423-8)) underscored why personal genome software must run reliably on users' own hardware — we executed our staged rewrite (`docs/UI_REWRITE_PLAN.md`, [Decision D21](https://github.com/dna-seq/just-dna-lite/blob/main/docs/DECISIONS.md)): retired Reflex and `prs-ui` completely, and made the new **Astro + SolidJS + FastAPI** interface the default `uv run start` app on port `3007`."
+          "Maintaining `just-dna-lite`'s Python-to-React Reflex frontend had become a constant drag: roughly a third of our engineering rules existed solely to work around Reflex state locks, background-event boilerplate, Granian/Polars fork deadlocks, and SSR bundle patches.",
+          "In December — at a moment when high-profile consumer-genomics privacy debates ([Gerke et al., 2025, NEJM](https://doi.org/10.1056/NEJMp2415835); [Ram et al., 2025, Science](https://doi.org/10.1126/science.adz7229); [LoTempio et al., 2025, Nature Genetics](https://doi.org/10.1038/s41588-025-02423-8)) underscored why personal genome software must run reliably on users' own hardware — we executed our staged rewrite (`docs/UI_REWRITE_PLAN.md`, [Decision D21](https://github.com/dna-seq/just-dna-lite/blob/main/docs/DECISIONS.md)): retired Reflex and `prs-ui` completely, and made the new **Astro + SolidJS + FastAPI** interface the default `uv run start` app on port `3007`."
         ]
       },
       {
         "id": "where-to-use",
         "heading": "Where to find and use it",
         "paragraphs": [
-          "Run `uv run start` from the `just-dna-lite` repository root (or open a Windows/macOS desktop release installer): the launcher starts Dagster (`127.0.0.1:3005`), the stateless HTTP MCP server (`127.0.0.1:3006/mcp`), and the FastAPI server + static cohort UI at **`http://localhost:3007`** (with interactive OpenAPI docs at `http://localhost:3007/docs`).",
-          "For MitoAge 2, visit [just-dna.life/mitoage/](https://just-dna.life/mitoage/) to compare mitochondrial base composition, codon usage, phylogenetic trees and longevity across 2,344 species directly in the browser."
+          "Run `uv run start` from the `just-dna-lite` repository root (or open a Windows/macOS desktop installer or container): the launcher starts Dagster (`127.0.0.1:3005`), the stateless HTTP MCP server (`127.0.0.1:3006/mcp`), and the FastAPI server + static cohort UI at **`http://localhost:3007`** (with interactive OpenAPI docs at `http://localhost:3007/docs`)."
         ],
         "code": {
           "caption": "Start the complete local stack (Dagster + MCP + FastAPI + Astro/SolidJS UI) or develop the UI live",
@@ -658,18 +657,17 @@
           "**Eliminating SQLite `database is locked` errors:** Dagster connects per query (`NullPool`), causing SQLite to repeatedly delete and recreate `-wal`/`-shm` files under exclusive locks when the daemon, webserver and UI overlap. `create_dagster_storage_once` now initializes SQLite migrations once under a file lock before any child starts, and `DagsterDatabaseKeepalive` holds idle read-only handles open — cutting read lock failures from **5 of 36** down to **0 of 199**."
         ],
         "figure": {
-          "src": "/img/blog/reports-tab.webp",
+          "src": "/img/blog/analysis-runs.webp",
           "width": 2000,
-          "height": 1190,
-          "alt": "The Reports tab inside the new Astro + SolidJS interface showing active run counter in the top right, Local model bar, cohort comparison report button, and individual downloadable reports.",
-          "caption": "The new Astro + SolidJS interface stays responsive even while heavy background annotation jobs are running (top-right live status indicator)."
+          "height": 1071,
+          "alt": "The Analysis runs tab inside the new Astro + SolidJS interface showing quick-launch cards and completed background jobs with live progress and durations.",
+          "caption": "Live job tracking in the Astro + SolidJS interface via Server-Sent Events, with heavy jobs queued cleanly in detached worker processes."
         }
       }
     ],
     "repos": [
       { "label": "dna-seq/just-dna-lite · docs/UI_REWRITE_PLAN.md", "href": "https://github.com/dna-seq/just-dna-lite/blob/main/docs/UI_REWRITE_PLAN.md" },
-      { "label": "dna-seq/mitoage", "href": "https://github.com/dna-seq/mitoage" },
-      { "label": "MitoAge 2 live site", "href": "https://just-dna.life/mitoage/" }
+      { "label": "dna-seq/just-dna-lite", "href": "https://github.com/dna-seq/just-dna-lite" }
     ],
     "action": "Install and run the new interface",
     "href": "/start/#install",
