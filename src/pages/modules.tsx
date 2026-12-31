@@ -48,7 +48,7 @@ function shortTitle(title: string): string {
 }
 
 export function ModulesPage({ assets }: { assets: Assets }) {
-  const groups = grouped();
+  const groups = [{ title: "All", modules: [...catalog.modules].sort((a, b) => a.title.localeCompare(b.title, "en")) }, ...grouped()];
   const authors = namespaces().length;
   return (
     <Chrome
@@ -70,7 +70,7 @@ export function ModulesPage({ assets }: { assets: Assets }) {
             label="Topics"
             panels={groups.map((g) => ({
               id: g.title.toLowerCase().replaceAll(" ", "-"),
-              label: g.title,
+              label: g.title === "All" ? `All (${g.modules.length})` : g.title,
               body: (
                 <ul className="module-list" data-module-group>
                   {g.modules.map((m) => (

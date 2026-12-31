@@ -163,6 +163,7 @@ html:not(.js) .copy { display: none; }
 .switch-panel { margin-top: var(--space-lg); }
 .switch-name { display: none; }
 html:not(.js) .seg { display: none; }
+html:not(.js) #topic-all { display: none; }
 html:not(.js) .switch-name { display: block; margin-bottom: var(--space-sm); font-weight: 500; }
 html:not(.js) .switch-panel + .switch-panel { margin-top: var(--space-xl); }
 
