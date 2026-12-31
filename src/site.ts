@@ -1,6 +1,8 @@
 /** Every outbound address the site uses, in one place, so a moved service is a one-line change. */
 export const links = {
   site: "https://just-dna.life",
+  blogtrottr: "https://blogtrottr.com/",
+  feedly: "https://feedly.com/i/subscription/feed/",
   demo: "https://lite.just-dna.life/",
   catalog: "https://module-registry.just-dna.life/ui/",
   catalogApiDocs: "https://module-registry.just-dna.life/docs",

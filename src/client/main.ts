@@ -55,6 +55,7 @@ function initCopy(): void {
     });
   }
   for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+    button.hidden = false;
     button.addEventListener("click", async () => {
       const text = button.parentElement?.querySelector("code")?.textContent ?? "";
       try {

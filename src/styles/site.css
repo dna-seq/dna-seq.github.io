@@ -370,24 +370,38 @@ html:not(.js) .switch-panel + .switch-panel { margin-top: var(--space-xl); }
 #updates li a { display: block; padding-block: .4em; font-weight: 550; line-height: 1.35; color: var(--color-ink); text-decoration-color: var(--color-rule); }
 #updates li a:hover { color: var(--color-accent-deep); text-decoration-color: currentColor; }
 @media (max-width: 64rem) { #updates { order: 1; } }
-.journal { max-width: 1080px; }
-.journal .post-heading { margin-bottom: var(--space-xs); }
+.journal { max-width: 1280px; }
+.journal .post-heading { margin-bottom: var(--space-lg); justify-content: start; align-items: baseline; color: var(--color-muted); }
+.feed-layout { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--space-2xl); align-items: start; }
+.subscribe { border-top: 3px solid var(--selected-edge); background: var(--color-paper-2); padding: var(--space-lg); display: grid; gap: var(--space-sm); font-size: var(--text-sm); }
+.feed-layout .subscribe { grid-column: 2; grid-row: 1; position: sticky; top: var(--space-lg); }
+.post .subscribe { margin: var(--space-xl) auto 0; max-width: 42rem; }
+.subscribe h2 { display: flex; align-items: center; gap: .45em; font-size: 1.45rem; }
+.subscribe svg { color: var(--selected-edge); }
+.subscribe summary { cursor: pointer; background: var(--color-ink); color: white; padding: .65em .9em; border-radius: var(--radius-input); font-weight: 600; }
+.subscribe details p { margin-top: .6em; }
+.subscribe > a { font-weight: 600; }
+.feed-address { border-top: 1px solid var(--color-rule); padding-top: var(--space-sm); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs); }
+.feed-address code { width: 100%; overflow-wrap: anywhere; font: .82rem var(--font-body); user-select: all; }
+.feed-address button { border: 1px solid var(--color-rule); background: white; color: var(--color-ink); cursor: pointer; padding: .35em .8em; border-radius: .4em; font: inherit; }
+@media (max-width: 56rem) {
+  .feed-layout { grid-template-columns: minmax(0,1fr); gap: var(--space-lg); }
+  .feed-layout .subscribe { grid-column: 1; position: static; }
+  .subscribe { padding: var(--space-md); }
+  .journal .post-heading { gap: var(--space-xs); }
+}
+.journal h1 { color: var(--color-ink); }
 .journal h1, .post-list h2, .post h1 { font-family: Georgia, "Times New Roman", serif; letter-spacing: -.025em; }
-.post-list { list-style: none; padding: 0; margin: var(--space-lg) 0 0; }
+.post-list { list-style: none; padding: 0; margin: var(--space-sm) 0 0; }
 .post-list li { border-top: 1px solid var(--color-rule); }
 .post-list li:first-child { border-color: var(--color-ink); }
-.post-list li > a { display: grid; grid-template-columns: minmax(0,1fr) 27%; gap: var(--space-xs) var(--space-xl); align-content: center; padding-block: var(--space-xl); text-decoration: none; }
+.post-list li > a { display: grid; grid-template-columns: minmax(0,1fr) 30%; gap: var(--space-xs) var(--space-xl); align-content: center; padding-block: var(--space-xl); text-decoration: none; }
 .post-list h2 { max-width: none; font-size: clamp(1.5rem, 2.4vw, 2rem); color: var(--color-ink); line-height: 1.12; }
-.post-list li:first-child h2 { font-size: clamp(2rem, 4vw, 3rem); }
 .post-list a:is(:hover, :focus-visible) h2 { color: var(--color-accent-deep); text-decoration: underline; }
 .post-list p { color: var(--color-ink-2); font-size: var(--text-sm); max-width: 70ch; }
 .post-thumb { grid-area: 1 / 2 / 4 / 3; align-self: center; aspect-ratio: 16 / 9; border: 1px solid var(--color-rule); overflow: hidden; background: white; }
 .post-thumb img { width: 100%; height: 100%; object-fit: contain; }
 .post-thumb img.portrait { object-fit: cover; object-position: center top; }
-.post-list li:first-child > a { display: flex; flex-direction: column; }
-.post-list li:first-child p { font-size: 1rem; }
-.post-list li:first-child .post-thumb { order: 1; width: 100%; aspect-ratio: auto; margin-top: var(--space-md); }
-.post-list li:first-child img { height: auto; max-height: 32rem; object-fit: contain; }
 @media (max-width: 44rem) {
   .post-list li > a { grid-template-columns: minmax(0,1fr) 28%; gap: var(--space-xs) var(--space-sm); padding-block: var(--space-lg); }
   .post-thumb { grid-row: 2; }

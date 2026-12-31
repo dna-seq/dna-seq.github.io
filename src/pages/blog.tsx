@@ -1,4 +1,5 @@
 import { existsSync } from "node:fs";
+import { links } from "../site.ts";
 import type { Assets } from "../page-types.ts";
 import { Chrome } from "../components/Chrome.tsx";
 import { posts, postPath, displayDate, type Post } from "../data/posts.ts";
@@ -40,6 +41,33 @@ export function RecentPosts() {
   );
 }
 
+function Subscribe() {
+  const feed = links.site + "/blog/feed.xml";
+  return (
+    <aside className="subscribe" id="subscribe" aria-labelledby="subscribe-title">
+      <h2 id="subscribe-title">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="5" cy="19" r="2.6" fill="currentColor" />
+          <path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17" fill="none" stroke="currentColor" strokeWidth="3" />
+        </svg>
+        Subscribe
+      </h2>
+      <p>Get new Just-DNA-Lite posts in your inbox or feed reader.</p>
+      <details>
+        <summary>Subscribe by email</summary>
+        <p>Copy the feed address below. Paste it into <a href={links.blogtrottr} target="_blank" rel="noopener noreferrer">Blogtrottr</a>, enter your email and choose a delivery schedule.</p>
+        <p>Blogtrottr manages your subscription. Its free plan includes ads.</p>
+      </details>
+      <a href={links.feedly + encodeURIComponent(feed)}>Follow on Feedly ↗</a>
+      <div className="feed-address">
+        <a href="/blog/feed.xml">RSS feed</a>
+        <button type="button" hidden data-copy aria-live="polite">Copy</button>
+        <code>{feed}</code>
+      </div>
+    </aside>
+  );
+}
+
 export function BlogPage({ assets }: { assets: Assets }) {
   return (
     <Chrome assets={assets} meta={{ tab: "blog", path: "/blog/", title: "Development blog · Just-DNA-Lite",
@@ -48,10 +76,16 @@ export function BlogPage({ assets }: { assets: Assets }) {
         <div className="container journal">
           <div className="post-heading">
             <h1>Development blog</h1>
-            <a href="/blog/feed.xml">RSS feed</a>
+            <span>Just-DNA-Lite team</span>
           </div>
-          <p className="small post-note">Posts are ordered by feature date. Some screenshots show a later version.</p>
-          <PostList entries={posts} />
+          <div className="feed-layout">
+            <Subscribe />
+            <div>
+              <p className="small post-note">Latest features first · {posts.length} posts</p>
+              <PostList entries={posts} />
+              <p className="small">Dates mark development milestones. Some screenshots show a later version.</p>
+            </div>
+          </div>
         </div>
       </section>
     </Chrome>
@@ -69,6 +103,7 @@ export function PostPage({ assets, post }: { assets: Assets; post: Post }) {
         <header>
           <div className="post-share">
             <a href="/blog/">← Development blog</a>
+            <a href="#subscribe">Subscribe</a>
             <button type="button" className="btn btn--small" data-copy-link hidden aria-live="polite">Copy link</button>
           </div>
           <p className="post-date">{post.topic} · <time dateTime={post.date}>{displayDate(post.date)}</time></p>
@@ -87,6 +122,7 @@ export function PostPage({ assets, post }: { assets: Assets; post: Post }) {
           </div>
           <p className="small">Published <time dateTime={post.published}>{displayDate(post.published)}</time> by the Just-DNA-Lite team.</p>
         </div>
+        <Subscribe />
         <nav className="post-nav" aria-label="More posts">
           {older && <a href={postPath(older)}>← {older.title}</a>}
           {newer && <a href={postPath(newer)}>{newer.title} →</a>}
