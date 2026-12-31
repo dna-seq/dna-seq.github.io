@@ -473,17 +473,16 @@ html:not(.js) .switch-panel + .switch-panel { margin-top: var(--space-xl); }
 .post-list { list-style: none; padding: 0; margin: var(--space-sm) 0 0; }
 .post-list li { border-top: 1px solid var(--color-rule); }
 .post-list li:first-child { border-color: var(--color-ink); }
-.post-list li > a { display: grid; grid-template-columns: minmax(0,1fr) 30%; gap: var(--space-xs) var(--space-xl); align-content: center; padding-block: var(--space-xl); text-decoration: none; }
-.post-list h2 { max-width: none; font-size: clamp(1.5rem, 2.4vw, 2rem); color: var(--color-ink); line-height: 1.12; }
+.post-list li > a { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); padding-block: var(--space-xl); text-decoration: none; }
+.post-list h2 { max-width: none; font-size: clamp(1.5rem, 2.4vw, 2rem); color: var(--color-ink); line-height: 1.15; }
 .post-list a:is(:hover, :focus-visible) h2 { color: var(--color-accent-deep); text-decoration: underline; }
-.post-list p { color: var(--color-ink-2); font-size: var(--text-sm); max-width: 70ch; }
-.post-thumb { grid-area: 1 / 2 / 4 / 3; align-self: center; aspect-ratio: 16 / 9; border: 1px solid var(--color-rule); overflow: hidden; background: white; }
-.post-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.post-list p { color: var(--color-ink-2); font-size: var(--text-sm); max-width: 72ch; }
+.post-thumb { width: 100%; max-height: 460px; border: 1px solid var(--color-rule); border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden; background: white; margin-bottom: var(--space-sm); }
+.post-thumb img { display: block; width: 100%; height: auto; max-height: 460px; object-fit: cover; object-position: center top; }
 .post-thumb img.portrait { object-fit: cover; object-position: center top; }
 @media (max-width: 44rem) {
-  .post-list li > a { grid-template-columns: minmax(0,1fr) 28%; gap: var(--space-xs) var(--space-sm); padding-block: var(--space-lg); }
-  .post-thumb { grid-row: 2; }
-  .post-date, .post-list p { grid-column: 1 / -1; }
+  .post-list li > a { padding-block: var(--space-lg); }
+  .post-thumb, .post-thumb img { max-height: 280px; }
 }
 .post-share { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs); flex-wrap: wrap; }
 .post-date { font: 500 var(--text-xs)/1.5 var(--font-outlier); color: var(--color-muted); }

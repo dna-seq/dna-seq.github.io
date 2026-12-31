@@ -1,15 +1,9 @@
-import { existsSync } from "node:fs";
 import type { ReactNode } from "react";
 import { links } from "../site.ts";
 import type { Assets } from "../page-types.ts";
 import { Code } from "../components/bits.tsx";
 import { Chrome } from "../components/Chrome.tsx";
 import { posts, postPath, displayDate, readingMinutes, type Post, type PostSection } from "../data/posts.ts";
-
-function thumbnail(post: Post) {
-  const path = `/img/blog/thumbs/${post.slug}.webp`;
-  return existsSync(new URL("../../public" + path, import.meta.url)) ? path : post.image;
-}
 
 /**
  * Render lightweight inline markup (`code`, **bold**, *italic*, [text](url)) as React nodes
@@ -141,7 +135,7 @@ function PostList({ entries }: { entries: Post[] }) {
           <a href={postPath(post)}>
             <div className="post-thumb">
               <img
-                src={index === 0 ? post.image : thumbnail(post)}
+                src={post.image}
                 className={post.height > post.width && post.width > 600 ? "portrait" : undefined}
                 alt=""
                 width={post.width}
