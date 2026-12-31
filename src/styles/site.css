@@ -90,43 +90,47 @@ a:not([class]):hover { text-decoration-color: var(--color-accent); }
 .ages-you { display: inline-flex; align-items: center; gap: 0.35rem; font-size: var(--text-xs); color: var(--color-ink-2); font-weight: 500; }
 .ages-you input { min-height: 34px; width: 4.5rem; padding: 0 0.45rem; border: 1px solid var(--color-rule); border-radius: var(--radius-input); background: var(--light); color: var(--color-ink); font: 500 var(--text-xs) var(--font-body); font-variant-numeric: tabular-nums; }
 
-.ages-chart { --name: 10.5rem; --count: 4.6rem; --axis: 15.5rem; --col: 9.8rem; container-type: inline-size; background: var(--light); border: 1px solid var(--color-rule); border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden; font-size: 0.84rem; line-height: 1.32; color: var(--color-ink); }
+.ages-chart { --name: 9.2rem; --count: 4.2rem; --axis: 14rem; --col: 8.6rem; container-type: inline-size; background: var(--light); border: 1px solid var(--color-rule); border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden; font-size: 0.82rem; line-height: 1.32; color: var(--color-ink); }
 .ages-top, .ages-scroll { overflow-x: auto; scrollbar-width: thin; }
 .ages-top { overflow: hidden; background: var(--light); border-bottom: 1px solid var(--color-rule); }
 .ages-scroll { overflow-y: auto; max-height: 620px; }
 .ages-live--compact .ages-scroll { max-height: 540px; }
 .ages-scroll:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
-.ages-rows { width: max-content; min-width: 100%; }
+.ages-rows { width: 100%; min-width: calc(var(--name) + var(--count) + var(--axis) + var(--people, 2) * var(--col)); }
 .ages-row { display: grid; grid-template-columns: var(--name) var(--count) var(--axis) repeat(var(--people, 2), minmax(var(--col), 1fr)); align-items: stretch; border-top: 1px solid color-mix(in oklab, var(--color-rule) 75%, transparent); }
 .ages-row[hidden], .ages-group-block[hidden] { display: none; }
-.ages-row > span { padding: 0.42rem 0.65rem 0.42rem 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
-.ages-row small { display: block; font-weight: 400; color: var(--color-ink-2); font-size: 0.74rem; line-height: 1.3; margin-top: 0.1rem; }
-.ages-row > .ages-name { padding-left: 0.8rem; font-weight: 650; }
-.ages-row > .ages-count { text-align: right; font-variant-numeric: tabular-nums; color: var(--color-ink); padding-right: 0.75rem; }
+.ages-row > span { padding: 0.42rem 0.6rem 0.42rem 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.ages-row small { display: block; font-weight: 400; color: var(--color-ink-2); font-size: 0.73rem; line-height: 1.28; margin-top: 0.1rem; }
+.ages-row > .ages-name { padding-left: 0.75rem; font-weight: 650; }
+.ages-row > .ages-count { text-align: right; font-variant-numeric: tabular-nums; color: var(--color-ink); padding-right: 0.65rem; }
 .ages-row > .ages-axis { position: relative; display: block; padding: 0; min-height: 2.75rem; }
 .several .ages-row > .ages-axis { border-right: 2px solid #9fb3c8; }
-.ages-row > .ages-cell, .ages-row > .ages-person { padding-left: 0.75rem; padding-right: 0.55rem; }
-.ages-row.ages-head { border-top: 0; font-size: 0.78rem; font-weight: 700; color: var(--color-ink); }
+.ages-row > .ages-cell, .ages-row > .ages-person { padding-left: 0.65rem; padding-right: 0.5rem; }
+.ages-row.ages-head { border-top: 0; font-size: 0.77rem; font-weight: 700; color: var(--color-ink); }
 .ages-head > span { justify-content: flex-end; padding-block: 0.45rem; }
-.ages-plot { position: absolute; inset: 0 0.9rem 0 0.55rem; }
-.ages-head > .ages-axis { min-height: 4.5rem; }
-.ages-axis b { position: absolute; top: 0.35rem; left: 0; right: 0; text-align: center; color: var(--color-ink-2); font-weight: 650; font-size: 0.76rem; }
-.ages-axis i { position: absolute; top: 1.55rem; transform: translateX(-50%); font-style: normal; font-weight: 450; color: var(--color-ink-2); font-size: 0.72rem; }
+.ages-plot { position: absolute; inset: 0 0.85rem 0 0.5rem; }
+.ages-head > .ages-axis { min-height: 4.8rem; }
+.ages-axis b { position: absolute; top: 0.3rem; left: 0; right: 0; text-align: center; color: var(--color-ink-2); font-weight: 650; font-size: 0.75rem; }
+.ages-axis i { position: absolute; top: 1.45rem; transform: translateX(-50%); font-style: normal; font-weight: 450; color: var(--color-ink-2); font-size: 0.7rem; }
 .ages-axis u { position: absolute; top: 0; bottom: 0; width: 1px; background: color-mix(in oklab, var(--color-rule) 65%, transparent); text-decoration: none; }
-.ages-axis s { position: absolute; top: 0; bottom: 0; border-left: 2px dotted #b3541e; margin-left: -1px; z-index: 1; text-decoration: none; }
-.ages-axis s.ages-you-line { border-left: 2px dashed var(--brand-green); z-index: 2; }
-.ages-axis em { position: absolute; display: flex; left: var(--at); bottom: 0.35rem; padding: 0 0.25rem; white-space: nowrap; font-size: 0.74rem; font-weight: 700; font-style: normal; color: #b3541e; line-height: 1.1; }
+.ages-axis s, .ages-group-lines s { position: absolute; top: 0; bottom: 0; border-left: 2px dotted #b3541e; margin-left: -1px; z-index: 4; text-decoration: none; pointer-events: none; }
+.ages-head .ages-axis s.ages-head-line { top: 3.15rem; bottom: 0; }
+.ages-head .ages-axis s.ages-head-line.ages-you-line { top: 2.3rem; }
+.ages-axis s.ages-you-line, .ages-group-lines s.ages-you-line { border-left: 2px dotted #0b7a53; z-index: 5; }
+.ages-axis em { position: absolute; display: flex; left: var(--at); bottom: 0.65rem; padding: 0 0.25rem; white-space: nowrap; font-size: 0.74rem; font-weight: 700; font-style: normal; color: #b3541e; line-height: 1.1; z-index: 5; }
 .ages-axis em.before { left: auto; right: calc(100% - var(--at)); }
-.ages-axis em.ages-now--you { bottom: 1.45rem; color: var(--color-accent-deep); background: color-mix(in oklab, var(--light) 92%, transparent); border-radius: 3px; z-index: 3; }
-.ages-axis em[hidden], .ages-axis s[hidden] { display: none; }
+.ages-axis em.ages-now--you { bottom: 1.75rem; color: #0b7a53; background: color-mix(in oklab, var(--light) 92%, transparent); border-radius: 3px; z-index: 6; }
+.ages-axis em[hidden], .ages-axis s[hidden], .ages-group-lines s[hidden] { display: none; }
 .ages-half { position: absolute; top: 50%; transform: translateY(-50%); height: 0.62rem; border-radius: 0.31rem; background: #aebdc9; }
 .ages-middle { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 0.8rem; height: 0.8rem; border-radius: 50%; background: #36495a; border: 2px solid #fff; z-index: 2; }
 .ages-axis .ages-sex { position: absolute; top: 28%; transform: translate(-50%, -50%); z-index: 2; width: 1.08rem; height: 1.08rem; border-radius: 50%; border: 2px solid #36495a; background: #fff; color: #36495a; font-size: 0.64rem; font-weight: 700; line-height: calc(1.08rem - 4px); text-align: center; box-sizing: border-box; }
 .ages-axis .ages-sex.men { top: 72%; background: #36495a; color: #fff; }
 .ages-axis .ages-unknown { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 0 0.45rem; background: var(--light); color: var(--color-ink-2); font-size: 0.76rem; z-index: 2; white-space: nowrap; }
-.ages-group { margin: 0; padding: 0.65rem 0.8rem 0.38rem; border-top: 2px solid var(--color-rule); font-size: 0.9rem; font-family: var(--font-display); background: var(--color-paper-2); }
+.ages-group { position: relative; margin: 0; padding: 0.62rem 0.75rem 0.4rem; border-top: 2px solid var(--color-rule); font-size: 0.9rem; font-family: var(--font-display); background: var(--color-paper-2); width: 100%; max-width: none; }
 .ages-group-block:first-child .ages-group { border-top: 0; }
+.ages-group-title { position: relative; z-index: 2; display: block; max-width: 100%; }
 .ages-group small { display: block; font-family: var(--font-body); font-weight: 400; color: var(--color-ink-2); font-size: 0.76rem; margin-top: 0.1rem; }
+.ages-group-lines { position: absolute; top: 0; bottom: 0; left: calc(var(--name) + var(--count)); width: var(--axis); pointer-events: none; z-index: 4; }
 .ages-cell a { font-weight: 600; color: #1a69a4; text-decoration: underline; text-decoration-color: color-mix(in oklab, #1a69a4 45%, transparent); }
 .ages-cell a:hover { text-decoration-color: #1a69a4; }
 .ages-inferred { display: inline-block; padding: 0 0.35rem; border-radius: 999px; font-size: 0.68rem; font-weight: 600; color: #8a5a00; background: #fff8e6; border: 1px dashed #c8962e; vertical-align: 0.05em; }
@@ -135,7 +139,7 @@ a:not([class]):hover { text-decoration-color: var(--color-accent); }
 .ages-foot-links { display: inline-flex; flex-wrap: wrap; gap: var(--space-md); white-space: nowrap; font-weight: 500; }
 
 @container (max-width: 44rem) {
-  .ages-rows { width: auto; }
+  .ages-rows { width: auto; min-width: 0; }
   .ages-row { grid-template-columns: 1fr auto; padding: 0 0.75rem; }
   .ages-row > span, .ages-row > .ages-cell { padding: 0.25rem 0; }
   .ages-row > .ages-name { padding-left: 0; }
@@ -144,6 +148,7 @@ a:not([class]):hover { text-decoration-color: var(--color-accent); }
   .ages-head > span:not(.ages-axis) { display: none; }
   .ages-row:not(.ages-head) > .ages-axis { min-height: 1.8rem; }
   .ages-row > .ages-axis:has(.ages-sex) { min-height: 2.5rem; }
+  .ages-group-lines { left: 0.75rem; right: 0.75rem; width: auto; }
   .ages-cell { grid-column: 1 / -1; }
   .ages-cell::before, .ages-count::before { content: attr(data-label) " · "; color: var(--color-ink-2); font-size: 0.74rem; font-weight: 500; }
 }

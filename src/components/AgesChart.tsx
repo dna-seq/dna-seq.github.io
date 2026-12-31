@@ -125,9 +125,13 @@ export function AgesChart({ id = "ages-live", compact = false }: { id?: string; 
                       <span>{person.label}</span>,&nbsp;{person.age}
                     </em>
                   ))}
+                  {EXAMPLE_AGES.map((person) => (
+                    <s key={`head-${person.label}`} className="ages-head-line" style={{ left: `${agePercent(person.age)}%` }} />
+                  ))}
                   <em className="ages-now ages-now--you" hidden data-ages-you-label style={{ "--at": "0%", "--row": 0 } as React.CSSProperties}>
                     <span data-ages-you-text>You</span>
                   </em>
+                  <s className="ages-head-line ages-you-line" hidden data-ages-you-line style={{ left: "0%" }} />
                 </span>
               </span>
               <span className="ages-person">Anton</span>
@@ -143,9 +147,17 @@ export function AgesChart({ id = "ages-live", compact = false }: { id?: string; 
               return (
                 <div key={group.source} className="ages-group-block" data-ages-group={group.source}>
                   <h3 className="ages-group">
-                    <span>
+                    <span className="ages-group-title">
                       {group.label}
                       <small>{group.description}</small>
+                    </span>
+                    <span className="ages-group-lines" aria-hidden="true">
+                      <span className="ages-plot">
+                        {EXAMPLE_AGES.map((person) => (
+                          <s key={`grp-${group.source}-${person.label}`} style={{ left: `${agePercent(person.age)}%` }} />
+                        ))}
+                        <s className="ages-you-line" hidden data-ages-you-line style={{ left: "0%" }} />
+                      </span>
                     </span>
                   </h3>
                   {rows.map((row) => {
