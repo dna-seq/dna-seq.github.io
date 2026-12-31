@@ -11,7 +11,7 @@ inside pages and the copy buttons. Fonts are self-hosted, so a visit makes no th
 
 ## Structure
 
-The site is ten tabs, one page each, written for people reading their own genome first:
+The Development tab groups Foundation models, Developers and Contribute. Each page keeps its own URL. The standalone example at `/cohort/` is a UTF-8 HTML export with a base64-encoded compressed payload.
 
 | Tab | Path | For |
 |---|---|---|

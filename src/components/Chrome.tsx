@@ -5,19 +5,31 @@ import { GitHubMark } from "./bits.tsx";
 
 export type TabId = "home" | "report" | "modules" | "models" | "start" | "contribute" | "developers" | "blog" | "faq" | "about";
 
-/** The site's tabs, in order: readers first, then contributors, then developers, then the project. */
-export const tabs: { id: TabId; href: string; label: string }[] = [
+type Tab = { id: TabId; href: string; label: string };
+const development: Tab[] = [
+  { id: "models", href: "/models/", label: "Foundation models" },
+  { id: "developers", href: "/developers/", label: "Developers" },
+  { id: "contribute", href: "/contribute/", label: "Contribute" },
+];
+const primary: Tab[] = [
   { id: "home", href: "/", label: "Home" },
   { id: "report", href: "/report/", label: "Your report" },
   { id: "modules", href: "/modules/", label: "Modules" },
-  { id: "models", href: "/models/", label: "Foundation models" },
   { id: "start", href: "/start/", label: "Get started" },
   { id: "blog", href: "/blog/", label: "Blog" },
-  { id: "contribute", href: "/contribute/", label: "Contribute" },
-  { id: "developers", href: "/developers/", label: "Developers" },
   { id: "faq", href: "/faq/", label: "FAQ" },
   { id: "about", href: "/about/", label: "About" },
 ];
+export const tabs = [...primary, ...development];
+const inDevelopment = (tab?: TabId) => development.some(t => t.id === tab);
+
+function DevelopmentNav({ tab }: { tab: TabId }) {
+  return (
+    <nav className="dev-nav" aria-label="Development">
+      {development.map(t => <a key={t.id} href={t.href} aria-current={tab === t.id ? "page" : undefined}>{t.label}</a>)}
+    </nav>
+  );
+}
 
 export type PageMeta = {
   path: string;
@@ -49,13 +61,14 @@ function Masthead({ tab }: { tab?: TabId }) {
       </div>
       <nav className="tabs-wrap" aria-label="Site">
         <ul className="tabs" data-tabs>
-          {tabs.map((t) => (
+          {primary.map((t) => (
             <li key={t.id}>
               <a href={t.href} aria-current={t.id === tab ? "page" : undefined}>
                 {t.label}
               </a>
             </li>
           ))}
+          <li><a href="/models/" aria-current={inDevelopment(tab) ? "location" : undefined}>Development</a></li>
         </ul>
       </nav>
     </header>
@@ -127,7 +140,12 @@ export function Chrome({ meta, assets, children }: { meta: PageMeta; assets: Ass
           Skip to content
         </a>
         <Masthead tab={meta.tab} />
-        <main id="main">{children}</main>
+        {meta.tab && inDevelopment(meta.tab) ? (
+          <div className="dev-layout">
+            <DevelopmentNav tab={meta.tab} />
+            <main id="main">{children}</main>
+          </div>
+        ) : <main id="main">{children}</main>}
         <Footer />
         <script dangerouslySetInnerHTML={{ __html: slots }} />
       </body>

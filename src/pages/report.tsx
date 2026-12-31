@@ -67,6 +67,10 @@ export function ReportPage({ assets }: { assets: Assets }) {
     >
       <Banner title="Explore a report" lead="Follow two public genomes from a finding to the studies behind it.">
         <div className="demo-link">
+          <a href="/cohort/">Open the cohort report</a>
+          <p className="small">All seven participants agreed to share this report publicly. It opens without the app (8.9 MB).</p>
+        </div>
+        <div className="demo-link">
           <a href={links.demo}>Try the public demo</a>
           <p className="small">Public genomes only. Updated less often than GitHub.</p>
         </div>

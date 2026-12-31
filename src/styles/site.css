@@ -42,7 +42,7 @@ main { display: block; }
 .tabs a[href="/blog/"]::before { content: ""; width: .43em; height: .43em; margin-right: .38em; border-radius: 50%; background: var(--brand-gold); }
 .tabs a:hover { background: var(--color-paper-2); color: var(--color-ink); }
 .tabs a:active { transform: translateY(1px); }
-.tabs a[aria-current="page"] { background: var(--selected-fill); color: var(--color-ink); box-shadow: inset 0 -3px var(--selected-edge); }
+.tabs a[aria-current], .dev-nav a[aria-current] { background: var(--selected-fill); color: var(--color-ink); box-shadow: inset 0 -3px var(--selected-edge); }
 
 /* Controls: moulded plastic, sinking on press. */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 52px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-input); background: transparent; color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); font-weight: 500; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; box-shadow: inset 0 1px 0 var(--glint), 0 0 0 1px var(--color-rule), 0 3px 0 var(--color-rule); transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
@@ -441,3 +441,13 @@ html:not(.js) .switch-panel + .switch-panel { margin-top: var(--space-xl); }
 .faq details[open] { padding-bottom: var(--space-lg); }
 .faq details[open] summary { color: var(--color-accent-deep); }
 .faq details p { margin-bottom: var(--space-sm); max-width: 78ch; }
+
+.dev-layout { max-width: var(--container); margin-inline: auto; }
+.dev-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-xs); padding: var(--space-md) var(--gutter); background: var(--color-paper-2); }
+.dev-nav a { padding: .6em .7em; color: var(--color-ink); font-size: var(--text-sm); font-weight: 600; border-radius: var(--radius-input); text-decoration: none; }
+.dev-nav a:hover { text-decoration: underline; }
+@media (min-width: 75rem) {
+  .dev-layout { display: grid; grid-template-columns: 14rem minmax(0,1fr); align-items: start; }
+  .dev-nav { position: sticky; top: var(--space-lg); margin-top: var(--space-xl); flex-direction: column; padding: var(--space-sm); border-radius: var(--radius-input); }
+  .dev-layout main { min-width: 0; }
+}

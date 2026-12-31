@@ -26,6 +26,7 @@ export function StartPage({ assets }: { assets: Assets }) {
               <p>Choose the installer for your system. Allow 5–20 minutes with an internet connection the first time the app opens. It downloads the components and modules it needs.</p>
               <p>Already installed? Read <a href={links.releases}>Upgrading</a> before replacing an older version. On Windows, uninstalling first deletes your data. On Mac, back up data inside the app before replacing version 0.3.26 or earlier.</p>
               <p className="small"><a href={links.demo}>Try the public demo</a> with public genomes only. It’s updated less often than GitHub.</p>
+              <p className="small"><a href="/cohort/">Open the cohort report</a> to compare seven people without running the app (8.9 MB).</p>
             </div>
             <div className="stage-side">
               <Switch

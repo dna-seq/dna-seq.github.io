@@ -22,6 +22,10 @@ function Hero() {
               <a href={links.demo}>Try the public demo</a>
               <p>Explore public genomes only. The demo is updated less often than GitHub.</p>
             </div>
+            <div>
+              <a href="/cohort/">Open the cohort report</a>
+              <p>Compare seven people in your browser. No installation needed (8.9 MB).</p>
+            </div>
           </div>
           <RecentPosts />
           <div className="hero-links">
@@ -160,7 +164,7 @@ const questions = [
   {
     question: "What can I learn from my DNA?",
     example: "Try a public genome first. Explore traits such as lactose tolerance and see which findings need confirmation.",
-    links: [["Open a sample report", "/report/#report-findings"], ["Browse traits", "/modules/#topic-body-and-traits"]],
+    links: [["Open the cohort report", "/cohort/"], ["Browse traits", "/modules/#topic-body-and-traits"]],
   },
   {
     question: "What does age tell me?",
