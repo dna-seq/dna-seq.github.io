@@ -89,6 +89,13 @@ export function ReportPage({ assets }: { assets: Assets }) {
                     <h2 className="panel-head">{view.title}</h2>
                     <p className="lead">{view.text}</p>
                     <p>{view.note}</p>
+                    {(view.id === "findings" || view.id === "variant") && (
+                      <div>
+                        <h3>Ask about one finding</h3>
+                        <p>The buttons beside a result open ChatGPT, Claude, Perplexity or Grok with a question already written. For example, what does the evidence say about this genotype?</p>
+                        <p className="small"><strong>Before you click</strong> — the link sends the question and the DNA letters at those positions to the selected service. If you configure a local model in the app, the purple button sends the question there instead.</p>
+                      </div>
+                    )}
                     {view.id === "ages" && <a href={links.ageStudy}>Source for ages in England · Kuan et al. (2019)</a>}
                     <a href={links.liteScience}>Understanding your genome</a>
                   </div>

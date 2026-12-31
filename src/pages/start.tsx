@@ -129,6 +129,27 @@ podman-compose up --build`}</Code>
           </li>
         </ol>
       </section>
+      <section id="interfaces" className="section" aria-labelledby="interface-title">
+        <div className="container">
+          <h2 id="interface-title">Three ways to run Just-DNA-Lite</h2>
+          <ul className="questions">
+            <li>
+              <h3>Browser interface (UI)</h3>
+              <p>Pick a sample, select modules and open the results in Reports. Try the <a href="/cohort/">seven-person example</a> to see how comparisons work.</p>
+            </li>
+            <li>
+              <h3>Command line (CLI)</h3>
+              <p>Run the same analysis from a script. After <a href="#install-uv">installing from source</a>, try the longevity module on a public genome.</p>
+              <Code caption="From the repository folder">{"uv run annotate anton -m longevitymap"}</Code>
+            </li>
+            <li>
+              <h3>AI agents (MCP)</h3>
+              <p>Connect Codex, Claude Code or Cursor to the <a href={links.liteMcp}>Model Context Protocol server</a>. Ask your agent to list installed modules, run one on a public sample and summarize the matches.</p>
+              <p className="small">Analysis runs locally. Results your agent reads can include genotypes and go to its model provider.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
     </Chrome>
   );
 }

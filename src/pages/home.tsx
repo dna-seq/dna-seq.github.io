@@ -24,9 +24,10 @@ function Hero() {
             </div>
             <div>
               <a href="/cohort/">Open the cohort report</a>
-              <p>Compare seven people in your browser. No installation needed (8.9 MB).</p>
+              <p>Seven people, one interactive HTML file (8.9 MB).</p>
             </div>
           </div>
+          <p className="small"><strong>AI integrations</strong> · <a href="/report/#report-findings">Explain a finding with ChatGPT, Claude, Perplexity or Grok</a> or <a href="/start/#interfaces">run analyses with an AI agent via MCP</a>.</p>
           <RecentPosts />
           <div className="hero-links">
             <a href="#how-it-works">How it works</a>
@@ -55,7 +56,7 @@ function HowItWorks() {
       <div className="container">
         <div className="section-head">
           <h2 id="workflow-title">How Just-DNA-Lite works</h2>
-          <p className="lead">Already have a VCF? Start at the file marked VCF on the left. Follow the arrows through the analysis on your computer to the reports on the right.</p>
+          <p className="lead">If you have a VCF, start on the left. Run your analysis through the <a href="/start/#interfaces">browser interface, command line or an AI agent using MCP</a>.</p>
         </div>
         <figure>
           <figcaption className="workflow-caption">
@@ -83,7 +84,7 @@ function HowItWorks() {
           </li>
           <li>
             <h3>Trace a result to its source</h3>
-            <p>Open a <a href="/report/#report-variant">finding and its studies</a>, compare a cohort or inspect the annotated tables. Dashed paths show capabilities outside the app.</p>
+            <p>Open a <a href="/report/#report-variant">finding and its studies</a>, compare a cohort or <a href="/report/#report-findings">ask an AI assistant to explain a result</a>.</p>
           </li>
         </ol>
       </div>
