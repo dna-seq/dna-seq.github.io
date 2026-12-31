@@ -1,5 +1,5 @@
 /* Hallmark · shape: Map / Diagram (/), Workbench (/report/), Index (/modules/), Narrative Workflow (/start/), Split Studio (/contribute/), Ecosystem Index (/developers/), Long Document (/about/, /history/) · genre: modern-minimal · theme: Dose (deal 1/3, seed open-source-personal-genomics-read-22cb·0c4183c5·2026-10-31·r0) · job: try · draw: 4d3e28
- * hero: Banner (/report/, /modules/, /start/, /contribute/, /developers/, /about/, /history/, /404.html), Corridor (/) · nav: masthead over a tab row · footer: statement · imagery: screenshots (the app and its paper figures, from the project), the report label built in the hero · signature: one line of a genome file becoming its report label, stamped with the evidence tier · dose: white, light still
+ * hero: Banner (/report/, /modules/, /start/, /contribute/, /developers/, /about/, /history/, /404.html), Split report (/) · nav: masthead over a tab row · footer: statement · imagery: screenshots (the app and its paper figures, from the project) · signature: a guided comparison of two public genomes · dose: white, light still
  * axes: light/grotesk-sans/chromatic-green · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: E, seven tab pages on one stylesheet; each page kept to three or four sections so a tab reads in about two screens */
 /* Hallmark · dismissed 77 · section count: each tab page holds three or four sections because the owner asked for tabs instead of one long scroll */
@@ -66,36 +66,33 @@ main { display: block; }
 a:not([class]) { text-decoration-color: color-mix(in oklab, var(--color-accent) 60%, transparent); transition: text-decoration-color var(--dur-short) var(--ease-out); }
 a:not([class]):hover { text-decoration-color: var(--color-accent); }
 
-/* The home hero: a corridor of text over the before and after. */
-.hero { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: var(--space-xl); padding-block: var(--space-2xl); overflow: hidden; }
-.hero-light { position: absolute; inset: -20% -10% -20% 35%; z-index: -1; pointer-events: none; background:
-  linear-gradient(var(--light), var(--light)) 0% 0% / 14% 58% no-repeat,
-  linear-gradient(var(--light), var(--light)) 20% 0% / 14% 58% no-repeat,
-  linear-gradient(var(--light), var(--light)) 0% 100% / 14% 36% no-repeat,
-  linear-gradient(var(--light), var(--light)) 20% 100% / 14% 36% no-repeat;
-  transform: skewX(-22deg); filter: blur(26px); opacity: 0.9; }
-.corridor { display: flex; flex-direction: column; align-items: center; gap: var(--space-lg); text-align: center; }
-.hero h1 { max-width: none; font-size: clamp(2.75rem, 4.2vw + 1rem, 5.25rem); line-height: 1; }
-.hero .lead { max-width: 52ch; color: var(--color-ink-2); text-wrap: balance; }
-.hero .actions { justify-content: center; margin-top: var(--space-xs); }
-
-.before-after { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-xl); }
-.vcf { justify-self: end; display: grid; gap: var(--space-xs); margin: 0; }
-.vcf figcaption { font-size: var(--text-sm); font-weight: 500; color: var(--color-ink-2); }
-.vcf code { --t: var(--p-fri); display: flex; gap: 1.1em; padding: var(--space-md) var(--space-lg); border-radius: var(--radius-input); background: linear-gradient(color-mix(in oklab, var(--glint) 32%, transparent), transparent 30%), color-mix(in oklab, var(--t) 62%, transparent); box-shadow: inset 0 1.5px 0 var(--glint), inset 0 -18px 24px -20px color-mix(in oklab, var(--t) 45%, var(--color-ink)); font-family: var(--font-outlier); font-size: var(--text-lg); line-height: 1; color: var(--color-ink); white-space: nowrap; }
-.before-after-arrow { color: var(--color-accent); }
-
-.label { justify-self: start; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; width: min(100%, 31rem); margin: 0; padding: var(--space-lg); border-radius: var(--radius-input); background: var(--light); background-image: var(--grain); box-shadow: var(--shadow-lift); font-family: var(--font-outlier); text-align: left; }
-.label-main { display: grid; gap: var(--space-xs); min-width: 0; padding-right: var(--space-lg); }
-.label-head { display: flex; justify-content: space-between; gap: var(--space-md); padding-bottom: var(--space-xs); border-bottom: 1px solid var(--color-rule); font-size: var(--text-sm); color: var(--color-ink-2); }
-.label-gene { font-size: var(--text-2xl); font-weight: 500; line-height: 1.1; }
-.label-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-md); color: var(--color-ink-2); }
-.label-row b { font-size: var(--text-xl); font-weight: 500; color: var(--color-ink); }
-.label-stub { display: grid; align-content: center; justify-items: center; gap: var(--space-sm); max-width: 10rem; padding-left: var(--space-lg); border-left: 2px dashed var(--color-rule); font-size: var(--text-xs); color: var(--color-ink-2); text-align: center; }
-.stamp { flex-shrink: 0; padding: var(--space-xs) var(--space-sm); border: 2px solid var(--color-accent); border-radius: var(--space-xs); box-shadow: 0 0 0 2px var(--light), 0 0 0 3px var(--color-accent); color: var(--color-accent-deep); font-size: var(--text-sm); font-weight: 500; line-height: 1.2; text-align: center; transform: rotate(-2deg); }
-.js .stamp { animation: stamp-land var(--dur-long) var(--ease-out) 450ms both; }
-@keyframes stamp-land { from { opacity: 0; transform: rotate(-2deg) scale(1.3); } to { opacity: 1; transform: rotate(-2deg) scale(1); } }
-@media (prefers-reduced-motion: reduce) { .js .stamp { animation: none; } }
+/* The preview ends at the fourth row of manuscript Figure 6. */
+.hero { padding-block: var(--space-2xl); background: linear-gradient(115deg, transparent 20%, var(--color-paper-2)); }
+.age-hero { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; }
+.hero h1 { font-size: clamp(2.75rem, 4.7vw, 5rem); line-height: 1.02; max-width: 13ch; }
+.age-example { margin: 0; min-width: 0; display: grid; gap: var(--space-md); grid-template-columns: minmax(0, 1fr); }
+.age-example figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs); }
+.age-example strong { font: 700 var(--text-lg) var(--font-display); }
+.age-scroll { overflow-x: auto; border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+.age-scroll:focus-visible, .age-scroll:focus-within { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.age-preview { display: block; min-width: 660px; aspect-ratio: 1024 / 454; overflow: hidden; position: relative; cursor: zoom-in; }
+.age-preview img { width: 100%; }
+.age-preview::after { content: ""; position: absolute; inset-inline: 0; pointer-events: none; box-shadow: inset 4px 0 var(--color-accent); background: color-mix(in oklab, var(--color-accent) 7%, transparent); }
+.age-example:has(#example-migraine-tab[aria-selected="true"]) .age-preview::after { top: 86.2%; bottom: 0; }
+.age-example:has(#example-eczema-tab[aria-selected="true"]) .age-preview::after { top: 49.8%; bottom: 31.7%; }
+.age-example:has(#example-acne-tab[aria-selected="true"]) .age-preview::after { top: 41.3%; bottom: 50.2%; }
+.age-example .switch-panel { margin-top: var(--space-sm); }
+@media (min-width: 72rem) { .age-example .switch-panel { min-height: 4lh; } }
+.age-example .seg { flex-wrap: wrap; }
+.age-example .seg [role="tab"] { padding-inline: var(--space-sm); }
+@media (max-width: 72rem) {
+  .age-hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); max-width: 960px; }
+  .hero h1 { max-width: none; }
+  .hero .split-copy { gap: var(--space-md); }
+}
+@media (max-width: 46rem) {
+  .age-example figcaption::after { content: "Scroll sideways to compare both genomes"; width: 100%; font-size: var(--text-sm); color: var(--color-ink-2); }
+}
 
 /* Sections and their rhythm. */
 .section { padding-block: var(--section-gap-s); }
@@ -199,20 +196,12 @@ html:not(.js) .switch-panel + .switch-panel { margin-top: var(--space-xl); }
   .wordmark img { width: 32px; height: 32px; }
   .tabs { justify-content: flex-start; padding-inline: var(--gutter); }
   .hero { padding-block: var(--space-xl); }
-  .before-after { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-md); }
-  .vcf, .label { justify-self: center; }
-  .label { grid-template-columns: minmax(0, 1fr); }
-  .label-main { padding-right: 0; }
-  .label-stub { grid-auto-flow: column; justify-content: space-between; max-width: none; margin-top: var(--space-md); padding: var(--space-md) 0 0; border-left: 0; border-top: 2px dashed var(--color-rule); text-align: left; }
-  .before-after-arrow { transform: rotate(90deg); }
   .map-drawing { display: none; }
   .map-steps { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
   .band-split { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
   .comic { justify-self: start; }
 }
 @media (max-width: 40rem) {
-  .hero h1 br { display: none; }
-  .vcf code { gap: 0.7em; font-size: var(--text-md); padding: var(--space-sm) var(--space-md); }
   .hero .actions .btn { flex: 1 1 auto; }
 }
 

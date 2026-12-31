@@ -1,58 +1,40 @@
 import type { Assets } from "../page-types.ts";
 import { catalog } from "../data/catalog.ts";
 import { links, site } from "../site.ts";
-import { ArrowRight, Play, Shot } from "../components/bits.tsx";
+import { Play, Shot, Switch } from "../components/bits.tsx";
 import { Chrome } from "../components/Chrome.tsx";
 
-/** The first screen: one line of a genome file, and the report label it becomes. */
 function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="hero-light" aria-hidden="true" />
-      <div className="container corridor">
-        <h1 id="hero-title">
-          Your genome, read{" "}
-          <br />
-          on your own computer.
-        </h1>
-        <p className="lead">Explore one genome or compare several with Just-DNA-Lite. <a href="#new">See what’s new</a>.</p>
-        <div className="actions">
-          <a className="btn btn--primary" href={links.demo}>
-            Try the demo
-          </a>
-          <a className="btn" href="/start/">
-            Install it
-          </a>
+      <div className="container age-hero">
+        <div className="split-copy">
+          <h1 id="hero-title">Your genome, in context.</h1>
+          <p className="lead">Compare DNA variants across people and see when conditions first appear in population health records.</p>
+          <p>Keep your DNA file on your computer with Just-DNA-Lite. Try the demo with two public genomes.</p>
+          <div className="actions">
+            <a className="btn btn--primary" href={links.demo}>Try the demo</a>
+            <a className="btn" href="/start/">Install locally</a>
+          </div>
+          <a href="#new">What’s new since June</a>
         </div>
-      </div>
-      <div className="container before-after">
-        <figure className="vcf">
-          <figcaption>One line of your genome file</figcaption>
-          <code>
-            <span>chr6</span> <span>108587315</span> <span>G</span> <span>T</span> <span>0/1</span>
-          </code>
-        </figure>
-        <span className="before-after-arrow">
-          <ArrowRight size={32} />
-        </span>
-        <figure className="label" aria-label="The same position in the Longevity genetics report: FOXO3, rs2802292, genotype G/T, neutral, evidence tier B">
-          <div className="label-main">
-            <div className="label-head">
-              <span>Longevity genetics</span>
-              <span>rs2802292</span>
-            </div>
-            <p className="label-gene">FOXO3</p>
-            <p className="label-row">
-              Genotype <b>G/T</b>
-            </p>
+        <figure className="age-example">
+          <figcaption>
+            <strong>Ages and risks</strong>
+            <a href="/report/#report-ages">Read the full chart</a>
+          </figcaption>
+          <div className="age-scroll" role="region" aria-label="Scroll across the report to compare both genomes" tabIndex={0}>
+            <a className="age-preview" href="/img/6-ages-and-risks.webp">
+              <img src="/img/6-ages-and-risks.webp" width={2100} height={2149} fetchPriority="high"
+                alt="Open the full chart. Ages at first record in England alongside Anton’s and Livia’s variants for acne, eczema, wrist fracture and migraine." />
+            </a>
           </div>
-          <div className="label-stub">
-            <span className="stamp">
-              Neutral
-              <br />Tier B
-            </span>
-            <span>Anton Kulaga’s public genome</span>
-          </div>
+          <p className="small">Each dot marks the median age at first record in <a href={links.ageStudy}>England</a>. The bar spans the middle 50%. Neither predicts an individual’s age of onset.</p>
+          <Switch id="example" label="Explore a row" panels={[
+            { id: "migraine", label: "Migraine", body: <p>The app inferred T/T in <b>TRPM8</b> for both people from nearby DNA. The study compares the odds for two copies with zero copies. The 1.22× figure is not a probability.</p> },
+            { id: "eczema", label: "Eczema", body: <p>The report highlights <b>RTEL1</b> for Anton and <b>TRAF3</b> for Livia. Each column shows the variant with the largest reported increase in odds for that person.</p> },
+            { id: "acne", label: "Acne", body: <p>There’s an age range but no odds estimate. The studies do not say how the odds change with each extra copy, so the report leaves that question open.</p> },
+          ]} />
         </figure>
       </div>
     </section>
@@ -152,8 +134,8 @@ function WhatsNew() {
         </div>
         <dl className="rows">
           <div>
-            <dt><a href="/report/#report-ages">Variants by age</a></dt>
-            <dd>See when a condition first appeared in population records alongside the variants reported for each person.</dd>
+            <dt><a href="/report/#report-variant">Evidence behind each finding</a></dt>
+            <dd>Check whether a genotype was read directly or inferred, inspect the evidence tier and follow the links to the original studies.</dd>
           </div>
           <div>
             <dt><a href="/developers/#krongenome">KronGenome</a></dt>

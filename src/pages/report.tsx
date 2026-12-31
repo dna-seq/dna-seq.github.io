@@ -18,7 +18,7 @@ const views = [
     note: "Tier B describes the evidence. To see what the researchers measured, expand the row and follow the PubMed links to the studies and populations behind it.",
     image: "4-report-row", height: 2265,
     alt: "Expanded rs2802292 row with a directly read G/T genotype, evidence tier B, study estimate and supporting papers.",
-    caption: "The finding on the home page, expanded in Longevity genetics 3.1.0.",
+    caption: "A single finding expanded in Longevity genetics 3.1.0.",
   },
   {
     id: "compare", label: "Compare people", title: "One position, two people",
@@ -82,6 +82,7 @@ export function ReportPage({ assets }: { assets: Assets }) {
                     <h2 className="panel-head">{view.title}</h2>
                     <p className="lead">{view.text}</p>
                     <p>{view.note}</p>
+                    {view.id === "ages" && <a href={links.ageStudy}>Source for ages in England · Kuan et al. (2019)</a>}
                     <a href={links.liteScience}>Understanding your genome</a>
                   </div>
                   <Shot slot={view.id} src={`/img/${view.image}.webp`} alt={view.alt}

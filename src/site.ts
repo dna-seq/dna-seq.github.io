@@ -9,6 +9,7 @@ export const links = {
 
   org: "https://github.com/dna-seq",
   lite: "https://github.com/dna-seq/just-dna-lite",
+  ageStudy: "https://pubmed.ncbi.nlm.nih.gov/31650125/",
   kron: "https://huggingface.co/just-dna-seq/KronGenome-64bp-10x6h",
   chips: "https://github.com/dna-seq/just-dna-lite/blob/main/docs/CHIP_FILES.md",
   liteFaq: "https://github.com/dna-seq/just-dna-lite/blob/main/docs/FAQ.md",
