@@ -64,11 +64,7 @@ export function DevelopersPage({ assets }: { assets: Assets }) {
       }}
       assets={assets}
     >
-      <Banner title="Libraries, plugins and the code." lead="Score a VCF from a notebook, or give your assistant genomics tools.">
-        <a className="btn btn--primary" href={links.org}>
-          Open the GitHub organisation
-        </a>
-      </Banner>
+      <Banner title="Libraries, plugins and the code." lead="Score a VCF from a notebook, or give your assistant genomics tools." />
 
       <section className="section section--flush" aria-labelledby="parts-title">
         <div className="container">

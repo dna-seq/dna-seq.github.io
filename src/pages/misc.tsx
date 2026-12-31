@@ -3,6 +3,9 @@ import { Banner } from "../components/bits.tsx";
 import { Chrome, tabs } from "../components/Chrome.tsx";
 
 const where: Record<string, string> = {
+  faq: "Answers about installation, files and results.",
+  blog: "Features and screenshots.",
+  models: "KronGenome predictions.",
   report: "What a report shows.",
   modules: "Every topic in the catalog.",
   start: "From a file to a report.",

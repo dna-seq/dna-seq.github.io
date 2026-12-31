@@ -1,7 +1,7 @@
 import type { Assets } from "../page-types.ts";
 import { catalog } from "../data/catalog.ts";
 import { links, site } from "../site.ts";
-import { Shot, Switch } from "../components/bits.tsx";
+import { Shot } from "../components/bits.tsx";
 import { Chrome } from "../components/Chrome.tsx";
 
 import { RecentPosts } from "./blog.tsx";
@@ -12,13 +12,17 @@ function Hero() {
       <div className="container age-hero">
         <div className="split-copy">
           <h1 id="hero-title">Your genome, in context.</h1>
-          <p className="lead">Compare two genomes alongside ages at first record in England.</p>
-          <p>Install Just-DNA-Lite from GitHub for the latest features. Your genome stays on your computer.</p>
-          <div className="actions">
-            <a className="btn btn--primary" href="/start/#install">Install from GitHub</a>
-            <a className="btn" href={links.lite}>Source code</a>
+          <p className="lead">Explore your DNA and compare genomes on your own computer.</p>
+          <div className="entry-links">
+            <div>
+              <a href={links.releases}>Download the latest release</a>
+              <p>Windows and Mac installers. For Linux or the newest code, see the <a href="/start/#install-uv">source instructions</a>.</p>
+            </div>
+            <div>
+              <a href={links.demo}>Try the public demo</a>
+              <p>Explore public genomes only. The demo is updated less often than GitHub.</p>
+            </div>
           </div>
-          <p className="small">The <a href={links.demo}>hosted demo</a> uses public genomes and may lag behind GitHub.</p>
           <div className="hero-links">
             <a href="#how-it-works">How it works</a>
             <a href="#explore">Explore by question</a>
@@ -29,20 +33,12 @@ function Hero() {
         <figure className="age-example">
           <figcaption>
             <strong>Ages and risks</strong>
-            <a href="/report/#report-ages">View both genomes</a>
+            <a href="/report/#report-ages">How to read this chart</a>
           </figcaption>
-          <div className="age-scroll" role="group" aria-label="Age comparison">
-            <a className="age-preview" href="/img/6-ages-and-risks.webp">
-              <img src="/img/6-ages-and-risks.webp" width={2100} height={2149} fetchPriority="high"
-                alt="Open the full chart. Ages at first record in England alongside Anton’s and Livia’s variants for acne, eczema, wrist fracture and migraine." />
-            </a>
-          </div>
-          <p className="small">Each dot marks the median age at first record in <a href={links.ageStudy}>England</a>. The bar spans the middle 50%. Neither predicts an individual’s age of onset.</p>
-          <Switch id="example" label="Explore a row" panels={[
-            { id: "migraine", label: "Migraine", body: <p>The app inferred T/T in <b>TRPM8</b> for both people from nearby DNA. The study compares the odds for two copies with zero copies. The 1.22× figure is not a probability.</p> },
-            { id: "eczema", label: "Eczema", body: <p>The report highlights <b>RTEL1</b> for Anton and <b>TRAF3</b> for Livia. Each column shows the variant with the largest reported increase in odds for that person.</p> },
-            { id: "acne", label: "Acne", body: <p>There’s an age range but no odds estimate. The studies do not say how the odds change with each extra copy, so the report leaves that question open.</p> },
-          ]} />
+          <a className="age-preview" href="/img/6-ages-and-risks.webp">
+            <img src="/img/6-ages-and-risks.webp" width={2100} height={2149} fetchPriority="high"
+              alt="Open the full-size comparison of 13 conditions, ages at first record in England and genetic findings for Anton and Livia." />
+          </a>
         </figure>
       </div>
     </section>
@@ -223,12 +219,7 @@ function Close() {
           <p className="lead">Just-DNA-Lite 0.3.26 ran 19 annotation modules on Anton Kulaga’s public genome in a median of 216.4 seconds. We used eight Xeon cores with Ensembl annotation off.</p>
           <p className="band-small">This measures annotation through report generation. Model predictions run separately.</p>
           <div className="actions">
-            <a className="btn btn--primary" href="/start/#install">
-              Install from GitHub
-            </a>
-            <a className="btn btn--on-ink" href={links.platformPaper}>
-              Read the draft · §4.1
-            </a>
+            <a href={links.platformPaper}>Read the draft · §4.1</a>
           </div>
           <p className="band-small">
             Writing a module? Start at <a href="/contribute/">Contribute</a>. Building software? See{" "}

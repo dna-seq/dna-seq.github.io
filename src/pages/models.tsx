@@ -15,7 +15,7 @@ export function ModelsPage({ assets }: { assets: Assets }) {
       assets={assets}
     >
       <Banner title="Genomic foundation models" lead="What might a DNA change do if nobody has published a study about it? Our KronGenome model can explore that question directly from the sequence, on your computer.">
-        <a className="btn btn--primary" href="/start/#install">Install from GitHub</a>
+        <a href="/start/#install">Run KronGenome locally</a>
       </Banner>
 
       <section className="section section--well" aria-labelledby="model-title">

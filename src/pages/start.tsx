@@ -14,21 +14,18 @@ export function StartPage({ assets }: { assets: Assets }) {
       }}
       assets={assets}
     >
-      <Banner title="Install Just-DNA-Lite from GitHub" lead="Get the latest interface, modules and local prediction tools on Linux, macOS or Windows.">
-        <a className="btn btn--primary" href={links.lite}>
-          View the repository
-        </a>
+      <Banner title="Get Just-DNA-Lite" lead="On Windows and Mac, use the installer under Assets on the latest release page. The source code ZIP is for developers.">
+        <a href={links.releases}>Download the latest release →</a>
       </Banner>
 
       <section className="section section--flush" aria-label="Three steps">
         <ol className="container stages">
           <li className="stage" id="install">
             <div className="stage-copy">
-              <h2>Run the app locally</h2>
-              <p>
-                Install <a href={links.git}>Git</a> and <a href={links.uv}>uv</a>, then run these four commands in a terminal. The first launch builds the interface. Open the address printed in the terminal, usually <code>http://localhost:3007</code>.
-              </p>
-              <p className="small">Prefer a quick look? The <a href={links.demo}>hosted demo</a> has two public genomes and may run an older version.</p>
+              <h2>Install on your computer</h2>
+              <p>Choose the installer for your system. Allow 5–20 minutes with an internet connection the first time the app opens. It downloads the components and modules it needs.</p>
+              <p>Already installed? Read <a href={links.releases}>Upgrading</a> before replacing an older version. On Windows, uninstalling first deletes your data. On Mac, back up data inside the app before replacing version 0.3.26 or earlier.</p>
+              <p className="small"><a href={links.demo}>Try the public demo</a> with public genomes only. It’s updated less often than GitHub.</p>
             </div>
             <div className="stage-side">
               <Switch
@@ -36,18 +33,41 @@ export function StartPage({ assets }: { assets: Assets }) {
                 label="Ways to install"
                 panels={[
                   {
-                    id: "uv",
-                    label: "GitHub + uv",
+                    id: "desktop",
+                    label: "Windows & Mac",
                     body: (
-                      <Code caption="Terminal">{`git clone https://github.com/dna-seq/just-dna-lite.git
+                      <dl className="rows">
+                        <div>
+                          <dt>Windows</dt>
+                          <dd>Download the file ending in <code>Setup.exe</code>. Run it, then open Just DNA Lite from the Start menu.</dd>
+                        </div>
+                        <div>
+                          <dt>Mac</dt>
+                          <dd>Check About This Mac. For an Apple M-series chip, choose <code>arm64.dmg</code>. For an Intel processor, choose <code>x64.dmg</code>. Open the disk image and drag Just DNA Lite to Applications.</dd>
+                        </div>
+                        <div>
+                          <dt>Linux or the latest development version</dt>
+                          <dd>Follow the <a href="#install-uv">source instructions</a> for Linux, macOS or Windows.</dd>
+                        </div>
+                      </dl>
+                    ),
+                  },
+                  {
+                    id: "uv",
+                    label: "Linux & source",
+                    body: (
+                      <div className="stack">
+                        <p>Install <a href={links.git}>Git</a> and <a href={links.uv}>uv</a> first. Open the address the terminal prints, usually <code>http://localhost:3007</code>.</p>
+                        <Code caption="Terminal">{`git clone https://github.com/dna-seq/just-dna-lite.git
 cd just-dna-lite
 uv sync
 uv run start`}</Code>
+                      </div>
                     ),
                   },
                   {
                     id: "update",
-                    label: "Update",
+                    label: "Update source",
                     body: (
                       <Code caption="Stop the app, then run in your just-dna-lite folder">{`git pull --ff-only
 uv sync
@@ -87,9 +107,6 @@ podman-compose up --build`}</Code>
                 <li>
                   <a href={links.zenodoLivia}>Livia Zaharia’s genome</a>, CC-BY-4.0
                 </li>
-                <li>
-                  More on <a href={links.openHumans}>Open Humans</a>
-                </li>
               </ul>
             </div>
           </li>
@@ -100,7 +117,7 @@ podman-compose up --build`}</Code>
                 Open Sample editor to upload a VCF or import a public genome from Zenodo. Select a sample or cohort, choose New analysis, then pick modules. Follow progress in Analysis runs and open the results in Reports.
               </p>
               <p className="small">
-                Questions? The <a href={links.liteFaq}>FAQ</a> and <a href={links.liteScience}>Understanding your genome</a>.
+                Questions? The <a href="/faq/">FAQ</a> and <a href={links.liteScience}>Understanding your genome</a>.
               </p>
             </div>
             <div className="stage-side">

@@ -5,6 +5,7 @@ import { BlogPage, PostPage } from "./blog.tsx";
 import { AboutPage } from "./about.tsx";
 import { ContributePage } from "./contribute.tsx";
 import { DevelopersPage } from "./developers.tsx";
+import { FaqPage } from "./faq.tsx";
 import { HistoryPage } from "./history.tsx";
 import { HomePage } from "./home.tsx";
 import { NotFoundPage, RedirectPage } from "./misc.tsx";
@@ -35,6 +36,7 @@ export const pages: Page[] = [
     render: (assets) => createElement(PostPage, { assets, post }),
   })),
   { file: "about/index.html", render: (assets) => createElement(AboutPage, { assets }) },
+  { file: "faq/index.html", render: (assets) => createElement(FaqPage, { assets }) },
   { file: "history/index.html", render: (assets) => createElement(HistoryPage, { assets }) },
   { file: "404.html", render: (assets) => createElement(NotFoundPage, { assets }) },
   ...moved.map(({ file, to, from }) => ({ file, render: () => createElement(RedirectPage, { to, from }) })),

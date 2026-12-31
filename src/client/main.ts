@@ -16,7 +16,7 @@ function initSwitches(): void {
       });
       if (focus) tabs[index]?.focus();
       const panelId = tabs[index]?.getAttribute("aria-controls");
-      if (panelId && updateHash && /^(report|topic|how)-/.test(panelId)) {
+      if (panelId && updateHash && /^(report|topic|how|install)-/.test(panelId)) {
         history.replaceState(null, "", "#" + panelId);
       }
     };
@@ -106,3 +106,35 @@ initCopy();
 revealCurrentTab();
 
 export {};
+
+function initFaq(): void {
+  const label = document.querySelector<HTMLElement>("[data-faq-search]");
+  const input = label?.querySelector("input");
+  const empty = document.querySelector<HTMLElement>("[data-faq-empty]");
+  if (!label || !input || !empty) return;
+  label.hidden = false;
+  const filter = () => {
+    const term = input.value.toLowerCase().trim();
+    let matches = 0;
+    for (const section of document.querySelectorAll<HTMLElement>(".faq section")) {
+      for (const item of section.querySelectorAll("details")) {
+        item.hidden = !item.textContent?.toLowerCase().includes(term);
+        if (!item.hidden) matches++;
+      }
+      section.hidden = !section.querySelector("details:not([hidden])");
+    }
+    empty.hidden = matches > 0;
+  };
+  const reveal = () => {
+    const answer = document.getElementById(location.hash.slice(1));
+    if (!(answer instanceof HTMLDetailsElement)) return;
+    input.value = "";
+    filter();
+    answer.open = true;
+    answer.scrollIntoView();
+  };
+  input.addEventListener("input", filter);
+  window.addEventListener("hashchange", reveal);
+  reveal();
+}
+initFaq();

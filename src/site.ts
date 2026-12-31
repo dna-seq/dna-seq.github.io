@@ -47,7 +47,9 @@ export const links = {
 
   zenodoAnton: "https://zenodo.org/records/18370498",
   zenodoLivia: "https://zenodo.org/records/19487816",
-  openHumans: "https://www.openhumans.org/",
+  releases: "https://github.com/dna-seq/just-dna-lite/releases/latest",
+  issues: "https://github.com/dna-seq/just-dna-lite/issues",
+  testGuidance: "https://medlineplus.gov/genetics/understanding/dtcgenetictesting/dtcknow/",
   pgsCatalog: "https://www.pgscatalog.org/",
   uv: "https://docs.astral.sh/uv/getting-started/installation/",
 

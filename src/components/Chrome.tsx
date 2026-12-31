@@ -3,7 +3,7 @@ import type { Assets } from "../page-types.ts";
 import { links, site } from "../site.ts";
 import { GitHubMark } from "./bits.tsx";
 
-export type TabId = "home" | "report" | "modules" | "models" | "start" | "contribute" | "developers" | "blog" | "about";
+export type TabId = "home" | "report" | "modules" | "models" | "start" | "contribute" | "developers" | "blog" | "faq" | "about";
 
 /** The site's tabs, in order: readers first, then contributors, then developers, then the project. */
 export const tabs: { id: TabId; href: string; label: string }[] = [
@@ -15,6 +15,7 @@ export const tabs: { id: TabId; href: string; label: string }[] = [
   { id: "contribute", href: "/contribute/", label: "Contribute" },
   { id: "developers", href: "/developers/", label: "Developers" },
   { id: "blog", href: "/blog/", label: "Blog" },
+  { id: "faq", href: "/faq/", label: "FAQ" },
   { id: "about", href: "/about/", label: "About" },
 ];
 
@@ -38,15 +39,12 @@ function Masthead({ tab }: { tab?: TabId }) {
   return (
     <header className="masthead">
       <div className="container masthead-row">
-        <a className="masthead-side" href={links.lite}>
-          <GitHubMark /> <span>Just-DNA-Lite on GitHub</span>
-        </a>
         <a className="wordmark" href="/" aria-label="Just-DNA, home">
           <img src="/img/logo-96.png" alt="" width={40} height={40} />
           <span>Just-DNA</span>
         </a>
-        <a className="btn btn--primary btn--small masthead-action" href={tab === "start" ? links.lite : "/start/#install"}>
-          {tab === "start" ? "View GitHub" : "Install locally"}
+        <a className="github-ribbon" href={links.lite}>
+          <GitHubMark size={17} /> Fork me on GitHub
         </a>
       </div>
       <nav className="tabs-wrap" aria-label="Site">
@@ -66,13 +64,12 @@ function Masthead({ tab }: { tab?: TabId }) {
 
 /** The tabs are in the masthead; the footer carries what lives off the site. */
 const footerLinks: [string, string][] = [
-  ["Install from GitHub", "/start/#install"],
-  ["Hosted demo", links.demo],
-  ["FAQ", links.liteFaq],
+  ["Latest release", links.releases],
+  ["Public demo", links.demo],
+  ["FAQ", "/faq/"],
   ["Module format", links.formatDocs],
   ["Registry API", links.catalogApiDocs],
   ["The comic", "/dna-stories/"],
-  ["GitHub", links.org],
   ["Telegram", links.telegram],
   ["Discord", links.discord],
   ["YouTube", links.youtube],

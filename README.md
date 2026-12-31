@@ -11,7 +11,7 @@ inside pages and the copy buttons. Fonts are self-hosted, so a visit makes no th
 
 ## Structure
 
-The site is nine tabs, one page each, written for people reading their own genome first:
+The site is ten tabs, one page each, written for people reading their own genome first:
 
 | Tab | Path | For |
 |---|---|---|
@@ -23,6 +23,7 @@ The site is nine tabs, one page each, written for people reading their own genom
 | Contribute | `/contribute/` | writing and publishing modules with just-module-creator |
 | Developers | `/developers/` | libraries, AI assistant plugins and MCP servers, repositories |
 | Blog | `/blog/` | development milestones, screenshots and links to the code |
+| FAQ | `/faq/` | searchable answers adapted from the app FAQ, with individual links |
 | About | `/about/` | why the project exists, its people; `/history/` covers the first generation |
 
 Longer pages split into tabs of their own; each has an address (`/report/#report-scores`).
