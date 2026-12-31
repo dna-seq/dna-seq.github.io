@@ -11,11 +11,11 @@ function thumbnail(post: Post) {
 function PostList({ entries }: { entries: Post[] }) {
   return (
     <ul className="post-list">
-      {entries.map(post => (
+      {entries.map((post, index) => (
         <li key={post.slug}>
           <a href={postPath(post)}>
             <div className="post-thumb">
-              <img src={thumbnail(post)} className={post.height > post.width && post.width > 600 ? "portrait" : undefined} alt="" width={post.width} height={post.height} loading="lazy" />
+              <img src={index === 0 ? post.image : thumbnail(post)} className={post.height > post.width && post.width > 600 ? "portrait" : undefined} alt="" width={post.width} height={post.height} loading={index === 0 ? "eager" : "lazy"} />
             </div>
             <span className="post-date"><time dateTime={post.date}>{displayDate(post.date)}</time> · {post.topic}</span>
             <h2>{post.title}</h2>
@@ -29,14 +29,13 @@ function PostList({ entries }: { entries: Post[] }) {
 
 export function RecentPosts() {
   return (
-    <section className="section" id="updates" aria-labelledby="latest-title">
-      <div className="container">
-        <div className="post-heading">
-          <h2 id="latest-title">From the development blog</h2>
-          <a href="/blog/">All updates →</a>
-        </div>
-        <PostList entries={posts.slice(0, 3)} />
-      </div>
+    <section id="updates" aria-labelledby="latest-title">
+      <h2 id="latest-title"><a href="/blog/">Latest from the blog →</a></h2>
+      <ul>
+        {posts.slice(0, 3).map(post => (
+          <li key={post.slug}><a href={postPath(post)}>{post.title}</a></li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -46,13 +45,12 @@ export function BlogPage({ assets }: { assets: Assets }) {
     <Chrome assets={assets} meta={{ tab: "blog", path: "/blog/", title: "Development blog · Just-DNA-Lite",
       description: "See what changed in Just-DNA-Lite, with screenshots, examples and links to the code." }}>
       <section className="section">
-        <div className="container">
+        <div className="container journal">
           <div className="post-heading">
             <h1>Development blog</h1>
-            <a className="btn btn--small" href="/blog/feed.xml">RSS feed</a>
+            <a href="/blog/feed.xml">RSS feed</a>
           </div>
-          <p className="lead">What changed in Just-DNA-Lite, one screenshot at a time.</p>
-          <p className="small post-note">Dates mark development milestones. We published the first collection on 31 December 2026. Some screenshots show a later interface.</p>
+          <p className="small post-note">Posts are ordered by feature date. Some screenshots show a later version.</p>
           <PostList entries={posts} />
         </div>
       </section>

@@ -23,10 +23,10 @@ function Hero() {
               <p>Explore public genomes only. The demo is updated less often than GitHub.</p>
             </div>
           </div>
+          <RecentPosts />
           <div className="hero-links">
             <a href="#how-it-works">How it works</a>
             <a href="#explore">Explore by question</a>
-            <a href="/blog/">Development blog</a>
             <a href="#new">What’s new since June</a>
           </div>
         </div>
@@ -243,7 +243,6 @@ export function HomePage({ assets }: { assets: Assets }) {
       <Hero />
       <HowItWorks />
       <Questions />
-      <RecentPosts />
       <WhatsNew />
       <TheApp />
       <Close />

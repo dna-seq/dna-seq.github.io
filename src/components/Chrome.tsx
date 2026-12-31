@@ -12,9 +12,9 @@ export const tabs: { id: TabId; href: string; label: string }[] = [
   { id: "modules", href: "/modules/", label: "Modules" },
   { id: "models", href: "/models/", label: "Foundation models" },
   { id: "start", href: "/start/", label: "Get started" },
+  { id: "blog", href: "/blog/", label: "Blog" },
   { id: "contribute", href: "/contribute/", label: "Contribute" },
   { id: "developers", href: "/developers/", label: "Developers" },
-  { id: "blog", href: "/blog/", label: "Blog" },
   { id: "faq", href: "/faq/", label: "FAQ" },
   { id: "about", href: "/about/", label: "About" },
 ];
