@@ -104,7 +104,7 @@ function SectionBlock({ section }: { section: PostSection }) {
       {section.code && <Code caption={section.code.caption}>{section.code.content}</Code>}
       {section.figure && (
         <figure className="post-figure">
-          <a href={section.figure.src}>
+          <a href={section.figure.src} data-image-open target="_blank" rel="noopener noreferrer">
             <img
               src={section.figure.src}
               alt={section.figure.alt}
@@ -114,7 +114,7 @@ function SectionBlock({ section }: { section: PostSection }) {
             />
           </a>
           <figcaption className="small">
-            {section.figure.caption} <a href={section.figure.src}>Full size</a>
+            {section.figure.caption} <a href={section.figure.src} data-image-open target="_blank" rel="noopener noreferrer">Full size</a>
           </figcaption>
         </figure>
       )}
@@ -298,18 +298,18 @@ export function PostPage({ assets, post }: { assets: Assets; post: Post }) {
           )}
         </header>
         <figure className="post-hero-figure">
-          <a href={post.image}>
+          <a href={post.image} data-image-open target="_blank" rel="noopener noreferrer">
             <img src={post.image} alt={post.alt} width={post.width} height={post.height} fetchPriority="high" />
           </a>
           <figcaption className="small">
-            {post.caption} <a href={post.image}>Full size</a>
+            {post.caption} <a href={post.image} data-image-open target="_blank" rel="noopener noreferrer">Full size</a>
           </figcaption>
         </figure>
         <div className="post-body">
           {post.sections.map((section) => (
             <SectionBlock key={section.id} section={section} />
           ))}
-          {post.repos.length > 0 && (
+          {post.showResources !== false && post.repos.length > 0 && (
             <div className="post-repos">
               <h3>Repositories &amp; documentation</h3>
               <ul>
@@ -323,18 +323,20 @@ export function PostPage({ assets, post }: { assets: Assets; post: Post }) {
               </ul>
             </div>
           )}
-          <div className="actions post-actions">
-            <a
-              className="btn btn--small btn--primary"
-              href={post.href}
-              {...(/^https?:\/\//.test(post.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            >
-              {post.action}
-            </a>
-            <a className="btn btn--small" href={post.source} target="_blank" rel="noopener noreferrer">
-              {post.sourceLabel} ↗
-            </a>
-          </div>
+          {post.showResources !== false && (
+            <div className="actions post-actions">
+              <a
+                className="btn btn--small btn--primary"
+                href={post.href}
+                {...(/^https?:\/\//.test(post.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              >
+                {post.action}
+              </a>
+              <a className="btn btn--small" href={post.source} target="_blank" rel="noopener noreferrer">
+                {post.sourceLabel} ↗
+              </a>
+            </div>
+          )}
           <p className="small">
             Milestone dated <time dateTime={post.date}>{displayDate(post.date)}</time> · Published{" "}
             <time dateTime={post.published}>{displayDate(post.published)}</time> by the Just-DNA-Seq team.
@@ -345,6 +347,13 @@ export function PostPage({ assets, post }: { assets: Assets; post: Post }) {
           {older ? <a href={postPath(older)}>← {older.title}</a> : <span />}
           {newer ? <a href={postPath(newer)}>{newer.title} →</a> : <span />}
         </nav>
+        <dialog className="image-viewer" data-image-viewer aria-label="Image preview">
+          <div className="image-viewer-toolbar">
+            <a className="btn btn--small" href={post.image} target="_blank" rel="noopener noreferrer" data-image-original>Open original ↗</a>
+            <button type="button" className="btn btn--small" data-image-close>Close <span aria-hidden="true">×</span></button>
+          </div>
+          <img alt="" data-image-preview />
+        </dialog>
       </article>
     </Chrome>
   );

@@ -3,132 +3,55 @@
     "slug": "2026-in-review",
     "date": "2026-12-31",
     "published": "2026-12-31",
-    "topic": "2026 in Review & 2027",
-    "title": "2026 in review & our 2027 resolutions",
-    "lead": "You do not need a genome file to see what changed in 2026: open our 7-person public cohort report to compare seven genomes side by side, one row per DNA position and one column per person, with differences first. Behind that view sit three shifts from the past year. We rebuilt away from OakVar (33–65 seconds per whole genome instead of 1.7–2.3 hours), added AI-assisted module authoring with strict compilation, and moved from single-person reports to cohort comparisons.",
-    "image": "/img/blog/2026-in-review.png",
-    "width": 1200,
-    "height": 630,
-    "alt": "Just-DNA 2026 in review and 2027 resolutions card showing key milestones (33 to 65 seconds for 10 modules per whole genome vs 1.7 to 2.3 hours in Generation I, 41 registry modules across humans and pets, 6,117 polygenic scores across 778 traits, and 6 local ancestry models plus kinship) beside the side-by-side comparison table and 106 LDL polygenic score curves.",
-    "caption": "2026 in one frame: local cohort comparisons with differences first, 106 LDL polygenic models side by side, 41 registry modules, and 33–65 second 10-module whole-genome runs.",
+    "topic": "2026 in Review",
+    "title": "2026 in review",
+    "lead": "We rebuilt away from OakVar, added AI-assisted module authoring with strict compilation, and moved from single-person reports to cohort comparisons.",
+    "image": "/img/blog/2026-in-review-retrospective.png",
+    "width": 1731,
+    "height": 909,
+    "alt": "2026 in review: 33–65 seconds for ten modules per whole genome, 41 registry modules, 6,117 polygenic scores and six local ancestry models, alongside cohort and score comparisons.",
+    "caption": "2026 in one frame.",
     "sections": [
       {
-        "id": "three-shifts",
-        "heading": "Three shifts that reshaped Just-DNA-Seq in 2026",
+        "id": "leaving-oakvar",
+        "heading": "Leaving OakVar behind",
         "paragraphs": [
-          "Just-DNA-Seq has been local-first from day one, including our 2024 OakVar-based Generation I platform ([Kulaga et al., 2024](https://arxiv.org/abs/2403.19087)). If you want to see the end result before reading the technical summary, [open the seven-person public report](/cohort/): each row is one DNA position, each column is one person, and differences come first.",
-          "What changed in 2026 was solving three bottlenecks in Generation I:"
-        ],
-        "bullets": [
-          "**1. Rewriting away from OakVar.** Generation I ran locally, yet annotating one whole genome with 10 modules took **6,005–8,338 seconds** (1.7–2.3 hours). It also depended on a registration-gated store and Python annotator plugins. In 2026 we rebuilt the engine on Parquet, `just-vcf`, Polars 2, DuckDB, Dagster, and an Astro + SolidJS + FastAPI interface. On the same workstation, the same 10-module whole-genome run now takes **33.2–65.1 seconds** (128×–181× faster across two public genomes), and each component ships as a reusable open-source package.",
-          "**2. Adding AI-assisted authoring with strict compilation (`just-dna-compiler` + `just-module-creator`).** Curating a single genomic domain by hand from primary literature took months and became our hardest bottleneck. We separated [annotation modules into plain data tables](/blog/catalog/) compiled into Parquet with per-file SHA-256 checksums: `just-dna-compiler` rejects invalid schemas, missing coordinates, or mismatched reference alleles before a module can publish. Paired with [just-module-creator and local MCP servers](/blog/mcp-ai-workflows/), researchers and AI assistants can draft tables from papers, check coordinates against Ensembl, and run automated checks (`pipelines validate-module` against synthetic known-answer genomes, PGS Catalog weights, FinnGen R12, and CDC GeT-RM). The open [Module Registry](https://module-registry.just-dna.life/ui/) grew from 5 built-in topics to **41 modules across 5 publishers** (human, cat, and dog). Many modules and over 2,000 PGS trait directions were drafted with AI assistance and still await independent expert review, so every module states its curator and authorship metadata openly.",
-          "**3. Moving from single-genome reports to a cohort-based view.** A family can now inspect parents and children together in our [cohort workspace and side-by-side comparison reports](/blog/cohorts/): one row per DNA position, one column per person, differences sorted first, alongside [Ages and risks](/blog/ages/), [six ancestry models](/blog/ancestry/), [multi-model polygenic scores](/blog/trait-search/), and local [KING-robust kinship](/blog/family/). Researchers comparing their own samples get two practical safeguards built in. When cohort members were annotated months apart with different module releases, the app automatically re-annotates lagging members to the currently installed version before comparing. And whenever one person has a finding and another has no row, the cell explains why: a different genotype, an inferred reference call outside hard-to-map Genome in a Bottle (GIAB) regions, a quality-filtered position, or an uncovered site on an exome or chip."
+          "Just-DNA-Seq has been local-first from day one, including our 2024 OakVar-based Generation I platform ([Kulaga et al., 2024](https://arxiv.org/abs/2403.19087)). This year we rebuilt the engine and web interface, moving beyond Python annotator plugins and a registration-gated store.",
+          "Each component now ships as a reusable open-source package. The rebuilt engine makes it practical to rerun an analysis as evidence changes, while keeping genome files on your own computer."
         ]
       },
       {
-        "id": "year-in-numbers",
-        "heading": "2026 in numbers: start of the year vs. 31 December",
+        "id": "module-authoring",
+        "heading": "From papers to reusable modules",
         "paragraphs": [
-          "Consumer-genomics privacy debates in 2025–2026 ([Gerke et al., 2025](https://doi.org/10.1056/NEJMp2415835); [Ram et al., 2025](https://doi.org/10.1126/science.adz7229); [LoTempio et al., 2025](https://doi.org/10.1038/s41588-025-02423-8)) showed why practical local alternatives to cloud upload services matter. Over the year, `just-dna-lite` grew from an early prototype into a toolkit you can run from source (`uv run start`), via container or desktop installer, or explore online with public genomes at [lite.just-dna.life](https://lite.just-dna.life/)."
+          "Curating a single genomic domain by hand from primary literature took months and became our hardest bottleneck. We separated [annotation modules into plain data tables](/blog/catalog/) that are compiled and checked before publication.",
+          "With [AI-assisted authoring and local MCP servers](/blog/mcp-ai-workflows/), researchers and AI assistants can draft tables from papers and check coordinates against Ensembl. Strict compilation rejects missing coordinates or mismatched reference alleles before a module can publish. Every module states its curator and authorship metadata openly."
         ],
-        "table": {
-          "caption": "Just-DNA-Seq at the start of 2026 vs. 31 December 2026",
-          "headers": ["Area", "Start of 2026", "31 December 2026"],
-          "rows": [
-            ["`just-dna-lite` app & web demo", "Early prototype, no public demo", "Astro + SolidJS + FastAPI cohort app (`uv run start`), live public demo ([lite.just-dna.life](https://lite.just-dna.life/)), containers & desktop installers"],
-            ["Whole-genome speed: 10 modules (same workstation)", "Anton: 6,005.4 s · Livia: 8,337.6 s (Gen I OakVar)", "Anton: **33.2 s (181×)** · Livia: **65.1 s (128×)**"],
-            ["Whole-genome speed: 19 default modules (cluster node)", "Not yet assembled", "Anton: **216.4 s** full run (**127.4 s** warm), ~3.2 GB peak RAM on 8 Xeon cores"],
-            ["Open [Module Registry](https://module-registry.just-dna.life/ui/)", "Did not exist", "**41 modules from 5 publishers** (19 defaults + community + Cat & Dog traits), format `0.1` → `0.15`"],
-            ["Polygenic score calculations (`just-prs`)", "None", "**6,117 of 6,977** PGS Catalog scores passed our [seven-genome reference audit](/blog/heritability/) (778 EFO traits; 860 withheld); `r = 0.99999996` vs PLINK2 on 100 scores on one WGS (absent loci off)"],
-            ["Reusable packages & open datasets", "0 of today's 9 PyPI packages · 1 HF dataset", "**9 PyPI packages (310 versions)** + **30 public Hugging Face datasets**"],
-            ["Open community & checks", "1 GitHub star", "**144+ GitHub stars**, 908,417/908,417 known-answer genotypes, FinnGen R12, CDC GeT-RM & Harvard PGP checks"]
-          ]
-        }
+        "note": "AI-assisted curations still need independent expert review. Just-DNA-Lite is research and education software, never medical advice."
       },
       {
-        "id": "what-we-shipped",
-        "heading": "Reading guide: all 14 deep dives from 2026",
+        "id": "cohort-comparisons",
+        "heading": "Seeing genomes together",
         "paragraphs": [
-          "Across the second half of 2026 we wrote up each subsystem with screenshots, architecture notes, benchmarks, and caveats. Pick the topic you care about most:"
-        ],
-        "bullets": [
-          "**[Annotation modules as data](/blog/catalog/):** `just-dna-format`, `just-dna-compiler`, `just-dna-enricher`, and the open [Module Registry](https://module-registry.just-dna.life/ui/).",
-          "**[128×–181× faster local annotation](/blog/fast-local-engine/):** `just-vcf`, Polars 2, DuckDB, Dagster, GIAB-masked reference restoration, and companion raw-read workflows in [just-pipelines](https://github.com/dna-seq/just-pipelines).",
-          "**[Rebuilding the web stack](/blog/astro-solid-ui/):** Moving `just-dna-lite` from Reflex to Astro + SolidJS + FastAPI with AppLocker-safe launchers and SQLite keepalive.",
-          "**[Pharmacogenomics, APOE & evidence-first reports](/blog/pharmacogenomics-and-reports/):** Star-allele calling validated against CDC GeT-RM, carrier vs dominant ClinVar framing, and [Longevity genetics](https://module-registry.just-dna.life/ui/#/m/just-dna-seq/longevitymap) v3.1.0 ([Medicines](https://module-registry.just-dna.life/ui/#/m/just-dna-seq/drug_response), [Statins](https://module-registry.just-dna.life/ui/#/m/just-dna-seq/statin_response), [Pathogenic](https://module-registry.just-dna.life/ui/#/m/just-dna-seq/pathogenic)).",
-          "**[What we tested on GRCh37 liftover, chips & exomes](/blog/grch37-liftover-and-chips/):** 100k-site build detection for headerless VCFs, Ensembl liftover, 23andMe and AncestryDNA exports, and the 90% partial-file PRS gate.",
-          "**[Cohort workspace & side-by-side comparison reports](/blog/cohorts/):** Automatic module-version settling, unread-site tracking, Tabulator grids, and our [7-person public cohort report](/cohort/).",
-          "**[Ages and risks](/blog/ages/):** England primary+hospital care and Finland hospital onset-age timelines placed beside each person's strongest matched variants.",
-          "**[Every polygenic score for a trait, side by side](/blog/trait-search/):** `just-prs` at PLINK2 accuracy in 0.082 s median, plus By Trait search by concept, EFO ontology, and aliases.",
-          "**[Score direction, reference audits & heritability](/blog/heritability/):** Curated polarity alignment for opposite-pointing models, the seven-genome distribution audit, and liability-scale heritability cards.",
-          "**[Six local ancestry models](/blog/ancestry/):** 1000G/HGDP superpopulation, a calibrated European model with 96 Ukrainian genomes, 68-group fine ancestry, gnomAD v4.1 mixture, transversion-only ancient European shares, and *f*₄-ratio Neanderthal estimates.",
-          "**[Local KING-robust kinship in the Family tab](/blog/family/):** Catching sample swaps and verifying family labels locally without population allele-frequency assumptions.",
-          "**[Genome analysis for AI assistants](/blog/mcp-ai-workflows/):** Local MCP servers (`just-dna-lite`, `just-prs-mcp` on BioContextAI), `just-module-creator`, and local OpenAI-compatible LLM explanations.",
-          "**[KronGenome 64bp 10x6h via ONNX Runtime](/blog/krongenome/):** Local CPU predictions for RNA splicing and chromatin accessibility, written to a separate Prediction report.",
-          "**[Beyond humans: multi-species support & 41 modules](/blog/multispecies/):** Canonical assemblies for dog, cat, cattle, horse, and mouse genomes, with [Cat traits](https://module-registry.just-dna.life/ui/#/m/just-dna-seq/cat_traits) and [Dog traits](https://module-registry.just-dna.life/ui/#/m/just-dna-seq/dog_traits) live.",
-          "**Companion 2026 releases:** [just-biomarkers](https://github.com/dna-seq/just-biomarkers) (44 methylation clocks, 11 checked against `biolearn`), [manuscript-skills](https://github.com/dna-seq/manuscript-skills) for reproducible paper checking, and our rebuilt [just-dna.life](https://just-dna.life/) site."
-        ],
-        "figure": {
-          "src": "/img/blog/system-overview.webp",
-          "width": 2000,
-          "height": 1823,
-          "alt": "Architecture diagram of the Just-DNA-Lite Generation II ecosystem showing module authoring and registry publication on top, local VCF normalization, annotation, just-prs, ancestry and KronGenome in the middle, and web UI, MCP and CLI interfaces at the bottom.",
-          "caption": "The Generation II ecosystem shipped in 2026: open data curation and versioned module publication stay cleanly separated from local execution on the user's computer."
-        }
-      },
-      {
-        "id": "what-we-tested",
-        "heading": "What we tested, and what remains unproved",
-        "paragraphs": [
-          "Personal genomics has a long history of overpromising. In 2026 we committed every validation check, including weak results and bugs we caught, into our repository and [v0.9 manuscript](https://github.com/dna-seq/just-dna-lite/blob/main/docs/manuscript/v0.9/paper1-just-dna-lite.md):"
-        ],
-        "bullets": [
-          "**Engine and module checks:** All **908,417 of 908,417** synthetic known-answer genotypes matched across 23 modules. Against PGS Catalog weights, **25,844 of 27,221** effect directions agreed (94.9%; **99.3%** on scores with ≤10,000 variants). In strictly independent FinnGen release 12 summary statistics (excluding studies that used FinnGen), **849 of 892** effects (95.2%) pointed the same way. That check caught a swapped-allele bug at `rs2394251` in [Thrombophilia](https://module-registry.just-dna.life/ui/#/m/just-dna-seq/thrombophilia) 3.0.13, fixed in 3.0.14. Against CDC GeT-RM consensus genotypes, `CYP2C9` matched **100/100** and `CYP2C19` matched **89/89** covered individuals (12 more carried star alleles outside the module's tested panel, which reports now list explicitly).",
-          "**Real genomes, chips, and exomes:** Across 43 Harvard Personal Genome Project and 11 PGP-UK genomes, single-locus traits matched participant self-reports (for example, 29/31 lactase persistence, 17/18 *ABO* blood group, 7/7 eye colour, 15/15 sex). Those runs caught real-file hazards including a headerless GRCh37 VCF and caller-specific indel spellings. Tests on 18 GIAB exomes and openSNP 23andMe/AncestryDNA exports exposed severe rare-variant false positives and bogus partial-file percentiles. Consumer chips therefore carry explicit lab-confirmation warnings. Partial files (chips or exomes) show a polygenic risk score (PRS) percentile only when they cover at least **90%** of a score's variants; below 90%, only the raw score is shown.",
-          "**What remains unproved:** None of our benchmarks establish clinical validity or predict whether an individual will develop a disease. Most GWAS and PGS Catalog weights still come from predominantly European cohorts, so transferability across ancestries remains a hard limit of the source data. Just-DNA-Lite is research and education software, never medical advice."
+          "A family can now inspect parents and children together in our [cohort workspace and side-by-side comparison reports](/blog/cohorts/): one row per DNA position, one column per person, with differences first.",
+          "When cohort members were annotated with different module releases, the app automatically re-annotates lagging members to the installed version before comparing. If one person has a finding and another has no row, the report explains why: a different genotype, a quality-filtered position, or an uncovered site on an exome or chip."
         ]
       },
       {
-        "id": "resolutions-2027",
-        "heading": "Five New Year's resolutions for 2027",
+        "id": "thank-you",
+        "heading": "A big thank you to our contributors and supporters",
         "paragraphs": [
-          "Here are five concrete goals you can hold us to next December:"
-        ],
-        "bullets": [
-          "**1. Submit the platform paper and archive the benchmarks.** Finalize the v0.9 manuscript with our co-authors, archive every benchmark script and dataset under permanent DOIs, and submit the paper for peer review so every claim and limit stands in the open scientific record.",
-          "**2. Recruit independent domain experts to review our default modules and PGS directions.** Human peer review of AI-assisted curations and our 2,000+ polygenic score directions is our single biggest scientific need in 2027. We plan to add visible reviewer sign-offs directly inside the [Module Registry](https://module-registry.just-dna.life/ui/).",
-          "**3. Calibrate and validate across larger, more diverse cohorts, including ROGEN.** Move beyond small public test sets to larger GRCh38 cohorts across ancestries, including population-calibrated polygenic scores planned for Romania's ROGEN genomic cohort (~5,000 genomes) as sequencing progresses.",
-          "**4. Support `T2T-CHM13`, test more consumer chip formats, and improve KronGenome.** Add telomere-to-telomere (`T2T-CHM13`) human genome support, benchmark additional chip formats (MyHeritage, FamilyTreeDNA, Living DNA) before enabling them, and ship stronger open-weight KronGenome checkpoints.",
-          "**5. Connect our local multi-omics and multi-species tools.** First, wire raw-read variant calling in [just-pipelines](https://github.com/dna-seq/just-pipelines) (which already outputs GRCh38 VCFs) directly into `just-dna-lite` workflows, alongside epigenetic methylation clocks ([just-biomarkers](https://github.com/dna-seq/just-biomarkers)) and expanded veterinary and model-organism modules."
-        ],
-        "note": "Thank you to every co-author, module publisher, beta tester, and critic who filed an issue, shared a public genome, or challenged an assumption in 2026. Happy New Year from the Just-DNA-Seq team."
-      },
-      {
-        "id": "join-us",
-        "heading": "Where to start",
-        "paragraphs": [
-          "**Explore with no file of your own:** Open the standalone [7-person public cohort report](/cohort/), explore Anton Kulaga's and Livia Zaharia's open genomes in the [public web demo](https://lite.just-dna.life/), or browse all 41 topics on the [Module Registry](https://module-registry.just-dna.life/ui/).",
-          "**Run locally on your own genome or study cohort:** Supported human inputs are GRCh38 and GRCh37 whole genomes and exomes (`.vcf` / `.vcf.gz`), plus raw 23andMe and AncestryDNA exports (`.zip` / `.txt`). See [What we tested on chips and exomes](/blog/grch37-liftover-and-chips/) for coverage and caveats. [Clone the repository](https://github.com/dna-seq/just-dna-lite) and start from source (`uv sync && uv run start`), run via Docker/Podman, or use a desktop installer from [GitHub Releases](https://github.com/dna-seq/just-dna-lite/releases/latest). Follow the [cohort workspace guide](/blog/cohorts/) to compare a family or research cohort side by side from the web interface, command line, or MCP server.",
-          "**Review a module or publish a new one:** To audit one of the 19 default modules, browse the [Module Registry](https://module-registry.just-dna.life/ui/) and send corrections via [GitHub issues](https://github.com/dna-seq/just-dna-lite/issues), [Telegram](https://t.me/just_dna_seq), or [Discord](https://discord.com/invite/5WU6aSANXy). To turn a paper into a new module, follow [the AI-assisted authoring workflow](/blog/mcp-ai-workflows/), [the module format guide](/blog/catalog/), and [/contribute/](/contribute/) (draft tables, check coordinates, compile and validate, test on the sandbox [module-polygon.just-dna.life](https://module-polygon.just-dna.life/ui/), then publish)."
-        ],
-        "code": {
-          "caption": "Start Just-DNA-Lite locally from source, or build a cohort comparison report from the CLI",
-          "content": "git clone https://github.com/dna-seq/just-dna-lite.git && cd just-dna-lite\nuv sync && uv run start   # opens the local cohort app at http://localhost:3007\n\n# Or compare two normalized samples directly from the command line:\nuv run pipelines compare-report public-genomes/antonkulaga public-genomes/SIMHIFQTILQ.hard-filtered"
-        }
+          "Thank you to every co-author, module publisher, beta tester, and supporter who helped shape Just-DNA-Seq this year. To everyone who filed an issue, shared a public genome, contributed code, or challenged an assumption: your time and care made this work possible.",
+          "Happy New Year from the Just-DNA-Seq team. Keep in touch on [Telegram](https://t.me/just_dna_seq), [Discord](https://discord.com/invite/5WU6aSANXy), or [GitHub](https://github.com/dna-seq/just-dna-lite)."
+        ]
       }
     ],
-    "repos": [
-      { "label": "dna-seq/just-dna-lite (AGPL-3.0)", "href": "https://github.com/dna-seq/just-dna-lite" },
-      { "label": "Live Module Registry (41 modules)", "href": "https://module-registry.just-dna.life/ui/" },
-      { "label": "Module Registry Sandbox (for testing new drafts)", "href": "https://module-polygon.just-dna.life/ui/" },
-      { "label": "Public demo (no upload needed)", "href": "https://lite.just-dna.life/" },
-      { "label": "dna-seq/just-prs (MIT)", "href": "https://github.com/dna-seq/just-prs" },
-      { "label": "All dna-seq repositories on GitHub", "href": "https://github.com/dna-seq" }
-    ],
+    "repos": [],
     "action": "Open the 7-person cohort report",
     "href": "/cohort/",
     "sourceLabel": "Star or fork on GitHub",
-    "source": "https://github.com/dna-seq/just-dna-lite"
+    "source": "https://github.com/dna-seq/just-dna-lite",
+    "showResources": false
   },
   {
     "slug": "multispecies",

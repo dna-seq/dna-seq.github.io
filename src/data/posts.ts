@@ -49,6 +49,7 @@ export interface Post {
   alt: string;
   caption: string;
   sections: PostSection[];
+  showResources?: boolean;
   repos: PostRepo[];
   action: string;
   href: string;

@@ -116,6 +116,54 @@ function initHomeDisclosures(): void {
   reveal();
 }
 
+/** Native dialogs provide Escape dismissal, focus trapping and return to the article. */
+function initPostImages(): void {
+  const viewer = document.querySelector<HTMLDialogElement>("[data-image-viewer]");
+  const image = viewer?.querySelector<HTMLImageElement>("[data-image-preview]");
+  const close = viewer?.querySelector<HTMLButtonElement>("[data-image-close]");
+  const original = viewer?.querySelector<HTMLAnchorElement>("[data-image-original]");
+  if (!viewer || !image || !close || !original || typeof viewer.showModal !== "function") return;
+  let trigger: HTMLAnchorElement | null = null;
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-image-open]")) {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const source = link.closest("figure")?.querySelector("img");
+      if (!source) return;
+      event.preventDefault();
+      trigger = link;
+      image.src = link.href;
+      image.alt = source.alt;
+      image.width = source.naturalWidth || source.width;
+      image.height = source.naturalHeight || source.height;
+      original.href = link.href;
+      viewer.showModal();
+      document.documentElement.classList.add("image-viewer-open");
+      close.focus();
+    });
+  }
+  close.addEventListener("click", () => viewer.close());
+  viewer.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab") return;
+    if ((!event.shiftKey && document.activeElement === close) || (event.shiftKey && document.activeElement === original)) {
+      event.preventDefault();
+      (event.shiftKey ? close : original).focus();
+    }
+  });
+  viewer.addEventListener("click", (event) => {
+    if (event.target !== viewer) return;
+    const box = viewer.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) viewer.close();
+  });
+  viewer.addEventListener("close", () => {
+    document.documentElement.classList.remove("image-viewer-open");
+    image.removeAttribute("src");
+    image.alt = "";
+    trigger?.focus({ preventScroll: true });
+  });
+}
+
+initPostImages();
 initHomeDisclosures();
 initWorkflowZoom();
 initSwitches();
