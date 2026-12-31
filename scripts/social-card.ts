@@ -20,7 +20,7 @@ const html = `<!doctype html>
 <style>
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
   .sc { position: relative; display: grid; grid-template-columns: 390px 1fr; gap: 38px; align-items: center; width: 1200px; height: 630px; padding: 0 44px; box-sizing: border-box; background: var(--color-paper); background-image: var(--grain); }
-  .sc::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: var(--color-accent); }
+  .sc::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: var(--brand-stripe); }
   .sc-brand { display: flex; align-items: center; gap: 14px; font-family: var(--font-display); font-weight: 700; font-size: 34px; color: var(--color-ink); }
   .sc-brand img { width: 52px; height: 52px; border-radius: 50%; }
   .sc-text h1 { margin: 40px 0 22px; font-size: 64px; line-height: 1.02; }
