@@ -96,7 +96,7 @@ function Footer() {
         <ul className="footer-links">
           {footerLinks.map(([label, href]) => (
             <li key={label}>
-              <a href={href}>{label}</a>
+              <a href={href} {...(href === links.demo ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{label}</a>
             </li>
           ))}
         </ul>

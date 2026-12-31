@@ -19,11 +19,11 @@ function Hero() {
               <p>For Windows and Mac. For Linux or the newest code, see the <a href="/start/#install-uv">source instructions</a>.</p>
             </div>
             <div>
-              <a href={links.demo}>Try the public demo</a>
+              <a href={links.demo} target="_blank" rel="noopener noreferrer">Try the public demo</a>
               <p>Explore public genomes only. The demo is updated less often than GitHub.</p>
             </div>
             <div>
-              <a href="/cohort/">Open the cohort report</a>
+              <a href="/cohort/" target="_blank" rel="noopener noreferrer">Open the cohort report</a>
               <p>Seven people, one interactive HTML file (8.9 MB).</p>
             </div>
           </div>
@@ -205,7 +205,7 @@ function Questions() {
               <h3>{question}</h3>
               <p>{example}</p>
               <div>
-                {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+                {links.map(([label, href]) => <a key={href} href={href} {...(href === "/cohort/" ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{label}</a>)}
               </div>
             </li>
           ))}

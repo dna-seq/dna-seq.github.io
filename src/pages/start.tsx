@@ -22,8 +22,8 @@ export function StartPage({ assets }: { assets: Assets }) {
             <div className="stage-copy">
               <h2>Install on your computer</h2>
               <p>Allow 5–20 minutes with an internet connection the first time the app opens. It downloads the components and modules it needs.</p>
-              <p className="small"><a href={links.demo}>Try the public demo</a> with public genomes only. It’s updated less often than GitHub.</p>
-              <p className="small"><a href="/cohort/">Open the cohort report</a> to compare seven people without running the app (8.9 MB).</p>
+              <p className="small"><a href={links.demo} target="_blank" rel="noopener noreferrer">Try the public demo</a> with public genomes only. It’s updated less often than GitHub.</p>
+              <p className="small"><a href="/cohort/" target="_blank" rel="noopener noreferrer">Open the cohort report</a> to compare seven people without running the app (8.9 MB).</p>
             </div>
             <div className="stage-side">
               <Switch
@@ -123,7 +123,7 @@ mkdir -p my_genomes`}</Code>
           <ul className="questions">
             <li>
               <h3>Browser interface (UI)</h3>
-              <p>Pick a sample, select modules and open the results in Reports. Try the <a href="/cohort/">seven-person example</a> to see how comparisons work.</p>
+              <p>Pick a sample, select modules and open the results in Reports. Try the <a href="/cohort/" target="_blank" rel="noopener noreferrer">seven-person example</a> to see how comparisons work.</p>
             </li>
             <li>
               <h3>Command line (CLI)</h3>

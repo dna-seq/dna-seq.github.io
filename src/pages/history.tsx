@@ -33,7 +33,7 @@ export function HistoryPage({ assets }: { assets: Assets }) {
       assets={assets}
     >
       <Banner title="The first generation." lead="Just-DNA-Seq, 2022 to 2024: longevity and health modules for OakVar, now retired.">
-        <a className="btn" href="/example/">
+        <a className="btn" href="/example/" target="_blank" rel="noopener noreferrer">
           Open an archived report
         </a>
       </Banner>
@@ -119,7 +119,7 @@ export function HistoryPage({ assets }: { assets: Assets }) {
               <span>My Genes and Longevity, 2023</span>
             </li>
             <li>
-              <a href="/example/">A report</a>
+              <a href="/example/" target="_blank" rel="noopener noreferrer">A report</a>
               <span>The longevity report, kept as a static page</span>
             </li>
             <li>
