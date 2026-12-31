@@ -14,17 +14,14 @@ export function StartPage({ assets }: { assets: Assets }) {
       }}
       assets={assets}
     >
-      <Banner title="Get Just-DNA-Lite" lead="On Windows and Mac, use the installer under Assets on the latest release page. The source code ZIP is for developers.">
-        <a href={links.releases}>Download the latest release →</a>
-      </Banner>
+      <Banner title="Get Just-DNA-Lite" lead="Download the app from GitHub Releases or run it from source." />
 
       <section className="section section--flush" aria-label="Three steps">
         <ol className="container stages">
           <li className="stage" id="install">
             <div className="stage-copy">
               <h2>Install on your computer</h2>
-              <p>Choose the installer for your system. Allow 5–20 minutes with an internet connection the first time the app opens. It downloads the components and modules it needs.</p>
-              <p>Already installed? Read <a href={links.releases}>Upgrading</a> before replacing an older version. On Windows, uninstalling first deletes your data. On Mac, back up data inside the app before replacing version 0.3.26 or earlier.</p>
+              <p>Allow 5–20 minutes with an internet connection the first time the app opens. It downloads the components and modules it needs.</p>
               <p className="small"><a href={links.demo}>Try the public demo</a> with public genomes only. It’s updated less often than GitHub.</p>
               <p className="small"><a href="/cohort/">Open the cohort report</a> to compare seven people without running the app (8.9 MB).</p>
             </div>
@@ -37,20 +34,10 @@ export function StartPage({ assets }: { assets: Assets }) {
                     id: "desktop",
                     label: "Windows & Mac",
                     body: (
-                      <dl className="rows">
-                        <div>
-                          <dt>Windows</dt>
-                          <dd>Download the file ending in <code>Setup.exe</code>. Run it, then open Just DNA Lite from the Start menu.</dd>
-                        </div>
-                        <div>
-                          <dt>Mac</dt>
-                          <dd>Check About This Mac. For an Apple M-series chip, choose <code>arm64.dmg</code>. For an Intel processor, choose <code>x64.dmg</code>. Open the disk image and drag Just DNA Lite to Applications.</dd>
-                        </div>
-                        <div>
-                          <dt>Linux or the latest development version</dt>
-                          <dd>Follow the <a href="#install-uv">source instructions</a> for Linux, macOS or Windows.</dd>
-                        </div>
-                      </dl>
+                      <div className="stack">
+                        <a href={links.releases}><strong>Download from GitHub Releases →</strong></a>
+                        <p>Follow the instructions for your system on the release page. If you’re updating, read the upgrade notes before replacing the app.</p>
+                      </div>
                     ),
                   },
                   {

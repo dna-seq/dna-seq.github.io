@@ -15,8 +15,8 @@ function Hero() {
           <p className="lead">Explore your DNA and compare genomes on your own computer.</p>
           <div className="entry-links">
             <div>
-              <a href={links.releases}>Download the latest release</a>
-              <p>Windows and Mac installers. For Linux or the newest code, see the <a href="/start/#install-uv">source instructions</a>.</p>
+              <a href={links.releases}>Download from GitHub Releases</a>
+              <p>For Windows and Mac. For Linux or the newest code, see the <a href="/start/#install-uv">source instructions</a>.</p>
             </div>
             <div>
               <a href={links.demo}>Try the public demo</a>
