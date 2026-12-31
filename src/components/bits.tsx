@@ -108,9 +108,9 @@ export function Shot({
 }
 
 /** A tab page's first screen: the head, one line and at most two actions, then the page starts. */
-export function Banner({ title, lead, children }: { title: ReactNode; lead: ReactNode; children?: ReactNode }) {
+export function Banner({ title, lead, children, className = "" }: { title: ReactNode; lead: ReactNode; children?: ReactNode; className?: string }) {
   return (
-    <section className="banner">
+    <section className={`banner ${className}`.trim()}>
       <div className="container banner-inner">
         <h1>{title}</h1>
         <p className="lead">{lead}</p>

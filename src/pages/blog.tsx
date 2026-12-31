@@ -159,7 +159,7 @@ export function RecentPosts() {
   return (
     <section id="updates" aria-labelledby="latest-title">
       <h2 id="latest-title">
-        <a href="/blog/">Latest from the blog →</a>
+        <a className="btn btn--small hero-control" href="/blog/">Latest from the blog</a>
       </h2>
       <ul>
         {posts.slice(0, 3).map((post) => (
