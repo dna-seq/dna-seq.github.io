@@ -104,11 +104,15 @@ export function ModulesPage({ assets }: { assets: Assets }) {
           </div>
           <dl className="rows">
             <div>
-              <dt>Dog traits</dt>
+              <dt>
+                <a href={`${catalog.registry}/ui/#/m/just-dna-seq/dog_traits`}>Dog traits</a>
+              </dt>
               <dd>Explore coat colour, inherited conditions and sensitivity to some medicines on ROS_Cfam_1.0.</dd>
             </div>
             <div>
-              <dt>Cat traits</dt>
+              <dt>
+                <a href={`${catalog.registry}/ui/#/m/just-dna-seq/cat_traits`}>Cat traits</a>
+              </dt>
               <dd>Explore coat, body shape and inherited conditions on F.catus_Fca126_mat1.0.</dd>
             </div>
             <div>

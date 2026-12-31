@@ -43,11 +43,11 @@ function RichText({ text }: { text: string }) {
       const external = /^https?:\/\//.test(href ?? "");
       return external ? (
         <a key={idx} href={href} target="_blank" rel="noopener noreferrer">
-          {label}
+          <RichText text={label ?? ""} />
         </a>
       ) : (
         <a key={idx} href={href}>
-          {label}
+          <RichText text={label ?? ""} />
         </a>
       );
     }
