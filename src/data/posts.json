@@ -5,7 +5,7 @@
     "published": "2026-12-31",
     "topic": "2026 in Review & 2027",
     "title": "2026 in review & our 2027 New Year's resolutions: from prototype to a local open-source genomics ecosystem",
-    "lead": "At the start of 2026, Just-DNA-Lite was an early prototype without a public demo, module catalog, or cohort workflow. By 31 December it is a complete local-first genomics ecosystem — 181× faster than Generation I, 41 annotation modules across human and pet genomes, 6,117 audited polygenic scores, six ancestry models, side-by-side cohort reports, and local KronGenome predictions. Here is what we built, what we proved (and did not prove), and our five resolutions for 2027.",
+    "lead": "Three turning points defined our 2026: leaving the slow, plugin-bound OakVar Generation I architecture behind for a 181× faster open-source engine; adding AI-assisted module authoring and strict compilation (just-dna-compiler and just-module-creator) when purely manual curation could no longer scale; and rebuilding the whole experience around a cohort-based view for families and researchers comparing samples side by side. Here is the year in full — and our five resolutions for 2027.",
     "image": "/img/blog/2026-in-review.png",
     "width": 1200,
     "height": 630,
@@ -13,11 +13,22 @@
     "caption": "2026 in one frame: local-first cohort genomics, side-by-side comparisons, 6,117 audited polygenic scores, 41 registry modules, and six ancestry models running entirely on your own computer.",
     "sections": [
       {
-        "id": "year-in-numbers",
-        "heading": "2026 in numbers: from an early prototype to an open ecosystem",
+        "id": "three-shifts",
+        "heading": "The three turning points that reshaped Just-DNA-Seq in 2026",
         "paragraphs": [
-          "Just-DNA-Seq has been local-first from day one — including our 2024 OakVar-based Generation I platform ([Kulaga et al., 2024](https://arxiv.org/abs/2403.19087)). Twelve months ago, however, Generation I still took over an hour and a half per whole genome, depended on a proprietary store and Python annotator plugins, and worked one person at a time, while `just-dna-lite` was only an early prototype. As 2025–2026 consumer-genomics privacy debates ([Gerke et al., 2025](https://doi.org/10.1056/NEJMp2415835); [Ram et al., 2025](https://doi.org/10.1126/science.adz7229); [LoTempio et al., 2025](https://doi.org/10.1038/s41588-025-02423-8)) underlined why people need practical local alternatives to cloud upload services, we spent 2026 rebuilding the entire stack into a fast, fully open-source ecosystem.",
-          "By 31 December 2026, anyone can run Just-DNA-Lite locally from source (`uv run start`), via container or desktop installer, or explore public genomes directly in the web app at [lite.just-dna.life](https://lite.just-dna.life/) — comparing a whole family side by side in one interactive HTML report, computing thousands of PGS Catalog scores with ancestry context, and installing new curated topics from an open public registry without uploading a single variant."
+          "Just-DNA-Seq has been local-first from day one — including our 2024 OakVar-based Generation I platform ([Kulaga et al., 2024](https://arxiv.org/abs/2403.19087)). What changed in 2026 was not the local-first principle, but solving the three structural bottlenecks that held personal genomics back:"
+        ],
+        "bullets": [
+          "**1. Rewriting away from the old-fashioned OakVar platform:** Generation I ran locally, but annotating a single whole genome took **6,005–8,338 seconds** (~1.5–2.3 hours), relied on a proprietary registration-gated store and SQLite/Python annotator plugins, and made every schema or UI change painful. In 2026 we rebuilt the entire stack from scratch on columnar Parquet, `just-vcf` (`polars-bio`), Polars 2, DuckDB, Dagster, and an Astro + SolidJS + FastAPI interface — cutting whole-genome annotation wall time by **128× to 181×** (33.2–65.1 s on the same workstation) and turning every building block into reusable MIT/AGPL packages.",
+          "**2. Adding AI-assisted authoring with strict compilation (`just-dna-compiler` + `just-module-creator`) because manual curation alone does not scale:** Curating a single genomic domain by hand from primary literature took months and became our hardest bottleneck. By separating [annotation modules into pure, checksummed data](/blog/catalog/) (`just-dna-format`, `just-dna-compiler`, `just-dna-enricher`) and pairing them with [just-module-creator and local MCP servers](/blog/mcp-ai-workflows/), researchers and AI assistants can draft tables from papers, verify coordinates against Ensembl, run automated validation (`pipelines validate-module` against known-answer genomes, PGS Catalog weights, FinnGen R12 and CDC GeT-RM), and publish to the open [Module Registry](https://module-registry.just-dna.life/ui/) — scaling the catalog from 5 built-in topics to **41 modules across 5 publishers** (human, cat, and dog) while labelling AI-assisted drafts openly so human domain experts can review them.",
+          "**3. Moving to a cohort-based view for families and researchers:** Reading one 70 MB genome report in isolation hides half the story. In our [rebuilt cohort workspace and side-by-side comparison reports](/blog/cohorts/), a **family** can inspect parents and children together on one screen (one row per genomic position, one column per person, differences sorted first, plus [Ages and risks](/blog/ages/), [six ancestry models](/blog/ancestry/), [multi-model polygenic scores](/blog/trait-search/), and local [KING-robust kinship](/blog/family/)), while a **researcher** can load a group of samples, compare them against each other with automatic module-version settling and explicit unread-site tracking, and run the exact same cohort operations from the UI, CLI, or an AI agent via MCP."
+        ]
+      },
+      {
+        "id": "year-in-numbers",
+        "heading": "2026 in numbers: where we started vs. 31 December",
+        "paragraphs": [
+          "As 2025–2026 consumer-genomics privacy debates ([Gerke et al., 2025](https://doi.org/10.1056/NEJMp2415835); [Ram et al., 2025](https://doi.org/10.1126/science.adz7229); [LoTempio et al., 2025](https://doi.org/10.1038/s41588-025-02423-8)) underlined why practical local alternatives to cloud upload services matter, we turned `just-dna-lite` from an early prototype into a working ecosystem you can run locally from source (`uv run start`), via container or desktop installer, or explore online with public genomes at [lite.just-dna.life](https://lite.just-dna.life/):"
         ],
         "table": {
           "caption": "Just-DNA-Seq at the start of 2026 vs. 31 December 2026",
