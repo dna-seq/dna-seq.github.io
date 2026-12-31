@@ -30,6 +30,13 @@ const legacy = ["example/", "dna-stories/", "dna-seq_stories/"];
 const problems: string[] = [];
 for (const [file, html] of htmlByFile) {
   if (legacy.some((prefix) => file.startsWith(prefix))) continue;
+  for (const tagMatch of html.matchAll(/<a\b([^>]*\bhref="(https?:\/\/[^"]+)"[^>]*)>/g)) {
+    const attrs = tagMatch[1] ?? "";
+    const url = tagMatch[2] ?? "";
+    if (!/\btarget="_blank"/.test(attrs)) {
+      problems.push(`${file}: external link ${url} is missing target="_blank"`);
+    }
+  }
   for (const match of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
     const url = match[1] ?? "";
     if (/^(https?:|mailto:|data:)/.test(url) || url.startsWith("//")) continue;

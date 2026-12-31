@@ -1,6 +1,7 @@
 import type { Assets } from "../page-types.ts";
 import { catalog } from "../data/catalog.ts";
 import { links, site } from "../site.ts";
+import { AgesChart } from "../components/AgesChart.tsx";
 import { Shot } from "../components/bits.tsx";
 import { Chrome } from "../components/Chrome.tsx";
 
@@ -35,16 +36,13 @@ function Hero() {
             <a href="#new">What’s new since June</a>
           </div>
         </div>
-        <figure className="age-example">
-          <figcaption>
+        <div className="age-example">
+          <div className="age-example-head">
             <strong>Ages and risks</strong>
             <a href="/report/#report-ages">How to read this chart</a>
-          </figcaption>
-          <a className="age-preview" href="/img/6-ages-and-risks.webp">
-            <img src="/img/6-ages-and-risks.webp" width={2100} height={2149} fetchPriority="high"
-              alt="Open the full-size comparison of 13 conditions, ages at first record in England and genetic findings for Anton and Livia." />
-          </a>
-        </figure>
+          </div>
+          <AgesChart id="hero-ages" compact />
+        </div>
       </div>
     </section>
   );

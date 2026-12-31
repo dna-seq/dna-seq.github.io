@@ -1,5 +1,6 @@
 import type { Assets } from "../page-types.ts";
 import { links } from "../site.ts";
+import { AgesChart } from "../components/AgesChart.tsx";
 import { Banner, Shot, Switch } from "../components/bits.tsx";
 import { Chrome } from "../components/Chrome.tsx";
 
@@ -99,8 +100,12 @@ export function ReportPage({ assets }: { assets: Assets }) {
                     {view.id === "ages" && <a href={links.ageStudy}>Source for ages in England · Kuan et al. (2019)</a>}
                     <a href={links.liteScience}>Understanding your genome</a>
                   </div>
-                  <Shot slot={view.id} src={`/img/${view.image}.webp`} alt={view.alt}
-                    width={2100} height={view.height} priority={index === 0} caption={view.caption} />
+                  {view.id === "ages" ? (
+                    <AgesChart id="report-ages-live" />
+                  ) : (
+                    <Shot slot={view.id} src={`/img/${view.image}.webp`} alt={view.alt}
+                      width={2100} height={view.height} priority={index === 0} caption={view.caption} />
+                  )}
                 </div>
               ),
             })), {

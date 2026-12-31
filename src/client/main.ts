@@ -107,8 +107,89 @@ initWorkflowZoom();
 initSwitches();
 initCopy();
 revealCurrentTab();
+initAgesCharts();
 
 export {};
+
+function initAgesCharts(): void {
+  for (const root of document.querySelectorAll<HTMLElement>("[data-ages-live]")) {
+    const toolbar = root.querySelector<HTMLElement>("[data-ages-toolbar]");
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-ages-source]")];
+    const filterInput = root.querySelector<HTMLInputElement>("[data-ages-filter]");
+    const ageInput = root.querySelector<HTMLInputElement>("[data-ages-user-age]");
+    const groups = [...root.querySelectorAll<HTMLElement>("[data-ages-group]")];
+    const empty = root.querySelector<HTMLElement>("[data-ages-empty]");
+    const youLabel = root.querySelector<HTMLElement>("[data-ages-you-label]");
+    const youText = root.querySelector<HTMLElement>("[data-ages-you-text]");
+    const youLines = [...root.querySelectorAll<HTMLElement>("[data-ages-you-line]")];
+    const topBar = root.querySelector<HTMLElement>(".ages-top");
+    const scroller = root.querySelector<HTMLElement>(".ages-scroll");
+
+    if (toolbar) toolbar.hidden = false;
+    let activeSource = "england";
+
+    const applyFilter = () => {
+      const term = (filterInput?.value ?? "").toLowerCase().trim();
+      const effectiveSource = term ? "all" : activeSource;
+      let totalVisible = 0;
+
+      for (const group of groups) {
+        const groupSource = group.dataset.agesGroup ?? "";
+        const sourceAllowed = effectiveSource === "all" || groupSource === effectiveSource;
+        const rows = [...group.querySelectorAll<HTMLElement>("[data-ages-row]")];
+        let visibleInGroup = 0;
+        for (const row of rows) {
+          const match = sourceAllowed && (!term || (row.dataset.agesSearch ?? "").includes(term));
+          row.hidden = !match;
+          if (match) visibleInGroup++;
+        }
+        group.hidden = visibleInGroup === 0;
+        totalVisible += visibleInGroup;
+      }
+
+      if (empty) empty.hidden = totalVisible > 0;
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        activeSource = tab.dataset.agesSource ?? "england";
+        tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+        if (filterInput && filterInput.value) filterInput.value = "";
+        applyFilter();
+        if (scroller) scroller.scrollTop = 0;
+      });
+    });
+
+    filterInput?.addEventListener("input", applyFilter);
+
+    ageInput?.addEventListener("input", () => {
+      const raw = ageInput.value.trim();
+      const age = Number(raw);
+      const valid = raw !== "" && Number.isFinite(age) && age >= 1 && age <= 90;
+      const pct = valid ? `${Math.round((10000 * age) / 90) / 100}%` : "0%";
+      if (youLabel && youText) {
+        youLabel.hidden = !valid;
+        if (valid) {
+          youLabel.style.setProperty("--at", pct);
+          youLabel.classList.toggle("before", age > 50);
+          youText.textContent = `You, ${Math.round(age)}`;
+        }
+      }
+      for (const line of youLines) {
+        line.hidden = !valid;
+        if (valid) line.style.left = pct;
+      }
+    });
+
+    if (topBar && scroller) {
+      scroller.addEventListener("scroll", () => {
+        topBar.scrollLeft = scroller.scrollLeft;
+      });
+    }
+
+    applyFilter();
+  }
+}
 
 function initFaq(): void {
   const label = document.querySelector<HTMLElement>("[data-faq-search]");

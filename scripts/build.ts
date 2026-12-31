@@ -72,6 +72,15 @@ async function bundle(fontFaces: string): Promise<Assets> {
   return { css: `/${cssName}`, js: `/${relative(out, jsOut.path)}` };
 }
 
+/** Ensure every external http(s) link opens in a new tab safely, without relying on every page remembering target="_blank". */
+function openExternalLinksInNewTab(html: string): string {
+  return html.replace(/<a\b([^>]*\bhref="https?:\/\/[^"]+"[^>]*)>/g, (tag, attrs: string) => {
+    if (/\btarget=/.test(attrs)) return tag;
+    if (/\brel=/.test(attrs)) return `<a${attrs} target="_blank">`;
+    return `<a${attrs} target="_blank" rel="noopener noreferrer">`;
+  });
+}
+
 export async function build(): Promise<void> {
   const started = performance.now();
   await rm(out, { recursive: true, force: true });
@@ -81,7 +90,8 @@ export async function build(): Promise<void> {
   for (const page of pages) {
     const target = join(out, page.file);
     await mkdir(dirname(target), { recursive: true });
-    await Bun.write(target, `<!doctype html>${renderToStaticMarkup(page.render(assets))}`);
+    const markup = openExternalLinksInNewTab(renderToStaticMarkup(page.render(assets)));
+    await Bun.write(target, `<!doctype html>${markup}`);
   }
   await Bun.write(join(out, "blog/feed.xml"), blogFeed());
   await rm(dist, { recursive: true, force: true });

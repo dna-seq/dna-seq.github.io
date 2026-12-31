@@ -1,199 +1,979 @@
 [
   {
-    "slug": "more-modules",
+    "slug": "multispecies",
     "date": "2026-12-31",
     "published": "2026-12-31",
-    "topic": "Modules",
-    "title": "From five built-in topics to 41 catalog entries",
-    "lead": "In June, we highlighted five built-in topics. On December 31, the registry listed 41 modules from five publisher accounts, with new topics such as sleep rhythms, brain ageing, and bones, joints and pain.",
-    "detail": "Take a close look at lactose tolerance. Two publishers offer modules with similar names that cover different sets of variants. The catalog lists the publisher, reference genome, and size so you can tell them apart.",
+    "topic": "Multiple species & Catalog",
+    "title": "Beyond humans: multi-species support, cat and dog modules, and 41 catalog entries",
+    "lead": "In June 2026 Just-DNA-Lite shipped five built-in human topics. By 31 December the public registry holds 41 modules across five publisher accounts, and the engine now reads dog, cat, cattle, horse and mouse VCFs on their own canonical genome assemblies — with the first Cat traits and Dog traits modules live in the catalog.",
     "image": "/img/blog/more-modules.webp",
     "width": 1846,
     "height": 891,
-    "alt": "Two lactose tolerance modules from different publishers alongside other trait modules.",
-    "caption": "The Body and traits list on 31 December 2026.",
-    "action": "Compare the modules",
-    "href": "/modules/#topic-body-and-traits",
+    "alt": "The Body and traits catalog view showing modules from multiple publishers including two distinct lactose tolerance modules, blood groups, APOE type, eyes and ears, and sleep.",
+    "caption": "The public catalog on 31 December 2026: 41 modules from five publishers, including competing curations with publisher, genome assembly and variant count side by side.",
+    "sections": [
+      {
+        "id": "what-it-is",
+        "heading": "What it is and why it matters",
+        "paragraphs": [
+          "Personal genomics software almost universally hardcodes human chromosome names (`1–22, X, Y, MT`), the human GRCh38 reference genome, and human downstream resources such as dbSNP, HGNC, 1000 Genomes ancestry panels and the PGS Catalog. Feeding a veterinary or model-organism VCF into a human-only pipeline silently drops chromosomes above 22, merges autosome 23 into chromosome X (via PLINK's human chromosome codes), or mislabels variants against GRCh38.",
+          "In December we generalized both `just-dna-format` (v0.14–0.15) and `just-dna-lite` to treat species and reference assembly as first-class metadata across the entire stack. Alongside the expansion of the human catalog to 39 modules — spanning sleep rhythms, brain ageing, bones and joints, cancer risk, statin response, and independent community curations such as competing lactose tolerance modules — the registry now publishes **Cat traits** (`F.catus_Fca126_mat1.0`, 38 variants) and **Dog traits** (`ROS_Cfam_1.0`, 113 variants), covering coat colour, body conformation, medicine sensitivities and inherited conditions."
+        ],
+        "figure": {
+          "src": "/img/blog/multispecies.webp",
+          "width": 1846,
+          "height": 360,
+          "alt": "Cat traits on F.catus_Fca126_mat1.0 and Dog traits on ROS_Cfam_1.0 listed in the Cats and dogs section of the catalog.",
+          "caption": "Cat traits (38 variants on F.catus_Fca126_mat1.0) and Dog traits (113 variants on ROS_Cfam_1.0) in the Cats and dogs catalog tab."
+        }
+      },
+      {
+        "id": "where-to-use",
+        "heading": "Where to find and use it",
+        "paragraphs": [
+          "Multi-species filtering and sample handling are built into the standard Astro + SolidJS interface and the CLI:",
+          "In the **Module Catalog** tab, open the **Species** selector on the left sidebar (which defaults to `human (Homo sapiens)`) to switch to cats, dogs, or browse all species, and narrow further by **Reference genome**, **Publisher namespace**, or search text. Every card displays its publisher account, assembly, variant count, gene count, download count, first-release and last-update timestamps, and an **All versions** drawer.",
+          "For non-human VCFs, upload the sample in **Sample editor**, open **Details**, and declare the sample's species (and assembly if the VCF header lacks contig lengths). For older dog genomes aligned to `CanFam3.1`, install the dog liftover chain once before normalizing."
+        ],
+        "code": {
+          "caption": "Prepare dog liftover inputs and annotate a dog genome from the CLI",
+          "content": "uv run pipelines prepare-liftover --species dog\nuv run annotate dog_sample.vcf.gz --vcf-sample DOG1 -m dog_traits"
+        }
+      },
+      {
+        "id": "how-it-works",
+        "heading": "How it works under the hood",
+        "paragraphs": [
+          "Maintaining parallel module editions for multiple old assemblies per species quickly becomes unmaintainable. Following [Decision D11](https://github.com/dna-seq/just-dna-lite/blob/main/docs/DECISIONS.md), each supported species uses **one canonical analysis build**: modules are compiled and enriched only against that build, and older files are lifted onto it during normalization (`annotation/species_assemblies.py`)."
+        ],
+        "table": {
+          "caption": "Canonical analysis builds and assembly handling per supported species",
+          "headers": ["Species", "Canonical build", "Older-build handling", "Measured public genome test"],
+          "rows": [
+            ["Human (*Homo sapiens*)", "`GRCh38`", "`GRCh37` lifted via Ensembl chain; build inferred from 100k SNVs if header missing", "43 Harvard PGP + 15 GRCh38 WGS + 18 exomes"],
+            ["Dog (*Canis lupus familiaris*)", "`ROS_Cfam_1.0`", "`CanFam3.1` lifted via UCSC chain (`prepare-liftover --species dog`)", "6.05M records: 5.55M (91.8%) lifted in 137 s on 8 cores"],
+            ["Cat (*Felis catus*)", "`F.catus_Fca126_mat1.0`", "`Felis_catus_9.0` refused with build message", "10.39M records: RefSeq accessions mapped to A1–F2, X"],
+            ["Cattle (*Bos taurus*)", "`ARS-UCD2.0`", "`ARS-UCD1.2` read directly (identical autosomes + X); `UMD3.1` refused", "5.15M records: bare chromosomes 23–26 isolated from PLINK X/Y/MT"],
+            ["Horse (*Equus caballus*)", "`EquCab3.0`", "`EquCab2.0` refused with build message", "19.48M 6-sample joint VCF: sample selection + 10.1M kept"],
+            ["Mouse (*Mus musculus*)", "`GRCm39`", "`GRCm38` refused with build message", "5.87M records: 200/200 seeded calls matched"]
+          ]
+        },
+        "bullets": [
+          "**Assembly recognition without guessing:** `species_assemblies.py` stores chromosome lengths and GenBank/RefSeq accessions for 12 non-human assemblies. It determines a file's build in strict order: header contig lengths (≥3 matching, 0 contradicting), caller `--reference` lines, or explicit user declaration — refusing cross-species mismatches (such as a dog VCF uploaded as human).",
+          "**Safe chromosome rewriting:** Because `just-vcf` inherits PLINK's human mapping (`23→X`, `24→Y`, `25→XY`, `26→MT`), bare non-human chromosomes `23–26` are rewritten to `chr23–chr26` before reading and normalized back to bare chromosome names afterward so cattle and dog autosomes never collide with sex chromosomes.",
+          "**Strict capability gating (`species.steps_off`):** Human-only steps are switched off in the execution path itself — not merely hidden in CSS. Non-human runs automatically skip GIAB-masked reference restoration, 1000G/HGDP ancestry, PGS Catalog scoring, human Ensembl snapshots, and human dbSNP/HGNC links, while adapting the per-row AI Explain prompts to cite OMIA and animal breeding context."
+        ],
+        "note": "Multi-species support also interacts cleanly with format evolution: since v0.3.28, the Module Catalog resolves the newest module version compatible with the local `just-dna-format` version and marks newer-format releases as 'needs a newer app' instead of breaking installs across registry upgrades."
+      }
+    ],
+    "repos": [
+      { "label": "dna-seq/just-dna-lite · docs/OTHER_SPECIES.md", "href": "https://github.com/dna-seq/just-dna-lite/blob/main/docs/OTHER_SPECIES.md" },
+      { "label": "dna-seq/just-dna-registry", "href": "https://github.com/dna-seq/just-dna-registry" },
+      { "label": "dna-seq/just-dna-compiler", "href": "https://github.com/dna-seq/just-dna-compiler" },
+      { "label": "Live Module Registry", "href": "https://module-registry.just-dna.life/ui/" }
+    ],
+    "action": "Browse all 41 modules",
+    "href": "/modules/#topic-cats-and-dogs",
     "sourceLabel": "Catalog snapshot",
     "source": "https://github.com/dna-seq/dna-seq.github.io/blob/d551809b144453a65ae46a03ef0c8ef63fbc68cd/src/data/catalog.json"
   },
   {
-    "slug": "heritability",
-    "date": "2026-12-30",
-    "published": "2026-12-31",
-    "topic": "Heritability",
-    "title": "Heritability and your polygenic score",
-    "lead": "A score percentile tells you where one person sits in a reference group. The new “How heritable” field asks a different question. How much of the variation in a trait across that group is associated with common genetic variants?",
-    "detail": "Each estimate is specific to the population studied and cannot divide one person's trait into genetic and environmental shares. When no estimate is available for that group, we show that explicitly.",
-    "image": "/img/blog/heritability.webp",
-    "width": 1872,
-    "height": 752,
-    "alt": "The How heritable field shows a range for one illustrative group and no estimate for another.",
-    "caption": "Simulated data in the app. The example percentages illustrate the interface only.",
-    "action": "Explore polygenic scores",
-    "href": "/report/#report-scores",
-    "sourceLabel": "View the code change",
-    "source": "https://github.com/dna-seq/just-dna-lite/commit/24533f1cbed74a24e10bd2eeaa4ce79ef11d7fa7"
-  },
-  {
-    "slug": "multispecies",
-    "date": "2026-12-29",
-    "published": "2026-12-31",
-    "topic": "Multiple species",
-    "title": "Cat and dog genomes join the catalog",
-    "lead": "We published separate modules for cats and dogs. Cat traits looks at coat and body shape, while Dog traits covers coat colour and sensitivity to some medicines. Both include inherited conditions.",
-    "detail": "Choose the species in Module Catalog and check the reference genome against your VCF, since the coordinates belong to that assembly. The app keeps human ancestry and polygenic scores separate.",
-    "image": "/img/blog/multispecies.webp",
-    "width": 1846,
-    "height": 360,
-    "alt": "Cat traits and Dog traits listed with different genome assemblies.",
-    "caption": "Two species, two different reference genomes. The catalog on 31 December.",
-    "action": "Browse cat and dog modules",
-    "href": "/modules/#topic-cats-and-dogs",
-    "sourceLabel": "Live registry",
-    "source": "https://module-registry.just-dna.life/ui/"
-  },
-  {
     "slug": "ages",
-    "date": "2026-12-28",
+    "date": "2026-12-17",
     "published": "2026-12-31",
-    "topic": "Reports",
-    "title": "When was a condition first recorded?",
-    "lead": "For each condition, “Ages and risks” places population records beside each person's genetic findings. In the England section, the dot marks the median age at first record, and the bar spans the middle half of ages.",
-    "detail": "A first record can come after symptoms start, and these ages cannot predict when someone will develop a condition. We show ages from Finnish hospital records separately because the two sources count different events.",
+    "topic": "Reports & Epidemiology",
+    "title": "Ages and risks: placing population onset ages beside each person's genetic variants",
+    "lead": "A variant table that reports \"1.35× odds per copy\" rarely tells you whether a condition typically first appears in someone's twenties or seventies, or whether it affects 300 or 25,000 people per 100,000. The new Ages and risks tab puts population age-at-first-record distributions right next to each person's strongest matched variant and current age.",
     "image": "/img/6-ages-and-risks.webp",
     "width": 2100,
     "height": 2149,
-    "alt": "The ages at first record for thirteen conditions alongside two people’s results.",
-    "caption": "The first thirteen conditions in the England section of a comparison report. Public genomes from Anton Kulaga (CC0) and Livia Zaharia (CC BY 4.0).",
-    "action": "Explore ages and risks",
+    "alt": "The Ages and risks chart showing population prevalence and median plus interquartile age at first record in England for 13 conditions beside Anton's and Livia's strongest genetic variants and age reference lines.",
+    "caption": "The England section of Ages and risks for two public genomes: median age (dot), middle 50% range (grey bar), current ages (vertical dotted lines), and each person's strongest variant per condition.",
+    "sections": [
+      {
+        "id": "what-it-is",
+        "heading": "What it is and why it matters",
+        "paragraphs": [
+          "Genetic odds ratios without epidemiological context are easy to misread. A 2.07× odds ratio for a rare condition with a population prevalence of 330 per 100,000 and a median first record around age 58 carries a very different practical weight than a common condition affecting 25,430 per 100,000 whose median first record is in early adulthood.",
+          "The **Ages and risks** tab aggregates conditions across every module you ran, orders them along a shared 0–90 year timeline, and shows two things side by side: population incidence and age-at-first-record ranges on the left, and each cohort member's strongest matched variant (with its exact genotype, inferred badge if not directly in the VCF, and per-copy odds ratio) on the right.",
+          "Crucially, the chart separates **England** records (primary care plus hospital records from 3.9 million people in [Kuan et al., 2019](https://pubmed.ncbi.nlm.nih.gov/31650125/)) from **Finland** records (Finnish national hospital registries via FinRegistry / Risteys). Hospital-only registries capture later events than primary care, so blending the two into one axis would distort the timeline. Conditions with no matched onset-age source are listed transparently under **No age found** rather than silently dropped."
+        ],
+        "figure": {
+          "src": "/img/blog/ages-finland.webp",
+          "width": 2000,
+          "height": 2708,
+          "alt": "The Finland hospital registry section showing separate women and men median age markers plus the No age found section below.",
+          "caption": "Finnish hospital registry onset ages (showing separate W/M median markers) and conditions with no matched age source are displayed in dedicated sections rather than merged with England primary-care data."
+        }
+      },
+      {
+        "id": "where-to-use",
+        "heading": "Where to find and use it",
+        "paragraphs": [
+          "Open any multi-module single-person report or cohort comparison report in **Reports** and select the **Ages and risks** tab beside **Overview**. You can inspect a live example without installing anything in our [7-person public cohort report](/cohort/) or on the [report tour](/report/#report-ages).",
+          "If you want vertical age reference lines (like `Livia, 35` and `Anton, 40` above), add an optional birth date in **Sample editor → Details** before generating the report. The report builder computes the integer age at generation time and never writes the birth date into the HTML output."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "heading": "How it works under the hood",
+        "paragraphs": [
+          "Because modules are authored independently in `just-dna-format`, **Ages and risks** had to work universally across any module without per-module hardcoding ([Decision D24](https://github.com/dna-seq/just-dna-lite/blob/main/docs/DECISIONS.md))."
+        ],
+        "bullets": [
+          "**Cross-module condition normalization:** During `build_report_context`, matched findings across all selected modules are grouped by canonical condition / ontology identifier and joined against curated epidemiological tables shipped with `just-dna-pipelines` (England primary + hospital care prevalence and median/IQR ages; Finnish sex-stratified hospital median ages).",
+          "**Zero-copy baseline odds:** For each condition and person, the builder selects the variant carrying the largest reported per-copy odds increase compared with carrying zero copies of the studied allele (not compared with the population average) and displays the exact genotype and whether it was read directly or inferred.",
+          "**Honest handling of missing figures:** When a module's studies do not report a per-copy odds ratio, the cell explicitly reads *\"the studies do not say how the odds change with each copy\"* rather than fabricating a number. Conditions without epidemiological age data render in the **No age found** table at the bottom.",
+          "**Zero-dependency SVG & HTML:** Every range bar, median dot, sex marker and vertical age line is rendered directly into the self-contained HTML report so the file opens offline, prints cleanly to PDF, and passes automated `pipelines check-report` verification."
+        ],
+        "note": "Population age-at-first-record curves describe when diagnoses are recorded in English or Finnish healthcare cohorts (mostly European ancestry). A first clinical record often lags symptom onset, and neither the bar nor a single variant can predict when or whether an individual will develop a condition."
+      }
+    ],
+    "repos": [
+      { "label": "dna-seq/just-dna-lite", "href": "https://github.com/dna-seq/just-dna-lite" },
+      { "label": "Kuan et al. (2019) · England cohort source", "href": "https://pubmed.ncbi.nlm.nih.gov/31650125/" }
+    ],
+    "action": "Explore Ages and risks",
     "href": "/report/#report-ages",
     "sourceLabel": "View the code change",
     "source": "https://github.com/dna-seq/just-dna-lite/commit/537bc002e3f22fbc4e99b162abdb5852e1c8e6c5"
   },
   {
     "slug": "family",
-    "date": "2026-12-26",
+    "date": "2026-12-03",
     "published": "2026-12-31",
-    "topic": "Family",
-    "title": "A family map to check sample labels",
-    "lead": "The Family tab draws a map of estimated relatedness for every pair in a cohort. Select a pair to compare the DNA estimate against the family labels you entered.",
-    "detail": "A mismatch is a prompt to double-check your files and labels for a sample mix-up. Where the data cannot settle a relationship, the app says so. It is a sample check and should not be used as a paternity test.",
-    "image": "/img/blog/family.webp",
-    "width": 1360,
-    "height": 1262,
-    "alt": "Relatedness map for four fictional people with one pair selected.",
-    "caption": "The Family tab with four fictional samples and simulated estimates.",
-    "action": "Read about relatedness",
+    "topic": "Family & Kinship",
+    "title": "Checking sample swaps and pedigrees locally: KING-robust relatedness in the Family tab",
+    "lead": "When a cohort holds several family members' VCFs, a mislabelled file, duplicate upload, or swapped parent/child sample can silently ruin every downstream comparison. The new Family tab computes KING-robust kinship locally from the normalized VCFs and cross-checks it against your family labels — with strict lower-bound guards for exomes, chips and low-depth files.",
+    "image": "/img/blog/family-real.webp",
+    "width": 2000,
+    "height": 1000,
+    "alt": "The Family tab inside the Anton and Livia cohort showing the pairwise kinship matrix (-0.03 unrelated), legend from unrelated to identical twins, and option to inspect every pair as a list.",
+    "caption": "The Family tab in the Anton & Livia cohort: pairwise KING-robust kinship (-0.03, unrelated) computed across 4.3 million autosomal sites.",
+    "sections": [
+      {
+        "id": "what-it-is",
+        "heading": "What it is and why it matters",
+        "paragraphs": [
+          "Sample mix-ups are one of the most common failure modes in both family genomics and research cohorts: someone uploads the same VCF under two names, swaps mother and daughter files, or imports a relative's exome alongside a whole genome. The **Family** tab runs a fast, local relatedness check across every pair in a cohort so you can verify sample identity before interpreting any health or trait comparison.",
+          "If you enter family relationships in each sample's details — either a `family_id` + `family_role` (`father`, `mother`, `child`, `sibling`) or explicit pedigree pointers (`father`, `mother`) — the matrix checks the DNA-estimated kinship against the expected relationship and highlights genuine contradictions in red. Clicking any cell shows the DNA kinship coefficient, what your labels imply, and whether they agree."
+        ],
+        "figure": {
+          "src": "/img/blog/family.webp",
+          "width": 1360,
+          "height": 1262,
+          "alt": "An illustrative four-person family matrix (Alex, Sam, Jo, Lee) with Alex and Jo selected, showing kinship 0.246 matching the Parent and child pedigree label.",
+          "caption": "An illustrative four-person family showing parent–child (0.25), full-sibling (0.26) and unrelated (0.00) cells with the detail card open for a selected pair."
+        }
+      },
+      {
+        "id": "where-to-use",
+        "heading": "Where to find and use it",
+        "paragraphs": [
+          "In the web interface, open any cohort of two or more human samples and switch to the **Family** tab, then press **Estimate every pair again**. To add pedigree labels, open **Sample editor → Details** on each sample (the API validates links on save and refuses cycles, self-parenting, or missing sample IDs with HTTP 422).",
+          "The exact same estimator runs from the command line (`pipelines kinship`) and through the MCP server (`start_relatedness` and `get_relatedness`), and its summary table is embedded in cohort comparison reports."
+        ],
+        "code": {
+          "caption": "Run pairwise relatedness from the CLI (optionally passing an exome capture BED)",
+          "content": "uv run pipelines kinship pairs user/sample_a user/sample_b\nuv run pipelines kinship pairs user/exome_a user/exome_b --regions xgen_exome.bed"
+        }
+      },
+      {
+        "id": "how-it-works",
+        "heading": "How it works under the hood",
+        "paragraphs": [
+          "`just_dna_pipelines/kinship.py` implements the **KING-robust** estimator (Manichaikul et al., 2010) directly in Polars over quality-passing, biallelic autosomal SNVs. KING-robust is uniquely suited to local personal genomics because it needs neither population allele frequencies nor counts of shared homozygous-reference sites — meaning variant-only VCFs work without inventing allele-frequency assumptions.",
+          "To tell **parent–child** pairs apart from **full siblings** (both have kinship ≈ 0.25), the code checks the fraction of informative sites where the two people are opposite homozygotes (`N_opposite`). A parent and child share an allele at every locus, so their opposite-homozygote rate stays below `0.006`, whereas full siblings share zero alleles across roughly a quarter of the genome.",
+          "Every file defect — low sequencing depth, unlifted sites, mismatched exome capture kits, or missing GIAB mappability masks — can only pull kinship **down** and opposite-homozygote rate **up**, never upward. Rather than letting noisy files produce false 'unrelated' or false 'sibling' calls, the code enforces a **lower-bound rule**: exomes without a capture BED, chips, lifted files, and shallow (<15×) samples are flagged as lower bounds, refuse distant classifications when depth is doubtful, and report *parent and child, or full siblings* instead of guessing between the two."
+        ],
+        "table": {
+          "caption": "Measured accuracy on Genome in a Bottle trios (HG001–HG007) across four variant callers (DeepVariant, GATK4, Strelka2, Octopus)",
+          "headers": ["Benchmark set", "Pairs", "Parent–child", "Unrelated / Duplicates", "Wall time"],
+          "rows": [
+            ["9 GIAB 100× exomes (DeepVariant, no BED)", "36", "6/6 (kinship 0.241–0.253)", "30/30 unrelated (−0.175 to −0.002)", "6.5 s (2 cores)"],
+            ["5 GIAB 30× WGS (HG001–HG005)", "10", "2/2 (kinship 0.244–0.249)", "8/8 unrelated (−0.148 to −0.016)", "49 s (2 cores)"],
+            ["12 WGS across 4 callers (HG002/3/4 trio)", "66", "32/32 (24 cross-caller, opp. ≤0.0042)", "16/16 unrelated; 18/18 duplicate person (0.485–0.496)", "~9 s per pair"]
+          ]
+        },
+        "note": "Relatedness is an exploratory sample-integrity check built to catch file swaps and label errors — it is not a legal or clinical paternity test. Pairs of unrelated individuals from different continental ancestries naturally yield negative KING-robust values (measured −0.09 to −0.18); values below −0.4 are flagged as `not_assessed` because they indicate mismatched builds or chromosome naming."
+      }
+    ],
+    "repos": [
+      { "label": "dna-seq/just-dna-lite · docs/KINSHIP.md", "href": "https://github.com/dna-seq/just-dna-lite/blob/main/docs/KINSHIP.md" },
+      { "label": "just_dna_pipelines/kinship.py", "href": "https://github.com/dna-seq/just-dna-lite/blob/main/just-dna-pipelines/src/just_dna_pipelines/kinship.py" }
+    ],
+    "action": "Read the full kinship specification",
     "href": "https://github.com/dna-seq/just-dna-lite/blob/main/docs/KINSHIP.md",
     "sourceLabel": "View the code change",
     "source": "https://github.com/dna-seq/just-dna-lite/commit/b7eccae386b32aff4ce4f3bdb1e55a9758f9ca5f"
   },
   {
     "slug": "ancestry",
-    "date": "2026-12-24",
+    "date": "2026-11-19",
     "published": "2026-12-31",
-    "topic": "Ancestry",
-    "title": "When the closest reference group is a weak match",
-    "lead": "Two genomes can fall into the same broad ancestry group and still match the finer reference groups very differently. The Ancestry tab places those comparisons side by side.",
-    "detail": "That broad group helps choose a reference for polygenic scores. Check the match warning before reading the finer labels. The panel covers only some populations and cannot tell you where your ancestors lived.",
-    "image": "/img/s-ancestry.webp",
-    "width": 2100,
-    "height": 3144,
-    "alt": "Two broad group estimates and a warning that one finer match is weak.",
-    "caption": "The two public genomes in the Ancestry tab. Public genomes from Anton Kulaga (CC0) and Livia Zaharia (CC BY 4.0).",
-    "action": "Read the example",
+    "topic": "Population Genetics",
+    "title": "Six ancestry models side by side: continental groups, Eastern Europe, ancient DNA, and Neanderthal share",
+    "lead": "Choosing a reference group for polygenic scores only needs a broad continental label — yet public reference panels often lack entire regions like Ukraine, Poland or Romania, leading naive classifiers to print misleading labels. We built a six-model ancestry workbench that pairs calibrated European and global models with mixture breakdowns, ancient European sources, Neanderthal share, and explicit weak-match warnings.",
+    "image": "/img/blog/ancestry-european.webp",
+    "width": 2000,
+    "height": 1690,
+    "alt": "The Ancestry tab comparing Anton Kulaga (Eastern European Ukrainian reference, 98% strong placement) and Livia Zaharia (Tuscan 69%, flagged as a weak placement because south-eastern Europe has no reference group).",
+    "caption": "The Ancestry tab comparing two public genomes: Anton Kulaga matches the Eastern European (Ukrainian) reference at 98% (strong), while Livia Zaharia's 69% Tuscan match is explicitly flagged as a weak placement with who else falls there.",
+    "sections": [
+      {
+        "id": "what-it-is",
+        "heading": "What it is and why it matters",
+        "paragraphs": [
+          "Publicly downloadable reference panels such as 1000 Genomes and HGDP cover only a subset of human populations. Before December, an Eastern or South-Eastern European genome run through a standard nearest-neighbour classifier received whatever Western European population sat closest in PCA space — a misleading result with no caveat.",
+          "Our rebuilt **Ancestry** tab runs up to **six distinct models** side by side for one person or an entire cohort, explains what each model actually measures in plain language, and refuses to hide weak fits. Most importantly, we trained a dedicated **European population model** incorporating 96 public Ukrainian genomes (GigaDB dataset 100835) as an **Eastern European (Ukrainian reference)** group — and every single result states openly which neighbouring populations receive the same label (for example, Belarusian, Lithuanian, Czech, Croatian and most Russian genomes under Eastern European; Greeks, Albanians, Romanians and Moldavians under Tuscan)."
+        ],
+        "figure": {
+          "src": "/img/blog/ancestry-mixtures.webp",
+          "width": 2000,
+          "height": 2867,
+          "alt": "Three lower panels of the Ancestry view: gnomAD 8-group mixture donut charts, three-way Ancient European ancestry shares (Early farmers, Steppe herders, Hunter-gatherers), and Neanderthal share horizontal bars with error intervals.",
+          "caption": "The three mixture and archaic panels: gnomAD v4.1 genetic-ancestry shares, three-way Ancient European proportions (AADR v62.0), and Neanderthal share with per-genome uncertainty intervals."
+        }
+      },
+      {
+        "id": "where-to-use",
+        "heading": "Where to find and use it",
+        "paragraphs": [
+          "Open any human sample or cohort in `just-dna-lite` and click the **Ancestry** tab. Click **Compute all models** (about 30 seconds per genome; optionally enable bootstrap uncertainty intervals for mixture shares). The results also appear in a dedicated **Ancestry** tab inside generated HTML reports, and can be run headless from the CLI (`uv run pipelines ancestry`).",
+          "Small precomputed reference files (~15 MB combined plus the 1000G/HGDP panel managed by `just-prs`) are fetched automatically on first use and cached locally."
+        ],
+        "code": {
+          "caption": "Run all six ancestry models from the CLI for a normalized sample",
+          "content": "uv run pipelines ancestry run public-genomes/antonkulaga"
+        }
+      },
+      {
+        "id": "how-it-works",
+        "heading": "How it works under the hood",
+        "paragraphs": [
+          "Every model reads the normalized GRCh38 Parquet — never the raw VCF — and returns either a calibrated result or an explicit `not_assessed` status with the exact gate that failed (`docs/ANCESTRY.md`)."
+        ],
+        "table": {
+          "caption": "The six local ancestry models in Just-DNA-Lite",
+          "headers": ["Model", "Reference & markers", "Method & validation", "Gates & caveats"],
+          "rows": [
+            ["`superpopulation`", "1000G + HGDP (5 continental groups)", "FRAPOSA PCA projection (99.65% LOO on 2,575 panel individuals)", "Confidence ≥ 0.8 required before selecting a PRS reference group"],
+            ["`european_population` *(default for EUR)*", "656 HGDP/1000G Europeans + 96 Ukrainian genomes (185,292 near-independent SNVs)", "Temperature-scaled (T = 158.5) shrunk log-likelihood; 91.8% 5-fold CV (97% when lead ≥ 0.9)", "Behind 5 gates including gnomAD mixture gate (blocks Levantine genomes from false Tuscan calls), GIAB mask, and ≥75% sites read"],
+            ["`fine_population`", "HGDP + 1000G (68 populations, 51,802 markers)", "30-PC distance-weighted 20-NN (86.8% LOO on 3,329 people)", "Flags `close_to_panel: false` beyond 7.68 whitened units (95th percentile)"],
+            ["`gnomad_mixture`", "gnomAD v4.1 allele frequencies (250k AIMs)", "Constrained likelihood mixture across 8 gnomAD groups", "Tests simulated mixtures; also works on genotyping chips with a chip caveat"],
+            ["`ancient_mixture`", "AADR v62.0 (366 ancient individuals)", "3-way European proportions: Early farmers, Steppe herders, Hunter-gatherers", "Rough proportions (5–8 percentage points mean difference vs Haak et al. 2015)"],
+            ["`neanderthal_share`", "AADR v62.0 (2 Neanderthals, chimp, 125 Yoruba)", "Outgroup f4-ratio style estimator with jackknife error bar", "Per-genome error (~0.33 pp) exceeds spread among Europeans (0.25 pp), shown visibly"]
+          ]
+        },
+        "note": "Only `superpopulation` selects anything downstream (the reference curve for polygenic scores). The five finer models are strictly descriptive, and the UI states plainly that public research panels cannot match commercial ancestry databases for country-level origins."
+      }
+    ],
+    "repos": [
+      { "label": "dna-seq/just-dna-lite · docs/ANCESTRY.md", "href": "https://github.com/dna-seq/just-dna-lite/blob/main/docs/ANCESTRY.md" },
+      { "label": "dna-seq/just-prs", "href": "https://github.com/dna-seq/just-prs" }
+    ],
+    "action": "See the Ancestry example",
     "href": "/report/#report-ancestry",
     "sourceLabel": "View the code change",
     "source": "https://github.com/dna-seq/just-dna-lite/commit/c18538dad135895aae849335abbbf2acb7e71d27"
   },
   {
     "slug": "cohorts",
-    "date": "2026-12-21",
+    "date": "2026-11-05",
     "published": "2026-12-31",
-    "topic": "Cohorts",
-    "title": "Cohort view puts two genomes on the same row",
-    "lead": "We built a cohort view so you can compare files without juggling reports. Open the Anton and Livia example, run the same modules for both people, and view a comparison.",
-    "detail": "In the coronary artery disease table, look at the first LPA row. One genotype was read directly, while the app inferred the other from nearby DNA. Both columns sit beside the same evidence.",
-    "image": "/img/1-cohort-interface.webp",
-    "width": 2100,
-    "height": 2573,
-    "alt": "The Anton and Livia cohort and a comparison of two LPA variants.",
-    "caption": "The cohort and its comparison report, captured on 28 December. Public genomes from Anton Kulaga (CC0) and Livia Zaharia (CC BY 4.0).",
-    "action": "Compare two genomes",
-    "href": "/report/#report-compare",
+    "topic": "Cohorts & Comparisons",
+    "title": "Cohort workspace and side-by-side comparison reports: reading a family on one screen",
+    "lead": "Opening two separate 70 MB HTML reports in two browser tabs and manually searching for the same rsID in both is tedious and error-prone. We redesigned Just-DNA-Lite around named cohorts so you can annotate, score and compare a whole family in one interactive report — one row per genomic position, one column per person, with differences sorted first.",
+    "image": "/img/blog/cohort-workspace.webp",
+    "width": 2000,
+    "height": 976,
+    "alt": "The Cohort workspace showing the Anton and Livia cohort on the left sidebar, tabs for About cohort, Reports, Polygenic scores, Ancestry, Family, Annotated tables and Analysis runs, and the member table.",
+    "caption": "The cohort workspace: create named groups (or add the built-in Anton & Livia example), track module coverage per person, and launch cohort-wide analyses from one menu.",
+    "sections": [
+      {
+        "id": "what-it-is",
+        "heading": "What it is and why it matters",
+        "paragraphs": [
+          "Genomic interpretation gets much clearer when you see people side by side. A family comparing cardiovascular or lipid risk wants to see immediately where two genomes share the same allele, where one carries a risk variant the other lacks, and whether a genotype was directly read in the VCF or inferred from absence in a whole-genome file.",
+          "Our cohort model promotes groups of samples to first-class objects in the sidebar. Running **New analysis → Compare everyone** produces a single self-contained HTML comparison report covering every shared module, plus a cross-module **Overview** heatmap (showing higher-risk counts per person per module), a **By gene** index, **Ages and risks**, and **Ancestry** side by side."
+        ],
+        "figure": {
+          "src": "/img/blog/comparison-coronary.webp",
+          "width": 2000,
+          "height": 1062,
+          "alt": "The Coronary Artery Disease comparison table rendered with Tabulator, showing LPA, CDKN2B-AS1, LIPA and COL4A1 rows with one column for Anton Kulaga and one for Livia Zaharia, effect bars, evidence tiers, and inferred badges.",
+          "caption": "A comparison report in the Coronary Artery Disease module: differences come first, effect-size bars share a common scale across columns, and inferred reference calls are clearly badged."
+        }
+      },
+      {
+        "id": "where-to-use",
+        "heading": "Where to find and use it",
+        "paragraphs": [
+          "Launch `uv run start` (port 3007) and open the built-in **Anton & Livia** example cohort in the left sidebar — or click **+ New cohort** to group your own samples (including public genomes not yet downloaded, which appear with a download badge until fetched). You can also open our standalone [7-person public cohort report](/cohort/) directly in your browser (8.9 MB, zero installation).",
+          "From the CLI or an AI assistant via MCP, run `uv run pipelines compare-report` or call the `create_cohort` / `start_comparison` MCP tools — both share the exact same backend store (`cohorts.json`) and Dagster asset."
+        ],
+        "code": {
+          "caption": "Generate a multi-sample comparison report directly from the command line",
+          "content": "uv run pipelines compare-report public-genomes/antonkulaga public-genomes/SIMHIFQTILQ.hard-filtered"
+        }
+      },
+      {
+        "id": "how-it-works",
+        "heading": "How it works under the hood",
+        "paragraphs": [
+          "Building a reliable multi-sample report required solving six pipeline and rendering problems documented in `docs/MULTI_SAMPLE_REPORT.md`:"
+        ],
+        "bullets": [
+          "**Automatic module-version settling (`version_settling.py`):** Comparing two people annotated months apart with different versions of *Coronary Artery Disease* would silently mix incompatible study tables. Before building a comparison, `start_comparison` checks every member's run manifest and automatically re-annotates lagging members to the currently installed module versions.",
+          "**Per-position unread-site tracking:** When one person has a finding at a locus and another person has no row, the cell must say *why* (different genotype, quality-filtered out, or not covered). The engine now writes `{module}_unread_sites.parquet` beside every run so comparison cells explain every gap.",
+          "**Shared cross-person effect scales:** Effect bars are rescaled across all cohort members inside `merge_module` so visually comparing bar lengths across columns is valid.",
+          "**Embedded Tabulator 6.7.1 datagrid (Decision D8):** On desktop screens (>600 px), each comparison table renders with Tabulator bundled directly into the HTML file — giving a frozen **Gene** column, per-person sorting, instant search, and *Differences only* / *Higher risk only* / *Protective only* filter pills. Expanding a row deduplicates identical genotype conclusions and prints each study citation once.",
+          "**Multi-process atomic storage:** Because the web API and MCP server run as separate processes, `cohorts.json` updates run under both a process lock and a `filelock` guard using per-call atomic temp files (tested with three concurrent writer processes)."
+        ],
+        "figure": {
+          "src": "/img/blog/comparison-overview.webp",
+          "width": 2000,
+          "height": 1250,
+          "alt": "The Overview tab of the Anton Kulaga and Livia Zaharia side-by-side comparison report showing sample depth, inferred ancestry and a colour-coded module-by-person matrix.",
+          "caption": "Comparison Overview: sequencing depth, inferred ancestry and a clickable higher-risk count heatmap across all 18 compared modules."
+        }
+      }
+    ],
+    "repos": [
+      { "label": "dna-seq/just-dna-lite · docs/MULTI_SAMPLE_REPORT.md", "href": "https://github.com/dna-seq/just-dna-lite/blob/main/docs/MULTI_SAMPLE_REPORT.md" },
+      { "label": "Live 7-person public cohort report", "href": "https://just-dna.life/cohort/" }
+    ],
+    "action": "Open the 7-person cohort report",
+    "href": "/cohort/",
     "sourceLabel": "View the code change",
     "source": "https://github.com/dna-seq/just-dna-lite/commit/27a2369c7dd2c982e2bea9cf0d170788fa197a55"
   },
   {
-    "slug": "krongenome",
-    "date": "2026-11-20",
+    "slug": "grch37-liftover-and-chips",
+    "date": "2026-10-22",
     "published": "2026-12-31",
-    "topic": "Foundation models",
-    "title": "KronGenome can explore variants with no published study",
-    "lead": "In November, we added KronGenome F to run on your computer. It compares two stretches of human DNA differing at one position and puts the result in a separate prediction report, so you can tell model estimates from published findings.",
-    "detail": "In December, KronGenome 64bp 10x6h became the default. It estimates changes in RNA splicing and DNA accessibility. These predictions are experimental and do not show that a variant causes disease.",
+    "topic": "Input Safety & Liftover",
+    "title": "GRCh37 liftover, 23andMe, and AncestryDNA — and why we never trust a missing VCF header",
+    "lead": "Real-world genome files do not all arrive as neat GRCh38 VCFs. Harvard Personal Genome Project VCFs and consumer chip exports from 23andMe and AncestryDNA are mostly GRCh37 — and some VCFs have no build header at all. We built data-driven build detection, Ensembl-chain liftover via just-vcf, and guarded chip support so wrong-build reports can never happen silently.",
+    "image": "/img/sample_editor.webp",
+    "width": 1500,
+    "height": 515,
+    "alt": "The Sample editor in Just-DNA-Lite showing folder selection, VCF upload, Zenodo import by DOI, search, and sample entries with genome build and annotation status.",
+    "caption": "The Sample editor accepts GRCh38 VCFs, GRCh37 VCFs (lifted automatically), raw 23andMe and AncestryDNA downloads (.zip or .txt), and direct Zenodo imports.",
+    "sections": [
+      {
+        "id": "what-it-is",
+        "heading": "What it is and why it matters",
+        "paragraphs": [
+          "During validation against 43 public genomes from the Harvard Personal Genome Project, we hit a chilling failure mode ([issue #57](https://github.com/dna-seq/just-dna-lite/issues/57)): one GRCh37 VCF arrived with no `##contig` or `##reference` header lines at all. Treating it as GRCh38 by default produced roughly **47 false-positive calls** — almost all labelled *(likely) pathogenic* — while silently losing **99% of true findings**, because a common GRCh37 variant often shares coordinates and nucleotides with a rare GRCh38 pathogenic site.",
+          "At the same time, many users only have consumer genotyping-chip exports (23andMe or AncestryDNA `.zip` / `.txt` files) on GRCh37, which test roughly 600,000 sites rather than a full genome and omit reference bases altogether. We solved both problems together: automatic build verification directly from variant coordinates, deterministic liftover to GRCh38 via our new `just-vcf` library, and first-class chip handling with explicit accuracy guardrails."
+        ]
+      },
+      {
+        "id": "where-to-use",
+        "heading": "Where to find and use it",
+        "paragraphs": [
+          "Upload a `.vcf`, `.vcf.gz`, or raw 23andMe / AncestryDNA `.zip` or `.txt` directly in **Sample editor** (or pass its path to `uv run annotate` or the MCP `start_annotation` tool). `just-vcf` detects the format by file content — never by filename — and clearly refuses unsupported chip vendors (MyHeritage, FamilyTreeDNA, Living DNA) by name until measured end to end.",
+          "Before normalizing your first GRCh37 VCF or chip file, run one setup command to download the SHA-256-pinned Ensembl chain file and GRCh37/GRCh38 reference collections (~2.2 GB on disk):"
+        ],
+        "code": {
+          "caption": "Fetch liftover chain and reference assemblies once, and inspect build hits on any VCF",
+          "content": "uv run pipelines prepare-liftover\nuv run pipelines build-check count sample.vcf.gz"
+        }
+      },
+      {
+        "id": "how-it-works",
+        "heading": "How it works under the hood",
+        "paragraphs": [
+          "Three engineering layers protect every non-GRCh38 or headerless input during normalization:"
+        ],
+        "bullets": [
+          "**Data-driven build detection (`build_sites.parquet`, 819 KB):** Every human VCF is matched against 100,000 common, biallelic SNVs (including 13,396 coding sites so exomes match cleanly) whose GRCh37 and GRCh38 coordinates differ and never collide with another variant ≥1% frequency. A verdict requires ≥25 hits, ≥0.03% of single-base rows, and ≤1/10 as many hits on the opposite build. Across **77 real files** (15 GRCh38 WGS, 18 GRCh38 exomes, 43 Harvard PGP GRCh37 WGS, 1 GRCh37 exome), every single file — even with its header stripped — was classified 100% accurately (60,936–69,224 hits on the true build vs 0–11 on the wrong build). Contradictory headers or ambiguous files (such as T2T) are refused instead of guessed.",
+          "**Why Ensembl's chain over UCSC's:** On GIAB HG002 v4.2.1 (4.03M GRCh37 variants), Ensembl's `GRCh37_to_GRCh38.chain.gz` lifted 99.82% of rows, misplaced **4× fewer SNVs** (43 vs 195), and preserved the 16,569 bp rCRS mitochondrial sequence (`MT`), whereas UCSC's `hg19ToHg38` expects a 16,571 bp `chrM` and drops every mitochondrial call. Where GRCh38's reference base matches a GRCh37 ALT, `just-vcf` swaps REF/ALT and re-indexes the genotype (`0/1` → `0/1`, `1/1` → `0/0`). Reference restoration is automatically disabled for lifted samples.",
+          "**Honest genotyping-chip guardrails (`docs/CHIP_FILES.md`):** On a real openSNP individual with all three file types (23andMe v4, AncestryDNA v2.0, and WGS), chips agreed with WGS at **99.7% of all tested positions** — yet in rare ClinVar disease panels, **8 of 9** 23andMe hits and **13 of 15** AncestryDNA hits did not exist in the person's WGS! Just-DNA-Lite therefore keeps called reference genotypes directly, turns off reference restoration completely for chips, adds a prominent lab-confirmation caution over rare ClinVar chip hits, handles male single-letter chrX calls (23andMe), and withholds PRS percentiles whenever a chip or exome covers under **90%** of a score's variants."
+        ],
+        "table": {
+          "caption": "Measured build-detection hits across real public datasets (even with VCF headers stripped)",
+          "headers": ["Dataset", "Files", "Hits on true build", "Hits on wrong build", "Verdict"],
+          "rows": [
+            ["GRCh38 whole genomes (public + GIAB + Google)", "15", "63,115 – 69,224", "0 – 7", "15/15 GRCh38"],
+            ["GRCh38 exomes (IDT capture, 2 callers)", "18", "9,314 – 9,840", "0 – 1", "18/18 GRCh38"],
+            ["Harvard PGP GRCh37 whole genomes (incl. headerless)", "43", "60,936 – 67,466", "0 – 11", "43/43 GRCh37 (lifted)"],
+            ["23andMe v4/v5 & AncestryDNA v1 exports", "3", "6,447 – 15,614", "0 – 2", "3/3 GRCh37 (lifted)"]
+          ]
+        },
+        "note": "T2T-CHM13 genomes are not yet supported and are refused cleanly during normalization so coordinates are never misinterpreted against GRCh38."
+      }
+    ],
+    "repos": [
+      { "label": "dna-seq/just-dna-lite · docs/LIFTOVER.md", "href": "https://github.com/dna-seq/just-dna-lite/blob/main/docs/LIFTOVER.md" },
+      { "label": "dna-seq/just-dna-lite · docs/CHIP_FILES.md", "href": "https://github.com/dna-seq/just-dna-lite/blob/main/docs/CHIP_FILES.md" },
+      { "label": "just-vcf on PyPI", "href": "https://pypi.org/project/just-vcf/" }
+    ],
+    "action": "Check supported file formats",
+    "href": "/start/",
+    "sourceLabel": "View liftover documentation",
+    "source": "https://github.com/dna-seq/just-dna-lite/blob/main/docs/LIFTOVER.md"
+  },
+  {
+    "slug": "krongenome",
+    "date": "2026-10-08",
+    "published": "2026-12-31",
+    "topic": "Foundation Models",
+    "title": "Running genomic foundation models locally: KronGenome 64bp 10x6h via ONNX Runtime",
+    "lead": "Annotation modules can only report variants someone has already published a study on — leaving rare and personal variants silent. We integrated our open-weight KronGenome sequence-to-function foundation model directly into Just-DNA-Lite using ONNX Runtime, so you can predict RNA splicing and DNA accessibility changes on your own CPU without PyTorch or cloud GPUs.",
     "image": "/img/blog/krongenome.webp",
     "width": 2000,
     "height": 654,
-    "alt": "KronGenome 64bp 10x6h, the later default model, with the two prediction types.",
-    "caption": "Our model guide shows the December default, which followed KronGenome F.",
-    "action": "Meet KronGenome",
+    "alt": "KronGenome 64bp 10x6h model overview showing RNA splicing and DNA accessibility prediction heads and specifications: 59.4M parameters, 131,072-base local window, 10 bidirectional KronLSTM layers and 6 memory heads.",
+    "caption": "KronGenome 64bp 10x6h became the default local prediction model in December, replacing the earlier KronGenome F checkpoint.",
+    "sections": [
+      {
+        "id": "what-it-is",
+        "heading": "What it is and why it matters",
+        "paragraphs": [
+          "Every human genome carries tens of thousands of rare variants that have never appeared in a GWAS or ClinVar entry. Sequence-to-function deep learning models read raw DNA sequence directly and ask: *if this single base changes from reference to alternate, how does predicted RNA splicing or open chromatin (DNase accessibility) shift around it?*",
+          "In November we shipped our first local foundation-model integration with **KronGenome F** (54.6M parameters, 128-bp bins, step 96,000). In December ([Decision D12](https://github.com/dna-seq/just-dna-lite/blob/main/docs/DECISIONS.md)) we promoted **KronGenome 64bp 10x6h** — a 59.4M-parameter, 10-layer bidirectional KronLSTM with 6 memory heads per layer trained to step 320,000 on 1 Mb windows — to the default model. Crucially, predictions are written to a **separate Prediction report** so experimental neural-network outputs can never be confused with peer-reviewed study findings."
+        ],
+        "figure": {
+          "src": "/img/blog/system-overview.webp",
+          "width": 2000,
+          "height": 1823,
+          "alt": "System architecture diagram showing KronGenome 64bp 10x6h running locally in a dashed research box against the prepared genome and GRCh38 FASTA, outputting a separate Prediction report.",
+          "caption": "Where KronGenome sits in the local architecture (dashed bottom panel): it reads the normalized genome plus the local GRCh38 sequence and writes an isolated Prediction report."
+        }
+      },
+      {
+        "id": "where-to-use",
+        "heading": "Where to find and use it",
+        "paragraphs": [
+          "In a local `just-dna-lite` installation, open any human GRCh38 sample, choose **New analysis → Run a prediction**, and select either variants matched by your latest annotation run or a specific genomic coordinate window. The default cap is five variants so a first CPU run finishes in a few minutes; results open under **Prediction reports**.",
+          "You can also fetch the GRCh38 reference FASTA and run predictions headlessly from the CLI, or inspect the weights and model cards in our [KronGenome Hugging Face collection](https://huggingface.co/collections/just-dna-seq/krongenome-6b2e90306769c17fe3c3ae93)."
+        ],
+        "code": {
+          "caption": "Fetch GRCh38 reference sequence and run a local KronGenome prediction from the CLI",
+          "content": "uv run pipelines predict fetch-reference\nuv run pipelines predict run public-genomes/antonkulaga --max-variants 5"
+        }
+      },
+      {
+        "id": "how-it-works",
+        "heading": "How it works under the hood",
+        "paragraphs": [
+          "Shipping a deep genomic model inside a consumer-installable Python app meant avoiding multi-gigabyte PyTorch/CUDA dependencies and keeping model provenance strict:"
+        ],
+        "bullets": [
+          "**Declarative SHA-pinned registry (`predictions/models.py`):** Every selectable model entry pins an exact 40-character Hugging Face commit SHA (`67f59d4b...` for `krongenome_64bp_10x6h`, `9acfb4da...` for `krongenome_f`), its exact input window (`131,072` bases), and its output head names (`x_splice`, `x_dnase`). Once cached, predictions run completely offline.",
+          "**Reference vs alternate paired forward pass:** For each directly observed autosomal/sex-chromosome SNV (indels, inferred rows and mitochondrial variants are skipped and logged with explicit reasons), the pipeline slices a 131,072 bp sequence centred on the variant from the local GRCh38 FASTA, runs the ONNX graph twice (reference allele vs alternate allele), and computes the peak predicted Δ splice-site probability within ±50 bp (`x_splice`) and Δ DNase accessibility (`x_dnase`).",
+          "**Pure ONNX Runtime CPU execution:** Measured on 4 cores of a compute node, `KronGenome 64bp 10x6h` takes ~43–46 seconds per variant (two forward passes, ~7.3 GB peak RAM) after initial session compilation (~25 s to reload on subsequent runs). Note that ONNX Runtime publishes no wheel for Intel Macs, so predictions are disabled cleanly on x86_64 macOS while every other feature works normally."
+        ],
+        "note": "KronGenome 64bp 10x6h is an intermediate research checkpoint (step 320,000, CC BY-NC 4.0) trained on 1 Mb windows and evaluated locally on 131,072-base windows. Predictions are exploratory only and do not establish pathogenicity."
+      }
+    ],
+    "repos": [
+      { "label": "Hugging Face · KronGenome-64bp-10x6h", "href": "https://huggingface.co/just-dna-seq/KronGenome-64bp-10x6h" },
+      { "label": "Hugging Face · KronGenome-F-1Mb", "href": "https://huggingface.co/just-dna-seq/KronGenome-F-1Mb" },
+      { "label": "just_dna_pipelines/predictions/models.py", "href": "https://github.com/dna-seq/just-dna-lite/blob/main/just-dna-pipelines/src/just_dna_pipelines/predictions/models.py" }
+    ],
+    "action": "Read the KronGenome model guide",
     "href": "/models/",
     "sourceLabel": "View the code change",
     "source": "https://github.com/dna-seq/just-dna-lite/commit/87a1b5d8d4016b59458aa2a740113d5ed83a47f7"
   },
   {
-    "slug": "score-direction",
-    "date": "2026-10-27",
+    "slug": "astro-solid-ui",
+    "date": "2026-09-24",
     "published": "2026-12-31",
-    "topic": "Polygenic scores",
-    "title": "Which way does a higher score point?",
-    "lead": "For the same trait, two studies can score opposite ends of the scale. Combining those results as written can hide agreement between them.",
-    "detail": "We added a direction to reviewed scores, and the summary turns them around where needed so they point the same way. You can still view scores under review, though we leave them out of the summary.",
-    "image": "/img/blog/direction.webp",
-    "width": 290,
-    "height": 299,
-    "alt": "Summary counting eight of ten example models, two reversed and two left out.",
-    "caption": "Illustrative data in the current app. Two models changed direction and two were excluded.",
-    "action": "Compare scores",
+    "topic": "Web Stack & Ecosystem",
+    "title": "Rebuilding the web stack: MitoAge 2 and moving Just-DNA-Lite from Reflex to Astro, SolidJS, and FastAPI",
+    "lead": "Our earlier Reflex web interface compiled Python into React — bringing event-loop stalls, fork deadlocks, slow startup, and fragile Node.js dependencies on end-user machines. After proving out a clean Astro + SolidJS + bun stack in MitoAge 2 (2,344 animal species), we replaced the Reflex UI completely with a typed FastAPI backend serving a pre-built Astro + SolidJS cohort app.",
+    "image": "/img/blog/mitoage-2.webp",
+    "width": 2000,
+    "height": 1250,
+    "alt": "The redesigned MitoAge 2 web application built with Astro and SolidJS, featuring 2,344 species with complete mtDNA across 23 classes and 176 orders.",
+    "caption": "MitoAge 2 (just-dna.life/mitoage/) proved the Astro + SolidJS + bun architecture on 2,344 animal mitochondrial genomes before we brought the same stack into Just-DNA-Lite.",
+    "sections": [
+      {
+        "id": "what-it-is",
+        "heading": "What it is and why it matters",
+        "paragraphs": [
+          "Two major web rebuilds came together in the second half of 2026. First, we rebuilt **MitoAge 2** ([just-dna.life/mitoage/](https://just-dna.life/mitoage/)), our comparative database of mitochondrial DNA composition and animal maximum lifespan — expanding it from 922 species in the 2016 publication to **2,344 species** across 23 classes and 176 orders on a fast, static Astro + SolidJS + D3 stack built with `bun`.",
+          "Meanwhile, maintaining `just-dna-lite`'s Python-to-React Reflex frontend had become a constant drag: roughly a third of our engineering rules existed solely to work around Reflex state locks, background-event boilerplate, Granian/Polars fork deadlocks, and SSR bundle patches. In December we executed our staged rewrite (`docs/UI_REWRITE_PLAN.md`, [Decision D21](https://github.com/dna-seq/just-dna-lite/blob/main/docs/DECISIONS.md)): retired Reflex and `prs-ui` completely, and made the new **Astro + SolidJS + FastAPI** interface the default `uv run start` app on port `3007`."
+        ]
+      },
+      {
+        "id": "where-to-use",
+        "heading": "Where to find and use it",
+        "paragraphs": [
+          "Run `uv run start` from the `just-dna-lite` repository root (or open a Windows/macOS desktop release installer): the launcher starts Dagster (`127.0.0.1:3005`), the stateless HTTP MCP server (`127.0.0.1:3006/mcp`), and the FastAPI server + static cohort UI at **`http://localhost:3007`** (with interactive OpenAPI docs at `http://localhost:3007/docs`).",
+          "For MitoAge 2, visit [just-dna.life/mitoage/](https://just-dna.life/mitoage/) to compare mitochondrial base composition, codon usage, phylogenetic trees and longevity across 2,344 species directly in the browser."
+        ],
+        "code": {
+          "caption": "Start the complete local stack (Dagster + MCP + FastAPI + Astro/SolidJS UI) or develop the UI live",
+          "content": "uv run start                       # serves UI + API on http://localhost:3007\nuv run pipelines api               # API only, with Swagger docs at /docs\ncd ui && bun run dev               # hot-reloading Astro/SolidJS dev server proxied to :3007"
+        }
+      },
+      {
+        "id": "how-it-works",
+        "heading": "How it works under the hood",
+        "paragraphs": [
+          "Separating the browser UI cleanly from the Python data pipelines eliminated an entire class of production bugs and unlocked several reliability upgrades:"
+        ],
+        "bullets": [
+          "**One shared core for UI and MCP (`just_dna_lite.api`):** FastAPI routes call the exact same Python functions (`lite_mcp/cohort_ops.py`) as our MCP tools. A cohort created, annotated or scored in the browser is immediately visible to an AI assistant (and vice versa), and job progress streams over Server-Sent Events (`GET /api/jobs/{id}/events`) without polling Dagster on every request.",
+          "**Zero build tools on end-user computers (`ui_build.py`):** `ui_build.py` uses Python's standard library alone, downloads a SHA-256-pinned `bun` binary only when building from source, and pre-builds `ui/dist/` inside GitHub Release installers and containers so desktop users never need `bun` or Node.js installed.",
+          "**AppLocker-safe launchers (`python -m` everywhere):** Locked-down Windows environments block unsigned `.venv\\Scripts\\*.exe` wrappers. Every launcher hop invokes `sys.executable -m <module>` (`just_dna_lite.api`, `just_dna_lite.dg dev`, `just_dna_pipelines.lite_mcp`) and cleanly shuts down the entire detached Dagster process group on Ctrl+C.",
+          "**Eliminating SQLite `database is locked` errors:** Dagster connects per query (`NullPool`), causing SQLite to repeatedly delete and recreate `-wal`/`-shm` files under exclusive locks when the daemon, webserver and UI overlap. `create_dagster_storage_once` now initializes SQLite migrations once under a file lock before any child starts, and `DagsterDatabaseKeepalive` holds idle read-only handles open — cutting read lock failures from **5 of 36** down to **0 of 199**."
+        ],
+        "figure": {
+          "src": "/img/blog/reports-tab.webp",
+          "width": 2000,
+          "height": 1190,
+          "alt": "The Reports tab inside the new Astro + SolidJS interface showing active run counter in the top right, Local model bar, cohort comparison report button, and individual downloadable reports.",
+          "caption": "The new Astro + SolidJS interface stays responsive even while heavy background annotation jobs are running (top-right live status indicator)."
+        }
+      }
+    ],
+    "repos": [
+      { "label": "dna-seq/just-dna-lite · docs/UI_REWRITE_PLAN.md", "href": "https://github.com/dna-seq/just-dna-lite/blob/main/docs/UI_REWRITE_PLAN.md" },
+      { "label": "dna-seq/mitoage", "href": "https://github.com/dna-seq/mitoage" },
+      { "label": "MitoAge 2 live site", "href": "https://just-dna.life/mitoage/" }
+    ],
+    "action": "Install and run the new interface",
+    "href": "/start/#install",
+    "sourceLabel": "View UI rewrite plan",
+    "source": "https://github.com/dna-seq/just-dna-lite/blob/main/docs/UI_REWRITE_PLAN.md"
+  },
+  {
+    "slug": "heritability",
+    "date": "2026-09-10",
+    "published": "2026-12-31",
+    "topic": "Polygenic Scores",
+    "title": "Score direction, reference audits, and heritability: making polygenic risk scores honest",
+    "lead": "Two published polygenic models for the exact same trait frequently point in opposite directions (one scoring \"morningness\", another \"eveningness\"), and hundreds of PGS Catalog scores fail basic reference-scale checks. We built curated direction alignment, a seven-genome distribution audit, and liability-scale heritability cards so polygenic summaries never mislead.",
+    "image": "/img/blog/scores-workbench.webp",
+    "width": 2000,
+    "height": 1667,
+    "alt": "The Polygenic scores workbench in Just-DNA-Lite showing By trait summary cards (Median percentile, Most reliable model, Models agree, Overall) and the ancestry-matched bell curve comparing Anton and Livia.",
+    "caption": "The Polygenic scores tab groups models by trait, aligns opposite-pointing scores onto a shared curated axis, and plots each person on their inferred ancestry's reference curve.",
+    "sections": [
+      {
+        "id": "what-it-is",
+        "heading": "What it is and why it matters",
+        "paragraphs": [
+          "Computing a raw polygenic sum is easy; presenting it honestly is hard. Across the PGS Catalog we ran into four recurring traps that silently distort naïve PRS tools:",
+          "1. **Opposite-pointing models for the same trait:** In kidney function, 59 published scores point one way while 42 point the other; in chronotype, some models score morning preference and others evening preference. Taking a plain median across unaligned percentiles mixes opposite ends of the scale.",
+          "2. **Uncalibrated reference distributions:** Not every PGS Catalog scoring file lands cleanly on the 1000 Genomes reference scale — mismatched allele definitions or unplaceable weights can shove nearly every real genome into the extreme 1st or 99th percentile.",
+          "3. **Broken study-based absolute risk:** Computing \"absolute disease risk\" from a GWAS cohort's case/control share reflects how the study recruited participants, not true population risk. We removed those misleading numbers entirely in v0.3.28 ([issue #56](https://github.com/dna-seq/just-dna-lite/issues/56)).",
+          "4. **Missing heritability context:** A 95th-percentile score for a trait with 5% SNP heritability means something very different from a 95th-percentile score for a trait with 45% SNP heritability."
+        ],
+        "figure": {
+          "src": "/img/blog/heritability.webp",
+          "width": 1872,
+          "height": 752,
+          "alt": "Trait summary cards showing Median percentile over 8 of 10 models (2 turned round, 2 left out), Most reliable model, spread in percentile points, and the How heritable card showing a population range or 'not known'.",
+          "caption": "How the summary card reports direction alignment (2 reversed, 2 excluded while under review) and population-specific SNP heritability — or explicitly prints 'not known' when no estimate exists."
+        }
+      },
+      {
+        "id": "where-to-use",
+        "heading": "Where to find and use it",
+        "paragraphs": [
+          "Open the **Polygenic scores** tab of any sample or cohort and expand any trait row in **By trait** mode. Each person gets five summary cards: **Median percentile** (stating how many models counted, how many were flipped onto the curated axis, and how many were left out), **Most reliable model**, **Models agree?** (spread in percentile points), **How heritable** (liability-scale SNP heritability for the person's reference group), and **Overall**.",
+          "You can also switch the reference population, filter which quality tiers count, delete ticked scores cleanly (`DELETE .../prs`), or download the individual variants driving a score most strongly."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "heading": "How it works under the hood",
+        "paragraphs": [
+          "All four safeguards are implemented directly in `just-prs` and layered cleanly inside `just_dna_lite.api.cohort_prs`:"
+        ],
+        "bullets": [
+          "**Curated axis & polarity alignment (`curated_directions`):** `cohort_prs._member_rows` overlays current trait-axis curation (polarity, cluster, axis description) onto saved score rows before calling `just_prs.trait_summary.summarize_trait_rows`. Models pointing opposite to the trait axis are inverted (`100 - percentile`) into `axis_percentile`; unreviewed or contradictory models stay visible in the table with their raw percentile but are excluded from the median with an explicit `not_counted` reason.",
+          "**Seven-genome reference distribution audit:** Out of **6,977** PGS Catalog scores with computed 1000 Genomes distributions, **6,117 passed** our seven-genome audit (covering 778 EFO traits) and **860 were withheld** — 847 because at least four of seven test genomes landed in the outermost 1% of the reference curve, indicating scale mismatch. Withheld scores still compute raw values but never print a fake percentile.",
+          "**Liability-scale heritability (`trait_heritability`):** Pulls SNP-heritability estimates matched to the person's reference population on the liability scale, displaying an explicit *\"not known\"* whenever no estimate exists rather than transferring a European estimate silently to another group.",
+          "**Strict partial-file gating:** On 7 GIAB genomes converted into synthetic exomes and chip files, un-gated exomes printed percentiles >10 points off the true genome on 167 of 231 pairs. Just-DNA-Lite now withholds percentiles whenever a partial file (exome or chip) covers fewer than **90%** of a score's variants."
+        ],
+        "note": "Heritability measures how much variation across a studied population is associated with common genetic variants — it cannot divide one individual's trait into genetic and environmental percentages. Curated score directions (>2,000 scores) were drafted with AI assistance and remain open for independent expert review."
+      }
+    ],
+    "repos": [
+      { "label": "dna-seq/just-prs", "href": "https://github.com/dna-seq/just-prs" },
+      { "label": "dna-seq/just-dna-lite · docs/EXOMES.md", "href": "https://github.com/dna-seq/just-dna-lite/blob/main/docs/EXOMES.md" }
+    ],
+    "action": "Explore polygenic score reports",
     "href": "/report/#report-scores",
     "sourceLabel": "View the code change",
-    "source": "https://github.com/dna-seq/just-dna-lite/commit/c5fd56ff00eec42e414631ce63554d7fe1b649df"
+    "source": "https://github.com/dna-seq/just-dna-lite/commit/24533f1cbed74a24e10bd2eeaa4ce79ef11d7fa7"
+  },
+  {
+    "slug": "pharmacogenomics-and-reports",
+    "date": "2026-08-27",
+    "published": "2026-12-31",
+    "topic": "Pharmacogenomics & Evidence",
+    "title": "Reading genes as a whole: star-allele pharmacogenomics, APOE diplotypes, and evidence-first reports",
+    "lead": "Many clinically important traits cannot be read one SNP at a time: drug metabolism (CYP2C19, CYP2C9, SLCO1B1), APOE ε2/ε3/ε4 status, and ABO blood groups depend on combinations of positions across a gene. We built a compound-phenotype caller validated against CDC GeT-RM consensus genotypes, re-curated Longevity genetics to v3.1.0, and redesigned reports to open on evidence and actionable confirmation warnings.",
+    "image": "/img/3-report-opening.webp",
+    "width": 2100,
+    "height": 2344,
+    "alt": "The opening Overview tab of Anton Kulaga's report showing 28 tabs, the red Worth confirming with a doctor banner, and a CPIC guideline pharmacogenomics result for lansoprazole, omeprazole and pantoprazole.",
+    "caption": "The redesigned report opening: 28 clickable tabs, a prominent never-folded confirmation warning over actionable medicine findings, and explicit 'partly inferred' status.",
+    "sections": [
+      {
+        "id": "what-it-is",
+        "heading": "What it is and why it matters",
+        "paragraphs": [
+          "Looking at `rs429358` and `rs7412` as two separate rows in a table doesn't tell a reader their `APOE` diplotype (`ε2/ε4` vs `ε3/ε3`), and single-variant tables cannot apply CPIC prescribing guidelines for `CYP2C19` or `SLCO1B1` statin metabolism where several star alleles interact. Worse, earlier reports buried high-evidence or actionable results inside hundreds of low-tier associations and coloured single-copy recessive carriers red as \"Higher risk\" even when carrying one copy poses no personal disease risk.",
+          "Three interlocking upgrades fixed this across the annotation engine and modules:",
+          "- **Compound-phenotype calling:** Reads multiple positions in a gene together to call star-allele diplotypes (`CYP2C19`, `CYP2C9`, `SLCO1B1`), `APOE` pairs, `ABO`/`FUT2` status, and score-and-bin phenotypes — flagging phase ambiguity honestly whenever unphased VCF data fits two different allele pairs.",
+          "- **Evidence-first report structure (Decisions D16, D19, D20):** Every report now opens on **Overview** → **Worth confirming with a doctor** (under an unfolded red warning to confirm with a medical lab before ever changing a medicine) → **At a glance**. Single-copy recessive ClinVar variants render in violet as **Carrier: matters for children** rather than personal higher risk, and every medicine result lists the exact star alleles the test checks so unseen alleles are never mistaken for normal function.",
+          "- **Longevity genetics v3.1.0 re-curation (`longevity-loci`):** Re-audited all 161 starting loci from primary literature into 172 loci graded into **Tiers A–D** (with 6,531 supporting quotes checked verbatim against source papers; only 15 loci reached Tier A, highlighting how few longevity claims have independent replication)."
+        ],
+        "figure": {
+          "src": "/img/blog/at-a-glance.webp",
+          "width": 2000,
+          "height": 1350,
+          "alt": "The At a glance summary showing ClinVar pathogenic findings with explicit autosomal dominant/recessive inheritance tags, top-tier results, APOE ε2/ε4 gene type, and uncalled SLCO1B1/CYP2C9 transparency notes.",
+          "caption": "At a glance separates recessive carrier status from dominant risk, displays combined gene types (APOE ε2/ε4), and states explicitly when unphased data leaves SLCO1B1 or CYP2C9 undecided."
+        }
+      },
+      {
+        "id": "where-to-use",
+        "heading": "Where to find and use it",
+        "paragraphs": [
+          "Open any report in **Reports**: the **Overview** tab brings together **Worth confirming with a doctor** and **At a glance**, while **Gene types: positions read together** lists every multi-site call (`APOE`, `CYP2C19`, `CYP2C9`, `SLCO1B1`, `ABO`, `FUT2`). The default modules **Drug Response**, **Statin response genetics**, **ClinVar Pathogenic Variants**, and **Longevity genetics 3.1.0** install automatically from the Module Catalog."
+        ]
+      },
+      {
+        "id": "how-it-works",
+        "heading": "How it works under the hood",
+        "paragraphs": [
+          "The engine routes modules dynamically by lead table (`module_config.LEAD_TABLES`): weights-led modules with `haplotypes.csv` and `diplotypes.csv` (like *Longevity genetics* for `APOE`) and dedicated `pharm_variants` / `diplotypes` modules both execute the shared `phenotype_caller`, inheriting the exact same GIAB-masked restoration gates and 10-bp indel sequence-equivalence matcher.",
+          "To verify clinical-grade calling accuracy on real human genomes, we benchmarked the compound-phenotype caller against the **CDC Genetic Testing Reference Materials (GeT-RM)** laboratory consensus across **101 individuals** in the 1000 Genomes high-coverage call set (`docs/validation/gene_pairs_getrm_2026-12-28.md`):"
+        ],
+        "table": {
+          "caption": "Validation of multi-position gene calling against CDC GeT-RM consensus genotypes (101 individuals)",
+          "headers": ["Gene & module", "Consensus match", "Notes on remaining individuals"],
+          "rows": [
+            ["`CYP2C9` (*Statin response 0.3.9*)", "**100 / 100** (100%)", "Every person with a firm GeT-RM consensus matched identically"],
+            ["`CYP2C19` (*Your genes and medicines 0.2.2*)", "**89 / 89** covered (89/101 overall)", "12 carry star alleles outside the module's tested panel (now explicitly listed in every report)"],
+            ["`SLCO1B1` `rs4149056` (*Statin response 0.3.9*)", "**87 / 87** allele copies (100%)", "15 flagged as unphased/ambiguous instead of guessing; 10 mapped to newer post-consensus allele names"]
+          ]
+        },
+        "figure": {
+          "src": "/img/blog/longevitymap-v2.webp",
+          "width": 2000,
+          "height": 1435,
+          "alt": "Infographic of the LongevityMap v2/v3 re-curation showing the v1 audit findings, Tier A–D evidence gates, mechanism groupings, and three-layer report design.",
+          "caption": "The evidence-tier architecture behind Longevity genetics v2/v3: replacing uncalibrated summed weights with mechanism groups, primary-paper quote receipts and Tiers A–D."
+        },
+        "note": "Inheritance labels on ClinVar findings combine ClinVar condition names with GenCC's expert gene-level inheritance table so dominant/recessive mixed genes (like *TTN*) are never mistakenly downgraded to carrier-only status."
+      }
+    ],
+    "repos": [
+      { "label": "dna-seq/longevity-loci", "href": "https://github.com/dna-seq/longevity-loci" },
+      { "label": "dna-seq/just-dna-curation", "href": "https://github.com/dna-seq/just-dna-curation" },
+      { "label": "dna-seq/just-dna-lite · docs/PHENOTYPE_CALLS.md", "href": "https://github.com/dna-seq/just-dna-lite/blob/main/docs/PHENOTYPE_CALLS.md" },
+      { "label": "dna-seq/just-dna-lite · docs/LONGEVITYMAP_V2_RELEASE.md", "href": "https://github.com/dna-seq/just-dna-lite/blob/main/docs/LONGEVITYMAP_V2_RELEASE.md" }
+    ],
+    "action": "Inspect a full report overview",
+    "href": "/report/#report-findings",
+    "sourceLabel": "View the code change",
+    "source": "https://github.com/dna-seq/just-dna-lite/commit/e2d9b444"
+  },
+  {
+    "slug": "mcp-ai-workflows",
+    "date": "2026-08-13",
+    "published": "2026-12-31",
+    "topic": "AI Agents & MCP",
+    "title": "Genome analysis for AI assistants: MCP servers, just-module-creator, and local LLM explanations",
+    "lead": "Asking a general-purpose chatbot to write ad-hoc VCF scripts or upload raw genomes to a cloud prompt is both error-prone and a privacy risk. We shipped typed Model Context Protocol (MCP) servers for Just-DNA-Lite and just-prs, the just-module-creator plugin for turning papers into validated modules, and per-row Explain with AI buttons that support fully local models.",
+    "image": "/img/4-report-row.webp",
+    "width": 2100,
+    "height": 2265,
+    "alt": "An expanded rs2802292 FOXO3 row in Longevity genetics 3.1.0 showing the four AI Explain buttons (ChatGPT, Claude, Perplexity, Grok), Evidence Tier B, GTEx gene activity, possible downsides and PubMed citations.",
+    "caption": "Every matched variant row carries one-click Explain buttons (ChatGPT, Claude, Perplexity, Grok, or your own local OpenAI-compatible model) alongside its tier, GTEx activity and primary papers.",
+    "sections": [
+      {
+        "id": "what-it-is",
+        "heading": "What it is and why it matters",
+        "paragraphs": [
+          "AI assistants are genuinely useful in personal genomics in three distinct roles — provided they invoke deterministic, auditable bioinformatics tools instead of improvising calculations:",
+          "1. **Running local analyses via MCP:** Claude Code, Cursor, Codex or any MCP client can list local genomes, launch background annotation, polygenic scoring, cohort comparison or kinship jobs, and inspect structured validation summaries without ever uploading the VCF.",
+          "2. **Authoring new modules from papers (`just-module-creator` + `ensembl-mcp`):** Researchers can point an AI assistant at PDFs or PubMed papers to draft `module_spec.yaml`, `variants.csv` and `studies.csv`, verify coordinates live against Ensembl, compile with `just-dna-compiler`, test against real genomes through the `just-dna-lite` MCP, and publish to `just-dna-registry`.",
+          "3. **Explaining individual findings — including 100% locally:** Clicking an AI Explain button beside any variant row opens a pre-structured prompt naming the exact rsID, genotype, read-vs-inferred status, effect size and PubMed IDs — or sends the question directly to a local OpenAI-compatible server (Ollama, vLLM, LM Studio) so not even a single genotype leaves your computer."
+        ]
+      },
+      {
+        "id": "where-to-use",
+        "heading": "Where to find and use it",
+        "paragraphs": [
+          "When `uv run start` is running, the stateless HTTP MCP server is already live at **`http://localhost:3006/mcp`**. You can also attach it via stdio so an agent launches it on demand, or install `just-prs-mcp` (also listed in the BioContextAI registry), `just-module-creator` and `ensembl-mcp` from our Claude plugin marketplace (`dna-seq/dna-seq-claude-marketplace`).",
+          "To enable local LLM explanations inside reports and polygenic scores, open **Reports → Local model** in the web interface, enter your local OpenAI-compatible endpoint URL and model name, and click **Test** (saved API keys are only ever sent to the saved endpoint URL)."
+        ],
+        "code": {
+          "caption": "Connect Claude Code to the local Just-DNA-Lite MCP server and dna-seq plugin marketplace",
+          "content": "# Connect via HTTP (while `uv run start` is running)\nclaude mcp add --transport http just-dna-lite http://localhost:3006/mcp\n\n# Or via stdio (starts on demand, Windows AppLocker-safe)\nclaude mcp add just-dna-lite -- uv run --project /path/to/just-dna-lite python -m just_dna_pipelines.lite_mcp\n\n# Install module-authoring, Ensembl and PRS plugins\nclaude plugin marketplace add dna-seq/dna-seq-claude-marketplace\nclaude plugin install just-module-creator@dna-seq ensembl@dna-seq just-prs@dna-seq"
+        }
+      },
+      {
+        "id": "how-it-works",
+        "heading": "How it works under the hood",
+        "paragraphs": [
+          "The MCP server (`just_dna_pipelines/lite_mcp/`) is built on FastMCP in stateless HTTP mode (`STATELESS_HTTP`) with 25+ typed tools sharing the exact same `cohort_ops.py` functions and on-disk job store (`data/interim/lite_mcp/jobs/<id>/job.json`) as the FastAPI web server."
+        ],
+        "table": {
+          "caption": "Core MCP tool groups exposed by just-dna-lite and just-prs-mcp",
+          "headers": ["Workflow", "Key MCP tools", "What happens on disk"],
+          "rows": [
+            ["Discovery & samples", "`status`, `list_samples`, `list_input_formats`, `get_sample_quality`, `download_public_samples`", "Reads normalized Parquet facets and public catalog metadata"],
+            ["Module dev loop", "`list_modules`, `install_module`, `uninstall_module`, `validate_module`, `get_variant_rows`", "Copies compiled directory without recompiling so tested digest = run digest"],
+            ["Background jobs", "`start_annotation`, `get_job`, `wait_for_job`, `cancel_job`, `get_results`", "Spawns detached `lite_mcp.worker` backed by a real Dagster run"],
+            ["Cohorts, PRS & kinship", "`create_cohort`, `search_prs_scores`, `score_cohort`, `get_score_chart`, `start_comparison`, `start_relatedness`", "Updates `cohorts.json` atomically; visible immediately in the web UI"]
+          ]
+        },
+        "bullets": [
+          "**Detached worker queue (`JUST_DNA_MAX_HEAVY_JOBS=1`):** Heavy jobs (annotation, PRS, comparison, kinship, ancestry, predictions) run in separate `python -m just_dna_pipelines.lite_mcp.worker` processes at reduced CPU priority (`nice 10`), queuing cleanly (~17 MiB waiting footprint) so jobs survive agent session restarts and never exhaust RAM.",
+          "**Dead-worker recovery:** Each worker records its PID and process start timestamp. If the OS kills a worker, the next `get_job` or UI poll marks the job and its Dagster run failed cleanly while preserving every genome that had already finished.",
+          "**Compact, honest report prompts:** Deduplicating each row's AI prompt template cut full report HTML size from 41 MB down to 25 MB (and 19 MB after dropping template indentation), while ensuring inferred genotypes are explicitly labelled as inferred before reaching any model."
+        ],
+        "note": "Nothing leaves your machine because of the MCP server itself — however, any genotypes or results an AI agent reads are sent to that agent's model provider. Use public genomes or a local model endpoint when privacy is required."
+      }
+    ],
+    "repos": [
+      { "label": "dna-seq/just-dna-lite · docs/MCP_SERVER.md", "href": "https://github.com/dna-seq/just-dna-lite/blob/main/docs/MCP_SERVER.md" },
+      { "label": "dna-seq/just-prs-mcp", "href": "https://github.com/dna-seq/just-prs-mcp" },
+      { "label": "dna-seq/just-module-creator", "href": "https://github.com/dna-seq/just-module-creator" },
+      { "label": "dna-seq/ensembl-mcp", "href": "https://github.com/dna-seq/ensembl-mcp" },
+      { "label": "dna-seq/dna-seq-claude-marketplace", "href": "https://github.com/dna-seq/dna-seq-claude-marketplace" }
+    ],
+    "action": "See AI plugins and MCP setup",
+    "href": "/developers/",
+    "sourceLabel": "View MCP server commit",
+    "source": "https://github.com/dna-seq/just-dna-lite/commit/dacc9ee7"
   },
   {
     "slug": "trait-search",
-    "date": "2026-09-26",
+    "date": "2026-07-30",
     "published": "2026-12-31",
-    "topic": "Polygenic scores",
-    "title": "Search for “age” and find longevity",
-    "lead": "One paper calls a trait longevity, while another gives it a different name. You shouldn't have to guess the name a database chose.",
-    "detail": "Our By Trait search now checks both the name the study used and the name assigned in the catalog. If you search for age, longevity comes up too.",
+    "topic": "Polygenic Scores",
+    "title": "Every polygenic score for a trait, side by side: inside just-prs and By Trait search",
+    "lead": "Most consumer tools compute one opaque polygenic score per condition — hiding the fact that 106 published models for LDL cholesterol can place the very same genome at widely different percentiles. We built just-prs to compute PGS Catalog models at PLINK2 accuracy in milliseconds and added By Trait search with concept, ontology and alias matching so you can see all models for a trait together.",
     "image": "/img/5-ldl-scores.webp",
     "width": 2100,
     "height": 2113,
-    "alt": "The By trait search with LDL selected and two genomes compared.",
-    "caption": "A later example of trait search with LDL cholesterol and 106 models. Public genomes from Anton Kulaga (CC0) and Livia Zaharia (CC BY 4.0).",
-    "action": "Explore scores",
+    "alt": "The By trait polygenic scores view showing 106 LDL cholesterol models computed for Anton Kulaga (median 1st percentile) and Livia Zaharia (median 47th percentile), with individual dashed lines per model on the European reference distribution.",
+    "caption": "All 106 published LDL cholesterol models computed for two public genomes: each dashed vertical line is one model, and the solid line marks each person's median percentile.",
+    "sections": [
+      {
+        "id": "what-it-is",
+        "heading": "What it is and why it matters",
+        "paragraphs": [
+          "The [PGS Catalog](https://www.pgscatalog.org/) now publishes nearly 7,000 polygenic score models — and major traits often have dozens or over a hundred competing models trained on different biobanks, variant sets and statistical methods. Picking just one model makes a noisy estimate look certain. In the screenshot above, 106 LDL cholesterol models put Anton Kulaga at a median of the 1st percentile and Livia Zaharia at the 47th, yet individual models for Livia span much of the distribution.",
+          "Finding all models for a trait also used to require guessing exact database terminology: one paper calls a trait *longevity*, another *parental lifespan*, another *healthspan*. Our **By trait** search solves this by grouping the entire catalog under three selectable axes — **curated concept**, **EFO ontology term**, or **reported trait** — and indexing aliases (`just_prs.trait_search.group_aliases`) so searching *\"age\"* surfaces longevity, lifespan and ageing traits together."
+        ]
+      },
+      {
+        "id": "where-to-use",
+        "heading": "Where to find and use it",
+        "paragraphs": [
+          "Open any sample or cohort in `just-dna-lite`, switch to **Polygenic scores**, toggle **By trait**, and search by everyday words (such as *LDL*, *age*, *coronary*, or *sleep*) or paste PGS IDs directly (`PGS000018`). Clicking **Score for everyone** scores every cohort member against their own inferred continental ancestry.",
+          "`just-prs` is also a standalone Python package on PyPI (`pip install just-prs`) with its own CLI and `just-prs-mcp` server — no Dagster or web stack required."
+        ],
+        "code": {
+          "caption": "Compute a PGS Catalog score directly from the command line with just-prs",
+          "content": "pip install just-prs\nprs compute --vcf anton --pgs-id PGS000001"
+        }
+      },
+      {
+        "id": "how-it-works",
+        "heading": "How it works under the hood",
+        "paragraphs": [
+          "`just-prs` ships two independent scoring engines — **Polars** and **DuckDB** — over cleaned PGS Catalog Parquet metadata (`just-dna-seq/polygenic_risk_scores`) and precomputed 1000 Genomes reference distributions (`just-dna-seq/prs-percentiles`) downloaded automatically on first use."
+        ],
+        "table": {
+          "caption": "Concordance of just-prs (v0.10.2) against PLINK2 across 100 PGS Catalog scores on Anton Kulaga's public WGS",
+          "headers": ["Engine comparison", "Scores", "Pearson r", "Max |Δ score|", "Notes"],
+          "rows": [
+            ["`just-prs` DuckDB ↔ `just-prs` Polars", "100", "`1.000000`", "`5.68 × 10⁻¹⁴`", "Bit-level floating-point agreement"],
+            ["`just-prs` DuckDB ↔ PLINK2", "100", "`0.99999996`", "`0.049` (0.08% of score)", "75/100 differ by < 0.001; remaining 0.08% traced to multi-allelic & 3rd-allele sites"],
+            ["`just-prs` Polars ↔ PLINK2", "100", "`0.99999996`", "`0.049` (0.08% of score)", "Median runtime 0.082 s/score from prepared Parquet"]
+          ]
+        },
+        "bullets": [
+          "**Self-bootstrapping catalog:** On a brand-new machine that has never scored anything, `prs_catalog.catalog()` downloads the cleaned score catalog and audited reference distributions automatically (~25 s once) and raises a clean `CatalogUnavailable` (HTTP 503) if offline instead of crashing.",
+          "**Chunked persistence:** Cohort PRS jobs score in batches of 20 (`JUST_DNA_PRS_CHUNK_SIZE`) and flush results after each chunk — cancelling or restarting midway keeps every score already computed.",
+          "**Full chromosome coverage:** Supports autosomes `1–22` plus sex chromosomes `X`, `Y`, pseudoautosomal regions (`PAR`), and `MT` (verified on 195 scores in Supplementary S9), and respects haplotype/hemizygous dosages cleanly."
+        ],
+        "note": "In validation on 147 openSNP chip participants, PGS004407 correlated with self-reported height at rank *r* = 0.37 (95% CI 0.21–0.50). A polygenic percentile places a genome inside a reference group — it is not a clinical diagnosis or blood lab measurement."
+      }
+    ],
+    "repos": [
+      { "label": "dna-seq/just-prs", "href": "https://github.com/dna-seq/just-prs" },
+      { "label": "dna-seq/just-prs-mcp", "href": "https://github.com/dna-seq/just-prs-mcp" },
+      { "label": "just-prs on PyPI", "href": "https://pypi.org/project/just-prs/" }
+    ],
+    "action": "Explore LDL cholesterol scores",
     "href": "/report/#report-scores",
     "sourceLabel": "View the code change",
     "source": "https://github.com/dna-seq/just-dna-lite/commit/fb674e6e4dbba2aff6b740fe74abcdaac9f088af"
   },
   {
-    "slug": "catalog",
-    "date": "2026-07-10",
+    "slug": "fast-local-engine",
+    "date": "2026-07-16",
     "published": "2026-12-31",
-    "topic": "Modules",
-    "title": "A catalog for DNA modules",
-    "lead": "In July, we added the catalog so you can browse modules, pick a version and install it without waiting for a new app release.",
-    "detail": "Each module is a set of tables that connects variants to published evidence. Adding one brings in a new topic without changing the app itself.",
-    "image": "/img/s-module-catalog.webp",
-    "width": 2100,
-    "height": 1350,
-    "alt": "The module catalog showing installed and available versions.",
-    "caption": "The December catalog shows version choices for each module.",
-    "action": "Browse modules",
-    "href": "/modules/",
+    "topic": "Architecture & Speed",
+    "title": "181× faster local genome annotation: Polars, DuckDB, Dagster, and just-vcf",
+    "lead": "Our first-generation Just-DNA-Seq prototype built on OakVar took 1 hour 40 minutes to annotate a single whole genome. By rebuilding the engine from scratch around just-vcf (polars-bio), Polars 2 streaming joins, DuckDB out-of-core joins and Dagster asset lineage, Just-DNA-Lite finishes the same ten modules in 33.2 seconds — 128× to 181× faster on the same workstation.",
+    "image": "/img/blog/system-overview.webp",
+    "width": 2000,
+    "height": 1823,
+    "alt": "Three-panel architecture diagram of Just-DNA-Lite showing (a) module authoring, enrichment, compilation and registry, (b) local VCF normalization via just-vcf feeding annotation, just-prs, ancestry and KronGenome, and (c) web UI, MCP and CLI entry points.",
+    "caption": "End-to-end architecture of the Generation II ecosystem: upstream preparation and module publication stay cleanly separated from local, privacy-preserving execution on the user's computer.",
+    "sections": [
+      {
+        "id": "what-it-is",
+        "heading": "What it is and why it matters",
+        "paragraphs": [
+          "Running local genome annotation used to feel like a batch job you left running overnight. In Generation I (OakVar), every run re-parsed the raw VCF line by line through Python plugins and SQLite tables, taking **6,005.4 seconds** (~100 minutes) on Anton Kulaga's public DeepVariant genome and **8,337.6 seconds** (~139 minutes) on Livia Zaharia's DRAGEN genome.",
+          "With Generation II (`just-dna-lite` + `just-vcf` + `just-dna-pipelines`), normalizing a whole genome once into a compressed columnar Parquet file makes every subsequent annotation, polygenic score, ancestry estimate and kinship check fast enough to iterate interactively on a desktop machine. Even with all **19 default modules**, a full run finishes in a median of **216.4 seconds** (~3.6 minutes) on an 8-core Xeon node with ~3.2 GB peak RAM."
+        ],
+        "table": {
+          "caption": "Measured annotation wall time from command start to written HTML report (Manuscript v0.9 Table 2, reproducible via docs/manuscript/benchmarks/a3/)",
+          "headers": ["Genome & run mode", "n", "Median (min–max)", "Peak RAM", "Speedup vs Gen I"],
+          "rows": [
+            ["Anton Kulaga WGS — Gen II warm (10 modules)", "11", "**16.3 s** (16.2–17.2 s)", "≤ 4.5 GB", "—"],
+            ["Anton Kulaga WGS — Gen II full (10 modules)", "10", "**33.2 s** (31.9–50.8 s)", "≤ 4.5 GB", "**181×**"],
+            ["Anton Kulaga WGS — Gen I OakVar 2.13.1", "3", "6,005.4 s (5,889–6,069 s)", "≤ 4.6 GB", "1× (ref)"],
+            ["Livia Zaharia WGS — Gen II full (10 modules)", "10", "**65.1 s** (62.0–107.6 s)", "≤ 4.5 GB", "**128×**"],
+            ["Livia Zaharia WGS — Gen I OakVar 2.13.1", "3", "8,337.6 s (8,326–10,628 s)", "≤ 4.6 GB", "1× (ref)"],
+            ["Anton Kulaga WGS — Gen II + Ensembl vs Gen I + dbSNP", "2", "**103.1 s** vs 3,537.2 s", "≤ 5.75 GB", "**34×**"]
+          ]
+        }
+      },
+      {
+        "id": "where-to-use",
+        "heading": "Where to find and use it",
+        "paragraphs": [
+          "Every run started from the web UI's **New analysis** menu, the CLI (`uv run annotate`), or the MCP server (`start_annotation`) executes as a tracked Dagster job. You can inspect live step progress and timings directly in the **Analysis runs** tab or open the full Dagster dashboard at `http://127.0.0.1:3005`.",
+          "If you start from raw FASTQ sequencing reads instead of a VCF, our companion repository [just-pipelines](https://github.com/dna-seq/just-pipelines) provides seven reproducible pipelines (DNA variant calling, RNA-seq, methylation, ATAC/chromatin, long reads, Hi-C contacts and RNA ends) whose `dna` pipeline outputs VCFs ready for `just-dna-lite`."
+        ],
+        "code": {
+          "caption": "Annotate a public genome from the CLI and inspect every Parquet output",
+          "content": "uv run annotate anton -m longevitymap -m coronary -m drug_response\n# Outputs: data/output/users/<user>/<sample>/ (Parquet tables + self-contained HTML report)"
+        },
+        "figure": {
+          "src": "/img/blog/analysis-runs.webp",
+          "width": 2000,
+          "height": 1071,
+          "alt": "The Analysis runs tab in Just-DNA-Lite showing quick-launch cards for module annotation, polygenic scores and cohort comparison above completed run cards with elapsed durations.",
+          "caption": "Every local analysis is tracked in the Analysis runs tab (with per-step timings, memory and Dagster run IDs) and queued cleanly so heavy jobs never starve the UI."
+        }
+      },
+      {
+        "id": "how-it-works",
+        "heading": "How it works under the hood",
+        "paragraphs": [
+          "Speed never comes at the expense of correctness — across 23 production modules, our known-answer synthetic genome validator verified **908,417 of 908,417** genotypes (100%) end to end:"
+        ],
+        "bullets": [
+          "**Ingestion & normalization (`just-vcf` on `polars-bio`):** Streams `.vcf` / `.vcf.gz` into Parquet with configurable quality filters (`FILTER=PASS/.`, `DP ≥ 10`, `QUAL ≥ 20` where stated), canonicalizes chromosome names (`chr7 → 7`, `chrM/M → MT`), and writes one reusable normalized Parquet per sample.",
+          "**Polars 2 streaming joins + indel sequence equivalence:** Module tables join lazily on `(chrom, pos, genotype)` with deterministic tie-breaking. Because callers can left- or right-align indels inside repeats differently from a module table, the engine also scans a ±10 bp window around every module indel and compares the resulting allele sequences directly — fixing missed *ABO* blood-group and ClinVar indel calls without requiring a reference FASTA.",
+          "**GIAB-masked reference restoration:** Variant-only WGS files omit homozygous-reference sites. For whole-genome files, the engine restores homozygous-reference module rows only outside GIAB's low-mappability/segmental-duplication mask and within 10 kb of a called variant, labelling every restored call *inferred*.",
+          "**Out-of-core DuckDB Ensembl joins:** Optional whole-genome Ensembl Variation annotation joins against chromosome-partitioned, SHA-256-verified Parquet snapshots cached from Hugging Face (`prepare-annotations`) with per-connection spill directories and job-scoped memory limits."
+        ],
+        "note": "In our independent replication check against FinnGen release 12 (strictly excluding source studies that included FinnGen), **849 of 892** module variant effects (95.2%) pointed in the same direction — and the audit caught and fixed a swapped-allele bug in *Thrombophilia* (`rs2394251`, fixed in 3.0.14)."
+      }
+    ],
+    "repos": [
+      { "label": "dna-seq/just-dna-lite · docs/ARCHITECTURE.md", "href": "https://github.com/dna-seq/just-dna-lite/blob/main/docs/ARCHITECTURE.md" },
+      { "label": "dna-seq/just-pipelines", "href": "https://github.com/dna-seq/just-pipelines" },
+      { "label": "dna-seq/prepare-annotations", "href": "https://github.com/dna-seq/prepare-annotations" },
+      { "label": "just-vcf on PyPI", "href": "https://pypi.org/project/just-vcf/" }
+    ],
+    "action": "Read the manuscript benchmarks",
+    "href": "https://github.com/dna-seq/just-dna-lite/blob/main/docs/manuscript/v0.9/paper1-just-dna-lite.md",
+    "sourceLabel": "View architecture docs",
+    "source": "https://github.com/dna-seq/just-dna-lite/blob/main/docs/ARCHITECTURE.md"
+  },
+  {
+    "slug": "catalog",
+    "date": "2026-07-02",
+    "published": "2026-12-31",
+    "topic": "Modules & Registry",
+    "title": "Annotation modules as data: just-dna-format, compiler, enricher, and the open Module Catalog",
+    "lead": "Adding a new genetic topic used to mean writing Python plugins and waiting for a new software release. In July we extracted our module specification into dedicated open-source libraries (just-dna-format, just-dna-compiler, just-dna-enricher) and launched just-dna-registry — an open app store where researchers publish versioned, checksummed Parquet modules and users install them in one click.",
+    "image": "/img/blog/catalog-updates.webp",
+    "width": 2000,
+    "height": 1131,
+    "alt": "The Module Catalog in Just-DNA-Lite showing 38 modules from Just-DNA Registry, version badges, orange one-click Update buttons, species and namespace filters, and installed modules in the sidebar.",
+    "caption": "The Module Catalog inside Just-DNA-Lite: browse modules by species or publisher, inspect installed vs latest versions, and update or remove modules without reinstalling the app.",
+    "sections": [
+      {
+        "id": "what-it-is",
+        "heading": "What it is and why it matters",
+        "paragraphs": [
+          "Genomic knowledge changes every week, while desktop software releases move much slower. Worse, executable Python annotator plugins create security headaches and force domain researchers — clinicians, ageing biologists, pharmacogeneticists — to become software maintainers just to share a curated table of variants.",
+          "Our Generation II design makes **annotation modules pure data**: plain-text CSV tables plus a short `module_spec.yaml` compiled into typed Parquet tables and a SHA-256 `manifest.json`. By decoupling module content from `just-dna-lite`'s engine, the ecosystem evolved smoothly from format `0.1` in July to `0.15` in December (310 published versions across 9 PyPI packages) and grew from 5 built-in topics to **41 modules across 5 publishers** on [module-registry.just-dna.life](https://module-registry.just-dna.life/ui/)."
+        ],
+        "figure": {
+          "src": "/img/blog/module-lifecycle.webp",
+          "width": 2000,
+          "height": 611,
+          "alt": "Lifecycle diagram of an annotation module: optional AI drafting via just-module-creator to YAML and CSV tables, validation and compilation by just-dna-compiler into Parquet plus manifest, publication to just-dna-registry, and discovery by the annotation engine.",
+          "caption": "From literature to local annotation: YAML/CSV authoring (by hand or with just-module-creator) → enrichment & strict compilation → versioned registry publication → checksummed local execution."
+        }
+      },
+      {
+        "id": "where-to-use",
+        "heading": "Where to find and use it",
+        "paragraphs": [
+          "Open the **Module Catalog** tab in `just-dna-lite` to search modules, inspect **All versions** (with SemVer ordering and release notes), install or update with one click, download any local module folder as a `.zip`, or publish your own module directly from the sidebar.",
+          "On first start, `just-dna-lite` automatically installs the 19 default modules from the public registry (and remembers any default you choose to remove so it stays removed). Developers and curators can also drive the exact same toolchain from the CLI or PyPI:"
+        ],
+        "code": {
+          "caption": "Compile, strictly validate and publish a module to the public registry (or sandbox polygon)",
+          "content": "uv run pipelines module compile ./my_module -o ./dist/my_module --strict\nuv run pipelines registry publish my-namespace my_module 1.0.0 ./my_module \\\n  --changelog \"Initial release with 42 curated variants\""
+        }
+      },
+      {
+        "id": "how-it-works",
+        "heading": "How it works under the hood",
+        "paragraphs": [
+          "Four focused packages power the module lifecycle so external projects can reuse the exact same contract without pulling in the full web app:"
+        ],
+        "table": {
+          "caption": "The modular package suite behind Just-DNA annotation content",
+          "headers": ["Package", "Role", "Key guarantees"],
+          "rows": [
+            ["`just-dna-format`", "Pydantic schemas, manifest spec & versioning", "Defines lead tables (`weights`, `pharm_variants`, `diplotypes`, `pgs`, `model_terms`), evidence tiers and provenance"],
+            ["`just-dna-enricher`", "Coordinate & allele resolution", "Resolves rsIDs, reference alleles and frequencies from pinned Ensembl/ClinVar snapshots"],
+            ["`just-dna-compiler`", "Strict validator & Parquet packager", "Compiles CSV + YAML into Parquet tables + `manifest.json` with per-file SHA-256 hashes and content digest"],
+            ["`just-dna-registry`", "Open catalog server + Python client", "Stores immutable SemVer releases, tracks downloads, and checks format compatibility (`contract_compatible`)"]
+          ]
+        },
+        "bullets": [
+          "**Integrity checked on every run:** When annotating with an installed or local module, the engine recomputes every file's SHA-256 hash and the combined content digest against `manifest.json` and checks registry build attestation — surfacing a warning banner at the top of the module's report section if anything was tampered with.",
+          "**Layered `modules.yaml` discovery via `fsspec`:** Sources can live on `just-dna-registry`, Hugging Face (`hf://datasets/...`), GitHub, S3/GCS, HTTPS, or local folders. The runtime working copy (`data/interim/modules.yaml`) merges cleanly over shipped defaults and recovers automatically to `.corrupt` if a manual edit breaks YAML syntax.",
+          "**Forward-safe across format upgrades:** When the registry advances to a newer `just-dna-format` minor version, `just-dna-lite` (v0.3.28+) automatically selects the newest module release compatible with the installed engine rather than cutting off existing users."
+        ],
+        "figure": {
+          "src": "/img/s-module-catalog.webp",
+          "width": 2100,
+          "height": 1350,
+          "alt": "Annotated Module Catalog screenshot highlighting (1) species/publisher/order filters, (2) installed modules with Download links, (3) publisher, release dates and licence metadata, and (4) latest vs installed version badges.",
+          "caption": "Annotated tour of the Module Catalog: filters, locally installed modules with zip export, publisher provenance, and SemVer version controls."
+        }
+      }
+    ],
+    "repos": [
+      { "label": "dna-seq/just-dna-compiler", "href": "https://github.com/dna-seq/just-dna-compiler" },
+      { "label": "dna-seq/just-dna-registry", "href": "https://github.com/dna-seq/just-dna-registry" },
+      { "label": "Module format reference", "href": "https://just-dna.life/just-dna-compiler/" },
+      { "label": "Live Module Registry", "href": "https://module-registry.just-dna.life/ui/" }
+    ],
+    "action": "Learn how to publish a module",
+    "href": "/contribute/#how-steps",
     "sourceLabel": "View the code change",
     "source": "https://github.com/dna-seq/just-dna-lite/commit/56388b18a921cc515d75fab9e6877570d8b3db5c"
   }
